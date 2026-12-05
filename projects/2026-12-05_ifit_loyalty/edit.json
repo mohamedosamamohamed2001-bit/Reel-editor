@@ -1,0 +1,360 @@
+{
+ "title": "iFit Loyalty",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "main": "source/main.mov",
+  "site": "source/ifit_site.mp4",
+  "box": "source/IMG_5656.MOV",
+  "end": "work/end.mp4"
+ },
+ "plates": {
+  "grade": null,
+  "sharpen": "cas=strength=0.2"
+ },
+ "clips": [
+  {
+   "src": "main",
+   "in": 0.26666666666666666,
+   "out": 10.333333333333334,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "focusY": 0.4
+  },
+  {
+   "src": "site",
+   "in": 3.0,
+   "out": 5.3,
+   "grade": "null",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "whip",
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 12.666666666666666,
+   "out": 19.866666666666667,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "site",
+   "in": 6.6,
+   "out": 8.1,
+   "grade": "null",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "whip",
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 21.333333333333332,
+   "out": 22.666666666666668,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "box",
+   "in": 0.4,
+   "out": 2.1,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "whip",
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 24.333333333333332,
+   "out": 26.1,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.03
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "site",
+   "in": 15.0,
+   "out": 17.5333,
+   "grade": "null",
+   "zoom": [
+    1.0,
+    1.05
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "whip",
+    "dir": "left",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 28.666666666666668,
+   "out": 32.1,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "zoom": [
+    1.0,
+    1.04
+   ],
+   "focusY": 0.4,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "end",
+   "in": 0,
+   "out": 2.4,
+   "grade": "null",
+   "tin": {
+    "type": "flash",
+    "frames": 3
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "type": "kineticTitle",
+   "at": 6.85,
+   "dur": 1.6,
+   "eyebrow": "NEW FROM iFIT",
+   "lines": [
+    {
+     "text": "LOYALTY"
+    },
+    {
+     "text": "PROGRAM",
+     "accent": true
+    }
+   ],
+   "backdrop": true,
+   "motion": "smooth",
+   "depth": true
+  },
+  {
+   "type": "kineticTitle",
+   "at": 13.47,
+   "dur": 3.62,
+   "eyebrow": "iFIT LOYALTY PROGRAM",
+   "lines": [
+    {
+     "text": "ORDER → REWARD",
+     "size": 96
+    }
+   ],
+   "top": 0.17,
+   "backdrop": true,
+   "motion": "smooth"
+  },
+  {
+   "type": "checklist",
+   "at": 13.67,
+   "dur": 3.42,
+   "top": 0.4,
+   "plate": "#56A0FB",
+   "items": [
+    {
+     "at": 0.05,
+     "text": "3,000 EGP  →  300 EGP"
+    },
+    {
+     "at": 2.4,
+     "text": "5,000 EGP  →  600 EGP"
+    },
+    {
+     "at": 3.0,
+     "text": "8,000 EGP  →  1,200 EGP"
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "at": 19.66,
+   "dur": 1.35,
+   "text": "FROM JANUARY",
+   "position": "center"
+  },
+  {
+   "type": "kineticTitle",
+   "at": 29.88,
+   "dur": 1.987,
+   "eyebrow": "PROMO CODE",
+   "lines": [
+    {
+     "text": "OSAMA10",
+     "accent": true,
+     "size": 190
+    }
+   ],
+   "top": 0.33,
+   "backdrop": true,
+   "motion": "smooth",
+   "depth": true
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/vo.words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "Loyalty",
+   "فلوس.",
+   "يناير.",
+   "OSAMA10"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 31.877,
+    "top": 0.8
+   }
+  ]
+ },
+ "sfx": {
+  "cues": [
+   {
+    "at": 6.6,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 6.85,
+    "sound": "slam",
+    "gain_db": -13
+   },
+   {
+    "at": 10.1,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 13.47,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 13.72,
+    "sound": "click",
+    "gain_db": -13
+   },
+   {
+    "at": 13.74,
+    "sound": "blip",
+    "gain_db": -18
+   },
+   {
+    "at": 16.07,
+    "sound": "click",
+    "gain_db": -13
+   },
+   {
+    "at": 16.09,
+    "sound": "blip",
+    "gain_db": -18
+   },
+   {
+    "at": 16.67,
+    "sound": "click",
+    "gain_db": -13
+   },
+   {
+    "at": 16.69,
+    "sound": "blip",
+    "gain_db": -18
+   },
+   {
+    "at": 19.6,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 19.66,
+    "sound": "impact",
+    "gain_db": -14
+   },
+   {
+    "at": 22.4,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 25.85,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 29.88,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 31.8667,
+    "sound": "boom",
+    "gain_db": -10
+   },
+   {
+    "at": 31.9667,
+    "sound": "chime",
+    "gain_db": -17
+   }
+  ]
+ },
+ "tail": 0,
+ "voiceTrack": "work/vo.wav",
+ "dialogueFx": "highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "textPlate": "#56A0FB"
+}
