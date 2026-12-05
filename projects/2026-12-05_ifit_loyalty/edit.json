@@ -200,7 +200,7 @@
    "dur": 3.42,
    "top": 0.34,
    "plate": "#56A0FB",
-   "scale": 1.75,
+   "scale": 1.3,
    "items": [
     {
      "at": 0.05,
@@ -217,11 +217,18 @@
    ]
   },
   {
-   "type": "callout",
+   "type": "checklist",
    "at": 19.66,
    "dur": 1.35,
-   "text": "FROM JANUARY",
-   "position": "center"
+   "top": 0.42,
+   "plate": "#56A0FB",
+   "scale": 1.3,
+   "items": [
+    {
+     "at": 0.0,
+     "text": "REWARDS FROM JANUARY"
+    }
+   ]
   },
   {
    "type": "kineticTitle",

@@ -101,11 +101,12 @@ def main():
                "lines": [{"text": "ORDER → REWARD", "size": 96}], "top": 0.17, "backdrop": True, "motion": "smooth"})
     t_screen = at("الاسكرين")
     rows = [(t_3k, "3,000 EGP  →  300 EGP"), (t_screen - 0.55, "5,000 EGP  →  600 EGP"), (t_screen + 0.05, "8,000 EGP  →  1,200 EGP")]
-    ov.append({"type": "checklist", "at": round(t_3k - 0.05, 3), "dur": round(tiers_end - t_3k + 0.05, 3), "top": 0.34, "plate": "#56A0FB", "scale": 1.75,
+    ov.append({"type": "checklist", "at": round(t_3k - 0.05, 3), "dur": round(tiers_end - t_3k + 0.05, 3), "top": 0.34, "plate": "#56A0FB", "scale": 1.3,
                "items": [{"at": round(x - t_3k + 0.05, 3), "text": s} for x, s in rows]})
     cues += [cue(t_3k - 0.25, "whoosh_in", -16)] + [cue(x, "click", -13) for x, _ in rows] + [cue(x + 0.02, "blip", -18) for x, _ in rows]
     t_jan = at("بداية")
-    ov.append({"type": "callout", "at": round(t_jan, 3), "dur": 1.35, "text": "FROM JANUARY", "position": "center"})
+    ov.append({"type": "checklist", "at": round(t_jan, 3), "dur": 1.35, "top": 0.42, "plate": "#56A0FB", "scale": 1.3,
+               "items": [{"at": 0.0, "text": "REWARDS FROM JANUARY"}]})
     cues.append(cue(t_jan, "impact", -14))
     t_code = at("OSAMA10") - 0.1
     ov.append({"type": "kineticTitle", "at": round(t_code, 3), "dur": round(T - t_code, 3), "eyebrow": "PROMO CODE",

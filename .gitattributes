@@ -71,3 +71,6 @@ deliveries/lifestyle_carousel_2026-11-23/*.jpg filter=lfs diff=lfs merge=lfs -te
 deliveries/lifestyle_carousel_2026-11-23/*.png filter=lfs diff=lfs merge=lfs -text
 deliveries/lifestyle_carousel_2026-11-23/*.zip filter=lfs diff=lfs merge=lfs -text
 deliveries/hyrox_backpain_2026-11-25/*.mp4 filter=lfs diff=lfs merge=lfs -text
+deliveries/ifit_loyalty_2026-12-05/*.mp4 filter=lfs diff=lfs merge=lfs -text
+deliveries/ifit_loyalty_2026-12-05/*.jpg filter=lfs diff=lfs merge=lfs -text
+deliveries/ifit_loyalty_2026-12-05/*.png filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,28 @@
+{
+ "frame": {
+  "media": "box",
+  "from": 3.5,
+  "to": 5.6
+ },
+ "faceH": 150,
+ "faceTop": 380,
+ "eyebrow": "iFIT × LOYALTY PROGRAM",
+ "headline": [
+  "كل أردر",
+  "بيرجعلك فلوس"
+ ],
+ "accent": "فلوس",
+ "chips": [
+  {
+   "text": "8,000 → 1,200",
+   "blue": true
+  }
+ ],
+ "layout": {
+  "fadeStart": 1000,
+  "fadeEnd": 1210,
+  "eyebrowY": 1150,
+  "headSize": 120,
+  "logo": "bottom"
+ }
+}
