@@ -1,0 +1,20 @@
+{
+ "frame": {
+  "image": "work/cover_src.png"
+ },
+ "faceH": 120,
+ "faceTop": 560,
+ "eyebrow": "OSM × TECHNIQUE BREAKDOWN",
+ "headline": [
+  "SNATCH"
+ ],
+ "accent": "SNATCH",
+ "chips": [],
+ "layout": {
+  "fadeStart": 1040,
+  "fadeEnd": 1260,
+  "eyebrowY": 1215,
+  "headSize": 200,
+  "logo": "bottom"
+ }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- OSM SNATCH technique breakdown: graphics layer (transparent 1080x1920, every pixel from t). Reference structure (phase timeline on
+     the left, big phase label, cue chips, freeze-frame breakdown) rebuilt in the OSM identity: Night, Core Blue #56A0FB (the ONE accent),
+     Signal Cyan eyebrows only, white type; Barlow Condensed display, Inter labels; no glow/blur/haze; logo fade + uniform scale only.
+     Text never on or above his head: labels and chips sit low (above the 14 % bottom safe band), timeline far left. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Barlow; src: url('/osm/fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.layer { position: absolute; inset: 0; }
+#tl { inset: auto; left: 40px; top: 600px; width: 300px; }
+#tl .r { display: flex; align-items: center; gap: 14px; height: 74px; font: 700 26px/1 Inter; letter-spacing: .12em; color: rgba(229,235,241,.42); text-transform: uppercase; }
+#tl .d { width: 14px; height: 14px; border-radius: 50%; border: 3px solid rgba(229,235,241,.42); box-sizing: border-box; flex: none; }
+#tl .r.on { color: #fff; } #tl .r.on .d { background: #56A0FB; border-color: #56A0FB; }
+#tl .r.done .d { background: rgba(229,235,241,.42); }
+#tl .rail { position: absolute; left: 5px; top: 30px; width: 4px; background: rgba(229,235,241,.18); }
+#tl .fill { position: absolute; left: 5px; top: 30px; width: 4px; background: #56A0FB; }
+#lab { inset: auto; right: 56px; bottom: 285px; top: auto; text-align: right; }
+#lab .eb { font: 800 26px/1 Inter; letter-spacing: .32em; color: #7DD2EC; margin-bottom: 12px; }
+#lab .t { font: 700 118px/.92 Barlow; color: #fff; text-transform: uppercase; letter-spacing: .01em;
+  text-shadow: 0 3px 0 #0A0F16, 0 6px 0 #0A0F16; }
+#lab .t b { color: #56A0FB; font-weight: 700; }
+#lab .rule { height: 6px; background: #56A0FB; margin: 16px 0 0 auto; }
+#chip { display: inline-block; margin-top: 18px; background: #56A0FB; color: #fff; font: 800 34px/1 Inter; letter-spacing: .06em;
+  padding: 14px 24px; border-radius: 14px; text-transform: uppercase; }
+#title { }
+#title .eb { position: absolute; left: 0; right: 0; top: 1380px; text-align: center; font: 800 30px/1 Inter; letter-spacing: .4em; color: #7DD2EC; padding-left: .4em; }
+#title .t { position: absolute; left: 0; right: 0; top: 1424px; text-align: center; font: 700 240px/.9 Barlow; color: #fff; letter-spacing: .04em;
+  text-shadow: 0 4px 0 #0A0F16, 0 8px 0 #0A0F16; }
+#title .rule { position: absolute; left: 50%; top: 1650px; height: 6px; background: #56A0FB; transform: translateX(-50%); }
+#path { }
+#flash { background: #fff; }
+#end { background: #0A0F16; }
+#end .em { position: absolute; left: 190px; top: 380px; width: 700px; mix-blend-mode: lighten; }
+#end .wm { position: absolute; left: 240px; top: 1030px; width: 600px; mix-blend-mode: lighten; }
+#end .rule { position: absolute; left: 50%; top: 1270px; height: 5px; background: #56A0FB; transform: translateX(-50%); }
+#end .tag { position: absolute; left: 0; right: 0; top: 1310px; text-align: center; font: 800 30px/1 Inter; letter-spacing: .42em; color: #E5EBF1; padding-left: .42em; }
+#end .pill { position: absolute; left: 50%; top: 1400px; transform: translateX(-50%); background: #56A0FB; color: #fff; font: 800 42px/1 Inter;
+  padding: 20px 40px; border-radius: 18px; white-space: nowrap; }
+</style></head>
+<body>
+<div id="title" class="layer" style="display:none"><div class="eb">OSM TECHNIQUE BREAKDOWN</div><div class="t">SNATCH</div><div class="rule"></div></div>
+<div id="path" class="layer" style="display:none"><svg width="1080" height="1920"><polyline id="pl" fill="none" stroke="#56A0FB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle id="pd" r="13" fill="#fff" stroke="#56A0FB" stroke-width="6"/></svg></div>
+<div id="tl" class="layer" style="display:none"><div class="rail"></div><div class="fill"></div></div>
+<div id="lab" class="layer" style="display:none"><div class="eb"></div><div class="t"></div><div class="rule"></div><div id="chip" style="display:none"></div></div>
+<div id="flash" class="layer" style="display:none"></div>
+<div id="end" class="layer" style="display:none"><img class="em" src="/osm/brand/logo/osm-emblem-1254.jpg">
+  <div class="rule"></div><div class="tag">STRENGTH &amp; CONDITIONING</div><div class="pill">OSM Coach Osama</div></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const spec = await (await fetch(q.get("spec"))).json();
+const $ = (s) => document.querySelector(s);
+const cl = (x) => Math.max(0, Math.min(1, x)), o3 = (x) => 1 - Math.pow(1 - cl(x), 3);
+const show = (e, on, d = "block") => { e.style.display = on ? d : "none"; };
+const tl = $("#tl");
+spec.phases.forEach((p, i) => { const r = document.createElement("div"); r.className = "r"; r.innerHTML = `<span class="d"></span>${p}`; tl.appendChild(r); });
+const rows = [...tl.querySelectorAll(".r")];
+tl.querySelector(".rail").style.height = (rows.length - 1) * 74 + "px";
+window.seek = (t) => {
+  // title
+  const T = spec.title, te = $("#title");
+  if (t >= T.at && t < T.end) {
+    show(te, true);
+    const k = o3((t - T.at) / 0.45), out = cl((t - (T.end - 0.2)) / 0.2);
+    te.style.opacity = 1 - out;
+    te.querySelector(".t").style.transform = `scale(${1.12 - 0.12 * k})`; te.querySelector(".t").style.opacity = cl((t - T.at) / 0.15);
+    te.querySelector(".rule").style.width = 300 * o3((t - T.at - 0.25) / 0.35) + "px";
+    te.querySelector(".eb").style.opacity = cl((t - T.at - 0.35) / 0.25);
+  } else show(te, false);
+  // phase section (timeline + label + chip)
+  const s = spec.sections.find((x) => t >= x.at && t < x.end);
+  const inBreak = t >= spec.breakdown[0] && t < spec.breakdown[1];
+  show(tl, inBreak && s && s.timeline !== false);
+  if (inBreak && s) {
+    const fadeIn = cl((t - spec.breakdown[0]) / 0.3);
+    tl.style.opacity = fadeIn;
+    rows.forEach((r, i) => { r.className = "r" + (i === s.phase ? " on" : i < s.phase ? " done" : ""); });
+    const prog = s.phase + cl((t - s.at) / (s.end - s.at));
+    tl.querySelector(".fill").style.height = Math.max(0, Math.min(rows.length - 1, prog)) * 74 + "px";
+  }
+  const lab = $("#lab"), ch = $("#chip");
+  if (s && s.label) {
+    show(lab, true);
+    const k = o3((t - s.at) / 0.28), out = cl((t - (s.end - 0.12)) / 0.12);
+    lab.querySelector(".eb").textContent = s.eyebrow || "";
+    const tt = lab.querySelector(".t");
+    if (tt.dataset.v !== s.label) { tt.innerHTML = s.label; tt.dataset.v = s.label; }
+    lab.style.opacity = Math.min(cl((t - s.at) / 0.12), 1 - out);
+    lab.style.transform = `translateX(${(1 - k) * 60}px)`;
+    lab.querySelector(".rule").style.width = 180 * o3((t - s.at - 0.1) / 0.3) + "px";
+  } else show(lab, false);
+  if (s && s.chip) {
+    show(ch, true, "inline-block"); ch.textContent = s.chip;
+    const k = o3((t - s.at - 0.25) / 0.25), out = cl((t - (s.end - 0.12)) / 0.12);
+    ch.style.opacity = Math.min(cl((t - s.at - 0.25) / 0.1), 1 - out); ch.style.transform = `translateY(${(1 - k) * 24}px)`;
+  } else show(ch, false);
+  // bar path (side view): points up to the current source time
+  const P = spec.path.find((x) => t >= x.at && t < x.end), pe = $("#path");
+  if (P) {
+    show(pe, true);
+    const st = P.freeze ? P.src : P.src + (t - P.at) * P.speed;
+    const pts = spec.pts.filter((p) => p[0] <= st);
+    $("#pl").setAttribute("points", pts.map((p) => p[1] + "," + p[2]).join(" "));
+    const last = pts[pts.length - 1];
+    if (last) { $("#pd").setAttribute("cx", last[1]); $("#pd").setAttribute("cy", last[2]); }
+    pe.style.opacity = P.fadeOut ? 1 - cl((t - (P.end - 0.2)) / 0.2) : 1;
+  } else show(pe, false);
+  // white flashes on cuts
+  const f = spec.flashes.find((a) => t >= a - 2 / 30 && t < a + 5 / 30), fe = $("#flash");
+  if (f !== undefined) { show(fe, true); fe.style.opacity = t < f ? 0.8 * (t - (f - 2 / 30)) * 15 : 0.8 * (1 - (t - f) / (5 / 30)); } else show(fe, false);
+  // OSM outro: emblem + wordmark (fade + uniform scale only), rule, tagline, pill
+  const E = spec.end, ee = $("#end");
+  if (t >= E) {
+    show(ee, true); const u = t - E;
+    const em = ee.querySelector(".em"); em.style.opacity = cl(u / 0.3); em.style.transform = `scale(${1.1 - 0.1 * o3(u / 0.6)})`;
+    ee.querySelector(".rule").style.width = 420 * o3((u - 0.7) / 0.4) + "px";
+    ee.querySelector(".tag").style.opacity = cl((u - 0.9) / 0.3);
+    const pl = ee.querySelector(".pill"); pl.style.opacity = cl((u - 1.15) / 0.3); pl.style.transform = `translateX(-50%) translateY(${(1 - o3((u - 1.15) / 0.35)) * 20}px)`;
+  } else show(ee, false);
+};
+window.meta = { dur: spec.dur };
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+</script></body></html>
