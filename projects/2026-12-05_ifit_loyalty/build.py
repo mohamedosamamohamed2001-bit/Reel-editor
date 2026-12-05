@@ -31,7 +31,7 @@ SPOKEN = ("لو انت بتطلب مكملاتك من iFit، ركز في الف�
           "واستفيد بالـLoyalty Program وما تنساش برومو كود OSAMA10 هتاخد خصم إضافي.")
 # B-roll on the OUTPUT timeline: (from, to, media, source in, grade)
 BROLL = [(10.10, 12.40, "site", 3.0, SDR),          # "على أي أردر من الويب سايت بتاعهم"
-         (19.60, 21.10, "site", 6.6, SDR),          # "بداية من شهر يناير" (+ FROM JANUARY)
+         (19.60, 21.10, "site", 9.0, SDR),          # "بداية من شهر يناير" (+ FROM JANUARY)
          (22.40, 24.10, "box", 0.40, HLG),          # "بتجيب كل احتياجك من المكملات": his iFit box
          (25.85, 28.40, "site", 15.0, SDR)]         # "ادخل دلوقتي على الويب سايت iFit": iFit athletes page (him)
 
@@ -83,7 +83,7 @@ def main():
         if a > t:
             clips.append({"src": "main", "in": fr(V0 + t), "out": fr(V0 + a), "grade": HLG, "zoom": [1.0, 1.03], "focusY": .4,
                           **({"tin": {"type": "zoom", "frames": 4}} if clips else {})})
-        clips.append({"src": src, "in": sin, "out": round(sin + fr(b) - fr(a), 4), "grade": g, "zoom": [1.0, 1.05], "focusY": .4,
+        clips.append({"src": src, "in": sin, "out": round(sin + fr(b) - fr(a), 4), "grade": g, "zoom": [1.0, 1.05], "focusY": .5 if src == "site" else .4,
                       "tin": {"type": "whip", "dir": "left" if len(clips) % 2 else "right", "frames": 4}})
         cues.append(cue(a, "whoosh_in", -16))
         t = b
@@ -101,7 +101,7 @@ def main():
                "lines": [{"text": "ORDER → REWARD", "size": 96}], "top": 0.17, "backdrop": True, "motion": "smooth"})
     t_screen = at("الاسكرين")
     rows = [(t_3k, "3,000 EGP  →  300 EGP"), (t_screen - 0.55, "5,000 EGP  →  600 EGP"), (t_screen + 0.05, "8,000 EGP  →  1,200 EGP")]
-    ov.append({"type": "checklist", "at": round(t_3k - 0.05, 3), "dur": round(tiers_end - t_3k + 0.05, 3), "top": 0.40, "plate": "#56A0FB",
+    ov.append({"type": "checklist", "at": round(t_3k - 0.05, 3), "dur": round(tiers_end - t_3k + 0.05, 3), "top": 0.34, "plate": "#56A0FB", "scale": 1.75,
                "items": [{"at": round(x - t_3k + 0.05, 3), "text": s} for x, s in rows]})
     cues += [cue(t_3k - 0.25, "whoosh_in", -16)] + [cue(x, "click", -13) for x, _ in rows] + [cue(x + 0.02, "blip", -18) for x, _ in rows]
     t_jan = at("بداية")
