@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- OSM SNATCH, reference blueprint (Torokhtiy "Power snatch: 8 steps" breakdown) rebuilt element by element in 9:16 with OSM colours:
+     LEFT: 8-step timeline (icon | numbered ring | label), dotted rail, completed rail in accent, active step = big white heavy italic
+     two-line label, others muted. TOP: heavy italic caps headline in the accent (or white + accent line). ON BODY: joint rings + lines,
+     text along lines, foot outlines, arrows, vertical extension line, contact ring. BOTTOM: "0° / 90° VIEW ANGLE", brand line bottom-left.
+     Accent = OSM Core Blue #56A0FB (replaces the reference's neon green / yellow / orange), white type, Inter heavy italic. -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: InterI; src: url('/osm/fonts/Inter-Italic[opsz,wght].ttf'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.layer { position: absolute; inset: 0; }
+.I { font-family: InterI; font-style: italic; font-weight: 900; text-transform: uppercase; }
+#tl .row { position: absolute; left: 0; height: 60px; display: flex; align-items: center; }
+#tl .ic { width: 46px; height: 46px; opacity: .45; }
+#tl .num { position: absolute; left: 70px; width: 40px; height: 40px; border-radius: 50%; border: 4px solid rgba(255,255,255,.9); box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center; font: 800 21px/1 Inter; color: #fff; background: rgba(10,15,22,.35); }
+#tl .lab { position: absolute; left: 128px; white-space: nowrap; font-size: 27px; line-height: .98; color: rgba(255,255,255,.38); }
+#tl .row.on .lab { font-size: 46px; color: #fff; text-shadow: 0 3px 0 rgba(10,15,22,.55); }
+#tl .row.on .ic { opacity: 1; }
+#tl .rail { position: absolute; left: 88px; width: 4px; background: repeating-linear-gradient(#fff 0 6px, transparent 6px 14px); opacity: .85; }
+#tl .done { position: absolute; left: 87px; width: 6px; background: #56A0FB; border-radius: 3px; }
+#head { position: absolute; left: 30px; right: 30px; top: 250px; text-align: center; }
+#head .l { font-size: 92px; line-height: 1.02; letter-spacing: -.01em; text-shadow: 0 4px 0 rgba(10,15,22,.55); white-space: nowrap; }
+#head .l.w { color: #fff; } #head .l.a { color: #56A0FB; }
+#head .ft { display: inline-block; width: 92px; height: 120px; vertical-align: -18px; margin: 0 26px; }
+#va { position: absolute; left: 0; right: 0; top: 1705px; text-align: center; color: rgba(255,255,255,.6); }
+#va .d { font: 900 54px/1 InterI; font-style: italic; } #va .t { font: 800 22px/1 InterI; font-style: italic; letter-spacing: .12em; margin-top: 4px; }
+#brand { position: absolute; left: 56px; top: 1730px; font-size: 32px; color: #56A0FB; letter-spacing: .01em; }
+#g svg { position: absolute; inset: 0; overflow: visible; }
+#flash { background: #fff; }
+#end { background: #0A0F16; }
+#end .em { position: absolute; left: 190px; top: 380px; width: 700px; mix-blend-mode: lighten; }
+#end .rule { position: absolute; left: 50%; top: 1270px; height: 5px; background: #56A0FB; transform: translateX(-50%); }
+#end .tag { position: absolute; left: 0; right: 0; top: 1310px; text-align: center; font: 800 30px/1 Inter; letter-spacing: .42em; color: #E5EBF1; padding-left: .42em; }
+#end .pill { position: absolute; left: 50%; top: 1400px; transform: translateX(-50%); background: #56A0FB; color: #fff; font: 800 42px/1 Inter; padding: 20px 40px; border-radius: 18px; white-space: nowrap; }
+</style></head>
+<body>
+<div id="g" class="layer" style="display:none"><svg width="1080" height="1920" id="sv"></svg></div>
+<div id="tl" class="layer" style="display:none"></div>
+<div id="head" class="layer" style="display:none"></div>
+<div id="va" class="layer" style="display:none"><div class="d"></div><div class="t">VIEW ANGLE</div></div>
+<div id="brand" class="layer I" style="display:none">OSM · COACH OSAMA</div>
+<div id="flash" class="layer" style="display:none"></div>
+<div id="end" class="layer" style="display:none"><img class="em" src="/osm/brand/logo/osm-emblem-1254.jpg"><div class="rule"></div>
+  <div class="tag">STRENGTH &amp; CONDITIONING</div><div class="pill">OSM Coach Osama</div></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const spec = await (await fetch(q.get("spec"))).json();
+const $ = (s) => document.querySelector(s);
+const cl = (x) => Math.max(0, Math.min(1, x)), o3 = (x) => 1 - Math.pow(1 - cl(x), 3), back = (x) => { x = cl(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const show = (e, on, d = "block") => { e.style.display = on ? d : "none"; };
+const BLUE = "#56A0FB";
+// ---- icons (simple line icons like the reference: gear, arrow up, flame, chevron, rotate, lock)
+const ICON = {
+  gear: '<circle cx="23" cy="23" r="7" fill="none" stroke="#fff" stroke-width="3"/><path d="M23 4v6M23 36v6M4 23h6M36 23h6M9.6 9.6l4.2 4.2M32.2 32.2l4.2 4.2M9.6 36.4l4.2-4.2M32.2 13.8l4.2-4.2" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>',
+  up: '<path d="M23 40V8M12 19l11-11 11 11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  flame: '<path d="M23 41c-8 0-13-6-13-12 0-8 8-11 8-19 5 3 7 7 7 11 2-1 3-3 3-6 4 3 8 8 8 14 0 7-5 12-13 12z" fill="#fff"/>',
+  chev: '<path d="M28 8L14 23l14 15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  rot: '<path d="M36 23a13 13 0 1 1-4-9.4M36 8v8h-8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  lock: '<rect x="11" y="20" width="24" height="19" rx="3" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M16 20v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#fff" stroke-width="3.5"/>',
+};
+const FOOT = (col, fill) => `<svg viewBox="0 0 92 124" class="ft"><path d="M47 120C27 120 21 101 23 81C25 63 19 50 25 37C31 24 63 24 70 37C77 50 71 64 71 82C71 101 66 120 47 120Z"
+  fill="${fill}" stroke="${col}" stroke-width="5" stroke-linejoin="round"/>` + [[27,14,8],[42,7,7],[56,7,6],[68,12,5.5],[78,20,5]].map(([x,y,r]) =>
+  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${col}" stroke-width="4"/>`).join("") + `</svg>`;
+// ---- timeline (built once)
+const tl = $("#tl"), TOP = 610, STEP = 104, N = spec.steps.length;   // step 1 at the bottom, step 8 at the top (as in the reference)
+const yOf = (i) => TOP + (N - 1 - i) * STEP;
+tl.innerHTML = `<div class="rail" style="top:${yOf(N - 1) + 30}px;height:${(N - 1) * STEP}px"></div><div class="done"></div>` +
+  spec.steps.map((s, i) => `<div class="row" style="top:${yOf(i)}px;left:40px"><svg class="ic" viewBox="0 0 46 46">${ICON[s.icon]}</svg>
+    <div class="num">${i + 1}</div><div class="lab I">${s.name.replace("|", "<br>")}</div></div>`).join("");
+const rows = [...tl.querySelectorAll(".row")];
+// ---- graphics builders (SVG strings, animated by progress k)
+const ring = (x, y, k, r = 17) => `<circle cx="${x}" cy="${y}" r="${r * back(k)}" fill="rgba(10,15,22,.25)" stroke="#fff" stroke-width="5" opacity="${cl(k * 3)}"/>
+  <circle cx="${x}" cy="${y}" r="${7 * back(k)}" fill="${BLUE}" opacity="${cl(k * 3)}"/>`;
+const pl = (pts, k, w = 9, dash) => { const L = pts.reduce((a, p, i) => i ? a + Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) : 0, 0);
+  return `<polyline points="${pts.map((p) => p.join(",")).join(" ")}" fill="none" stroke="${BLUE}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"
+    ${dash ? `stroke-dasharray="${dash}"` : `stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - o3(k))}"`} opacity="${dash ? o3(k) : 1}"/>`; };
+const arrow = (x, y, ang, k, len = 90) => { const a = ang * Math.PI / 180, ex = x + Math.cos(a) * len * o3(k), ey = y + Math.sin(a) * len * o3(k);
+  const h = 26, l1 = [ex - Math.cos(a - .5) * h, ey - Math.sin(a - .5) * h], l2 = [ex - Math.cos(a + .5) * h, ey - Math.sin(a + .5) * h];
+  return `<g opacity="${cl(k * 4)}" stroke="${BLUE}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"><line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}"/>
+    <polyline points="${l1.join(",")} ${ex},${ey} ${l2.join(",")}"/></g>`; };
+const along = (p0, p1, text, k) => { const ang = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180 / Math.PI, a2 = ang > 90 || ang < -90 ? ang + 180 : ang;
+  const mx = (p0[0] + p1[0]) / 2, my = (p0[1] + p1[1]) / 2, nx = -Math.sin(ang * Math.PI / 180) * 34, ny = Math.cos(ang * Math.PI / 180) * 34;
+  return `<text x="${mx + (a2 === ang ? -nx : nx)}" y="${my + (a2 === ang ? -ny : ny)}" transform="rotate(${a2} ${mx + (a2 === ang ? -nx : nx)} ${my + (a2 === ang ? -ny : ny)})"
+    text-anchor="middle" dominant-baseline="middle" font-family="InterI" font-style="italic" font-weight="900" font-size="30" fill="${BLUE}"
+    stroke="rgba(10,15,22,.6)" stroke-width="5" paint-order="stroke" opacity="${cl((k - .3) * 3)}">${text}</text>`; };
+const tag = (x, y, text, k, anchor = "start") => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="InterI" font-style="italic" font-weight="900" font-size="30"
+  fill="#fff" stroke="rgba(10,15,22,.65)" stroke-width="6" paint-order="stroke" opacity="${cl((k - .2) * 3)}">${text}</text>`;
+function gfx(G, t0, t) {
+  let s = "";
+  G.forEach((g, gi) => {
+    const k = cl((t - t0 - (g.delay ?? 0.25 + gi * 0.12)) / 0.45);
+    if (k <= 0) return;
+    if (g.t === "limb") { s += pl(g.p, k); g.p.forEach((p, i) => s += ring(p[0], p[1], cl(k * 1.4 - i * .15))); if (g.text) s += along(g.p[0], g.p[g.p.length - 1], g.text, k); }
+    else if (g.t === "dot") s += ring(g.x, g.y, k, g.r ?? 17);
+    else if (g.t === "arrow") s += arrow(g.x, g.y, g.ang, k, g.len);
+    else if (g.t === "vline") { s += pl([[g.x0, g.y0], [g.x1, g.y1]], k, 8); (g.dots || []).forEach((p, i) => s += ring(p[0], p[1], cl(k * 1.3 - i * .1))); }
+    else if (g.t === "dash") s += pl(g.p, k, 9, "4 22");
+    else if (g.t === "contact") s += `<circle cx="${g.x}" cy="${g.y}" r="${g.r * back(k)}" fill="rgba(86,160,251,.18)" stroke="${BLUE}" stroke-width="8" opacity="${cl(k * 3)}"/>` + ring(g.x, g.y, k, 12);
+    else if (g.t === "tag") s += tag(g.x, g.y, g.text, k, g.anchor);
+    else if (g.t === "feet") g.p.forEach((p) => s += `<g transform="translate(${p[0] - 46 * g.s},${p[1] - 60 * g.s}) scale(${g.s * back(k)})" opacity="${cl(k * 3)}">${FOOT("#fff", g.fill || "rgba(86,160,251,.25)").replace('class="ft"', 'width="92" height="124"')}</g>`);
+  });
+  return s;
+}
+window.seek = (t) => {
+  const c = spec.cues.find((x) => t >= x.at && t < x.end);
+  const end = t >= spec.end;
+  // timeline
+  show(tl, !!c && !end);
+  if (c && !end) {
+    const act = c.step;
+    rows.forEach((r, i) => { r.className = "row" + (i === act ? " on" : ""); });
+    const p = act + (c.stepProgress ?? 1) * 0;
+    $("#tl .done").style.cssText = `top:${yOf(act) + 30}px;height:${Math.max(0, act * STEP)}px`;
+    const onRow = rows[act], lab = onRow.querySelector(".lab"), k = o3((t - c.stepAt) / 0.3);
+    lab.style.transform = `translateX(${(1 - k) * -30}px)`; lab.style.opacity = cl((t - c.stepAt) / 0.15);
+    lab.style.top = (30 - lab.offsetHeight / 2) + "px";
+    rows.forEach((r, i) => { if (i !== act) { const l = r.querySelector(".lab"); l.style.top = (30 - l.offsetHeight / 2) + "px"; l.style.transform = ""; l.style.opacity = ""; } });
+  }
+  // headline (pops in: scale settle, no blur / glow)
+  const H = $("#head");
+  if (c && c.head && !end) {
+    show(H, true);
+    if (H.dataset.v !== c.key) {
+      H.innerHTML = c.head.map((l) => `<div class="l I ${l[1] ? "a" : "w"}">${l[0].replace(/\[foot\]/g, FOOT(BLUE, "none"))}</div>`).join("");
+      H.dataset.v = c.key;
+      [...H.children].forEach((d) => { d.style.fontSize = "92px"; const w = d.scrollWidth; if (w > 1010) d.style.fontSize = (92 * 1010 / w) + "px"; });
+    }
+    [...H.children].forEach((d, i) => { const k = back((t - c.at - 0.05 - i * 0.12) / 0.32); d.style.transform = `scale(${0.6 + 0.4 * k})`; d.style.opacity = cl((t - c.at - 0.05 - i * 0.12) / 0.1); });
+    H.style.opacity = 1 - cl((t - (c.end - 0.12)) / 0.12);
+  } else show(H, false);
+  // body graphics
+  const g = $("#g");
+  if (c && c.g && !end) { show(g, true); $("#sv").innerHTML = gfx(c.g, c.at, t); g.style.opacity = 1 - cl((t - (c.end - 0.1)) / 0.1); } else show(g, false);
+  // view angle + brand line
+  const va = $("#va");
+  if (c && c.view !== undefined && !end) { show(va, true); va.querySelector(".d").textContent = c.view + "°"; } else show(va, false);
+  show($("#brand"), !!c && !end);
+  // flashes
+  const f = spec.flashes.find((a) => t >= a - 2 / 30 && t < a + 4 / 30), fe = $("#flash");
+  if (f !== undefined) { show(fe, true); fe.style.opacity = t < f ? 0.7 * (t - (f - 2 / 30)) * 15 : 0.7 * (1 - (t - f) / (4 / 30)); } else show(fe, false);
+  // OSM outro
+  const ee = $("#end");
+  if (end) {
+    show(ee, true); const u = t - spec.end;
+    const em = ee.querySelector(".em"); em.style.opacity = cl(u / 0.3); em.style.transform = `scale(${1.1 - 0.1 * o3(u / 0.6)})`;
+    ee.querySelector(".rule").style.width = 420 * o3((u - 0.5) / 0.4) + "px";
+    ee.querySelector(".tag").style.opacity = cl((u - 0.7) / 0.3);
+    const p = ee.querySelector(".pill"); p.style.opacity = cl((u - 0.95) / 0.3); p.style.transform = `translateX(-50%) translateY(${(1 - o3((u - 0.95) / 0.35)) * 20}px)`;
+  } else show(ee, false);
+};
+window.meta = { dur: spec.dur };
+window.ready = document.fonts.ready.then(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+</script></body></html>
