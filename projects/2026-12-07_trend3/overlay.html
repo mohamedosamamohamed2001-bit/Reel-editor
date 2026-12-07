@@ -1,0 +1,77 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: InterI; src: url('/osm/fonts/Inter-Italic[opsz,wght].ttf'); font-weight: 100 900; font-style: italic; }
+html,body { margin:0; background:transparent; width:1080px; height:1920px; overflow:hidden; }
+canvas { position:absolute; left:0; top:0; }
+</style></head>
+<body>
+<canvas id="c" class="layer" width="1080" height="1920"></canvas>
+<script>
+// Trend3: word cards on Night. Words pop in hard (as the reference), hold, card cuts out.
+// Each word is fitted into the reference's word box (1080x1920 coords): height-fit, then width-capped.
+const NIGHT = "#0A0F16", WHITE = "#E5EBF1", BLUE = "#56A0FB";
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+let SPEC, LOGO;
+const FONT = (px) => `italic 900 ${px}px InterI`;
+function glyph(text, px) {
+  ctx.font = FONT(px);
+  const m = ctx.measureText(text);
+  return { l: m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent };
+}
+// fit: box = [x0,y0,x1,y1]; vertical words are rotated -90deg (read bottom to top).
+function layout(w) {
+  const [x0, y0, x1, y1] = w.box;
+  const vert = !!w.vert;
+  const bw = vert ? (y1 - y0) : (x1 - x0), bh = vert ? (x1 - x0) : (y1 - y0);
+  const g = glyph(w.t, 100);
+  const gh = g.a, gw = g.l + g.r;              // caps: ascent = cap height
+  let px = 100 * bh / gh;
+  if (gw * px / 100 > bw * (w.wmax || 1.3)) px = 100 * bw * (w.wmax || 1.3) / gw;
+  px *= (w.scale || 1);
+  const G = glyph(w.t, px);
+  const width = G.l + G.r, height = G.a;
+  // anchor: "l" left, "r" right, default centre of the box
+  let cx;
+  if (w.align === "l") cx = x0 + width / 2; else if (w.align === "r") cx = x1 - width / 2; else cx = (x0 + x1) / 2;
+  if (vert) { const cy = (y0 + y1) / 2; return { px, G, vert, cx: x0 + (x1 - x0) / 2, cy, width, height }; }
+  // vertical: keep the reference baseline (bottom of box) for caps
+  return { px, G, vert, cx, base: w.valign === "top" ? y0 + height : y1, width, height };
+}
+function drawWord(w, L) {
+  ctx.save();
+  ctx.font = FONT(L.px);
+  ctx.fillStyle = w.c === "b" ? BLUE : WHITE;
+  ctx.textBaseline = "alphabetic";
+  if (L.vert) {
+    ctx.translate(L.cx, L.cy); ctx.rotate(-Math.PI / 2);
+    ctx.fillText(w.t, -L.width / 2 + L.G.l, L.height / 2);
+  } else {
+    ctx.fillText(w.t, L.cx - L.width / 2 + L.G.l, L.base);
+  }
+  ctx.restore();
+}
+function inFootage(t) { return SPEC.footage.some(([a, b]) => t >= a - 1e-6 && t < b - 1e-6); }
+window.seek = (t) => {
+  ctx.clearRect(0, 0, 1080, 1920);
+  if (inFootage(t)) { cv.style.display = "none"; return; }
+  cv.style.display = "";
+  ctx.fillStyle = NIGHT; ctx.fillRect(0, 0, 1080, 1920);
+  const card = SPEC.cards.find((c) => t >= c.at - 1e-6 && t < c.end - 1e-6);
+  if (!card) return;
+  for (const w of card.words) if (t >= w.at - 1e-6) drawWord(w, w._L);
+  // OSM wordmark bug on every word card (lighten blends its black box into Night; never masked)
+  const lw = SPEC.logo.w, lh = lw * LOGO.height / LOGO.width;
+  ctx.save(); ctx.globalCompositeOperation = "lighten";
+  ctx.drawImage(LOGO, (1080 - lw) / 2, SPEC.logo.y, lw, lh); ctx.restore();
+};
+window.ready = (async () => {
+  const q = new URLSearchParams(location.search);
+  SPEC = await (await fetch(q.get("spec") || "/spec.json")).json();
+  window.meta = { dur: SPEC.dur };
+  await document.fonts.load(FONT(100), "A");
+  LOGO = new Image(); LOGO.src = "/osm/brand/logo/osm-wordmark-780x264.jpg"; await LOGO.decode();
+  for (const c of SPEC.cards) for (const w of c.words) w._L = layout(w);
+  return true;
+})();
+</script></body></html>

@@ -77,3 +77,4 @@ deliveries/ifit_loyalty_2026-12-05/*.png filter=lfs diff=lfs merge=lfs -text
 deliveries/snatch_2026-12-05/*.mp4 filter=lfs diff=lfs merge=lfs -text
 deliveries/snatch_2026-12-05/*.jpg filter=lfs diff=lfs merge=lfs -text
 deliveries/snatch_2026-12-05/*.png filter=lfs diff=lfs merge=lfs -text
+deliveries/trend3_2026-12-07/** filter=lfs diff=lfs merge=lfs -text

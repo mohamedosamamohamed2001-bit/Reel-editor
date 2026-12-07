@@ -1,0 +1,10 @@
+{
+ "frame": {"image": "work/cover_src.png"},
+ "faceH": 170,
+ "faceTop": 330,
+ "eyebrow": "OSM × MINDSET",
+ "headline": ["IF YOU DON'T", "FAIL"],
+ "accent": "FAIL",
+ "chips": [],
+ "layout": {"fadeStart": 880, "fadeEnd": 1100, "eyebrowY": 1040, "headSize": 150, "logo": "bottom"}
+}
