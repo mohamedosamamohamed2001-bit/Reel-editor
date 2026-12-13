@@ -1,0 +1,10 @@
+{
+ "frame": {"media": "main", "from": 14.7, "to": 16.3},
+ "faceH": 150,
+ "faceTop": 380,
+ "eyebrow": "iFIT × OSM",
+ "headline": ["SUPPLEMENT", "BOX"],
+ "accent": "BOX",
+ "chips": [{"text": "CODE OSAMA10", "blue": true}],
+ "layout": {"fadeStart": 900, "fadeEnd": 1110, "eyebrowY": 1020, "headSize": 150, "logo": "bottom"}
+}
