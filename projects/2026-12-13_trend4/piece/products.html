@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- Trend4 product scene: Coach Osama's own product photo (IMG_5663, untouched pixels, P3 -> sRGB only), the camera moves to each
+     product on the word he says it, OSM label tags (Night plate, Core Blue bar, Inter Black Italic caps).
+     Local t = output time - 4.06 s. Tags sit in empty areas (table below the bottom row, black background above the top row),
+     never in the top safe area (< 290 px) or the caption zone (> 1440 px). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: InterI; src: url('/osm/fonts/Inter-Italic[opsz,wght].ttf'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:#0A0F16; }
+#img { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+.tag { position:absolute; display:flex; align-items:stretch; transform-origin:50% 50%; white-space:nowrap; }
+.tag .bar { width:10px; background:#56A0FB; border-radius:4px 0 0 4px; }
+.tag .txt { background:#0A0F16; color:#E5EBF1; font:italic 900 58px InterI; letter-spacing:-0.01em; padding:14px 26px 16px 22px; border-radius:0 14px 14px 0; border:1px solid #263244; border-left:none; }
+.tag .txt small { display:block; font:700 24px Inter; font-style:normal; letter-spacing:.2em; color:#7DD2EC; margin-bottom:4px; }
+.stem { position:absolute; width:3px; background:#56A0FB; }
+.dot { position:absolute; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:#56A0FB; border:4px solid #0A0F16; }
+#brand { position:absolute; left:0; right:0; top:285px; text-align:center; }
+#brand div { display:inline-block; background:#56A0FB; color:#0A0F16; font:italic 900 58px InterI; padding:16px 34px; border-radius:16px; }
+#brand small { display:block; font:700 24px Inter; letter-spacing:.3em; color:#7DD2EC; margin-bottom:14px; }
+</style></head><body>
+<img id="img" src="products.png">
+<div id="layer"></div>
+<div id="brand"><small>MADE BY</small><div>WELLNESS NUTRITION</div></div>
+<script type="module">
+import { seg, spring, expoInOut, lerp, clamp01 } from "/osm/motion-core.js";
+// product centres / tops / bottoms in the photo (fractions of 1080x1920), measured on a 10 % grid
+const P = {
+  ash: { x: .17, y: .64, top: .505, bot: .77, below: 1 }, cre: { x: .45, y: .65, top: .53, bot: .776, below: 1 },
+  pre: { x: .78, y: .60, top: .45, bot: .76, below: 1 }, glu: { x: .46, y: .42, top: .30 }, zin: { x: .76, y: .34, top: .22 },
+  all: { x: .48, y: .52, top: .2 }, up: { x: .61, y: .40, top: .2 },
+};
+// camera keys: [time, focus, zoom] (each move eases over 0.42 s and lands on the word)
+const CAM = [[0, "all", 1.02], [0.50, "cre", 1.55], [1.02, "pre", 1.55], [1.86, "ash", 1.55], [2.66, "all", 1.04],
+             [5.30, "all", 1.02], [5.76, "up", 1.4], [7.10, "up", 1.22]];
+// tags: [from, to, product, text, eyebrow]; empty text = dot only
+const TAGS = [[0.54, 1.06, "cre", "CREATINE", "MONOHYDRATE"], [1.06, 1.90, "pre", "PRE-WORKOUT", "FAST CORE"],
+              [1.90, 2.70, "ash", "ASHWAGANDHA", ""],
+              [2.80, 4.30, "cre", "", ""], [2.86, 4.30, "pre", "", ""], [2.92, 4.30, "ash", "", ""],
+              [5.80, 8.40, "zin", "ZINC", "GLUCONATE"], [6.16, 8.40, "glu", "COLLAGEN", "GLUCOSAMINE"]];
+const img = document.getElementById("img"), layer = document.getElementById("layer"), brand = document.getElementById("brand");
+const els = TAGS.map(([, , , text, eb]) => {
+  const stem = document.createElement("div"); stem.className = "stem";
+  const dot = document.createElement("div"); dot.className = "dot";
+  const tag = document.createElement("div"); tag.className = "tag";
+  tag.innerHTML = `<div class="bar"></div><div class="txt">${eb ? `<small>${eb}</small>` : ""}${text}</div>`;
+  layer.append(stem, dot, tag); return { stem, dot, tag };
+});
+function camAt(t) {
+  let a = CAM[0], b = CAM[0], p = 1;
+  for (let i = 0; i < CAM.length; i++) if (t >= CAM[i][0] - 0.42) { a = CAM[i - 1] || CAM[i]; b = CAM[i]; p = expoInOut(seg(t, b[0] - 0.42, b[0])); }
+  const fx = lerp(P[a[1]].x, P[b[1]].x, p), fy = lerp(P[a[1]].y, P[b[1]].y, p);
+  const z = lerp(a[2], b[2], p) * (1 + 0.012 * t);           // slow drift: the frame never holds still
+  let left = 540 - fx * 1080 * z, top = 960 - fy * 1920 * z;
+  left = Math.min(0, Math.max(1080 - 1080 * z, left)); top = Math.min(0, Math.max(1920 - 1920 * z, top));
+  return { z, left, top };
+}
+window.seek = (t) => {
+  const c = camAt(t);
+  img.style.transform = `translate(${c.left}px,${c.top}px) scale(${c.z})`;
+  TAGS.forEach(([a, b, k, text], i) => {
+    const e = els[i], on = t >= a && t < b + 0.12, dotOnly = !text;
+    e.dot.style.display = on ? "" : "none";
+    e.stem.style.display = e.tag.style.display = on && !dotOnly ? "" : "none";
+    if (!on) return;
+    const s = spring(t - a, { freq: 3.2, damping: 0.75 }), out = clamp01((b + 0.12 - t) / 0.12);
+    const px = c.left + P[k].x * 1080 * c.z, ptop = c.top + P[k].top * 1920 * c.z;
+    const below = !!P[k].below, pb = c.top + (P[k].bot || P[k].top) * 1920 * c.z;
+    const tagW = e.tag.offsetWidth, tagH = e.tag.offsetHeight;
+    const tx = Math.min(1080 - 48 - tagW, Math.max(48, px - tagW / 2));
+    let ty, ay;
+    if (below) { ay = pb - 10; ty = Math.min(1440 - tagH, ay + 90); }
+    else { ay = ptop; ty = Math.max(290, ptop - 90 - tagH); }
+    e.dot.style.left = px + "px"; e.dot.style.top = ay + "px";
+    if (dotOnly) { e.dot.style.opacity = Math.min(clamp01(s * 1.4), out); e.dot.style.transform = `scale(${1.6 * s})`; return; }
+    e.dot.style.opacity = out; e.dot.style.transform = "";
+    const s0 = below ? ay : ty + tagH, s1 = below ? ty : ay;
+    e.stem.style.left = px - 1.5 + "px"; e.stem.style.top = s0 + "px";
+    e.stem.style.height = Math.max(0, (s1 - s0) * clamp01(s)) + "px"; e.stem.style.opacity = out;
+    e.tag.style.left = tx + "px"; e.tag.style.top = ty + "px";
+    e.tag.style.opacity = Math.min(clamp01(s * 1.4), out);
+    e.tag.style.transform = `translateY(${(1 - s) * 26}px) scale(${0.92 + 0.08 * s})`;
+  });
+  const bs = t >= 3.10 && t < 4.4 ? spring(t - 3.10, { freq: 3, damping: 0.8 }) : 0;
+  brand.style.display = bs > 0 ? "" : "none";
+  brand.style.opacity = clamp01(bs * 1.4); brand.style.transform = `translateY(${(1 - bs) * 30}px)`;
+};
+window.ready = img.decode().then(() => document.fonts.load("italic 900 58px InterI"));
+</script></body></html>

@@ -5,3 +5,4 @@ work/
 renders/
 *.f32
 *.jpg
+piece/*.png
