@@ -1,0 +1,7 @@
+dl/
+ref/
+source/
+work/
+renders/
+*.f32
+*.jpg
