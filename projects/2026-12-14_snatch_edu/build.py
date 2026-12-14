@@ -6,7 +6,7 @@ after his last word (162.3-). Every demonstration rep stays.
 Picture: his take, plates.grade "auto" (HLG decoded properly), no zoom except a 1.035 shift at jump cuts.
 Teaching layer: overlay.html (solid Night cards, left column, never over his head or the bar): phase card, set-up cues,
 numbered step cards (script names), coaching-cue callouts. Captions: locked #56A0FB bar, white text, his exact words,
-centred just below his feet (top 0.885), the only zone that stays clear of his face and the bar in every phase.
+one line, centred just below his feet (top 0.915), the only zone that stays clear of his face and the bar in every phase.
 
     .venv/bin/python -I projects/2026-12-14_snatch_edu/build.py edit       # edit.json + work/words.json + work/spec.json
     .venv/bin/python tools/render_edit.py projects/2026-12-14_snatch_edu [--preview]
@@ -104,6 +104,7 @@ def edit():
     (Wd / "words.json").write_text(json.dumps({"segments": [{"words": [{"w": w, "start": round(out(a), 3), "end": round(out(b), 3)}
                                                                          for w, a, b in W]}]}, ensure_ascii=False))
     sp = spec()
+    zones = caption_zones([(w, out(a), out(b)) for w, a, b in W])
     (Wd / "spec.json").write_text(json.dumps(sp, ensure_ascii=False, indent=1))
     clips = []
     for i, (a, b) in enumerate(KEEP):
@@ -133,11 +134,27 @@ def edit():
         "plates": {"grade": "auto", "sharpen": "cas=strength=0.2"}, "clips": clips, "overlays": [ec],
         "captions": {"wordsFile": "work/words.json", "outputTime": True, "style": "plate", "plateColor": "#56A0FB",
                      "keywordColor": "#FFFFFF", "karaoke": True, "maxWords": 3, "maxChars": 22, "keywords": keywords,
-                     "zones": [{"at": 0, "dur": round(T + 0.01, 3), "top": 0.885}]},
+                     "zones": zones},
         "sfx": {"cues": sorted(cues, key=lambda c: c["at"])}, "tail": END_DUR,
         "dialogueFx": "highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5", "dialogueLufs": -16.0,
     })
     print(f"T={T:.2f}s ({T_FR} frames) + end {END_DUR}s, {len(clips)} clips, {len(W)} words, {len(cues)} sfx")
+
+
+CAP_TOP, CAP_WORDS, CAP_CHARS = 0.915, 3, 16
+
+
+def caption_zones(ow):
+    """The studio keeps runs of English words together (meant for English terms inside Arabic captions), so in an
+    all-English take whole sentences stack into 3-line captions. Zone edges always break a group: give every short
+    phrase (<= 3 words, <= 16 chars, one line) its own zone, all at the same height just below his feet and the bar."""
+    starts, cur = [], None
+    for w, a, b in ow:
+        if cur is None or a - cur[2] > 0.35 or cur[1] >= CAP_WORDS or cur[3] + 1 + len(w) > CAP_CHARS or cur[4]:
+            starts.append(a); cur = [a, 0, b, -1, False]
+        cur[1] += 1; cur[2] = b; cur[3] += 1 + len(w); cur[4] = w[-1] in ".!?"
+    edges = [0.0] + [round(a - 0.01, 3) for a in starts[1:]] + [round(T + 0.01, 3)]
+    return [{"at": edges[i], "dur": round(edges[i + 1] - edges[i], 3), "top": CAP_TOP} for i in range(len(edges) - 1)]
 
 
 def run(c):
