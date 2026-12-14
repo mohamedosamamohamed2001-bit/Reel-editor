@@ -1,0 +1,10 @@
+{
+ "frame": {"media": "main", "from": 148.6, "to": 150.2},
+ "faceH": 92,
+ "faceTop": 560,
+ "eyebrow": "OSM · TECHNIQUE BREAKDOWN",
+ "headline": ["MASTER", "THE SNATCH"],
+ "accent": "SNATCH",
+ "chips": [{"text": "3 PHASES", "blue": true}, {"text": "15 MOVEMENTS"}],
+ "layout": {"fadeStart": 880, "fadeEnd": 1080, "eyebrowY": 990, "headSize": 140, "logo": "bottom"}
+}
