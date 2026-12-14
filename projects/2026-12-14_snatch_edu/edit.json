@@ -1,0 +1,333 @@
+{
+ "title": "Snatch technique breakdown",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "main": "source/main.mov"
+ },
+ "plates": {
+  "grade": "auto",
+  "sharpen": "cas=strength=0.2"
+ },
+ "clips": [
+  {
+   "src": "main",
+   "in": 0.0,
+   "out": 88.3,
+   "zoom": 1.0,
+   "focusY": 0.5
+  },
+  {
+   "src": "main",
+   "in": 89.6,
+   "out": 130.7333,
+   "zoom": 1.035,
+   "focusY": 0.5,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 131.9,
+   "out": 156.6,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "main",
+   "in": 157.0,
+   "out": 162.3,
+   "zoom": 1.035,
+   "focusY": 0.5,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "type": "endCard",
+   "at": 159.4333,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "hook",
+   "grip",
+   "straight",
+   "knees.",
+   "triple",
+   "extend.",
+   "elbows",
+   "high.",
+   "hips.",
+   "overhead.",
+   "deeper",
+   "catch",
+   "slides.",
+   "pull.",
+   "contact",
+   "mid-foot",
+   "chest",
+   "knees",
+   "power",
+   "squat"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 159.443,
+    "top": 0.885
+   }
+  ]
+ },
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.1,
+    "sound": "whoosh_in",
+    "gain_db": -18
+   },
+   {
+    "at": 6.78,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 7.6,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 8.0,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 8.4,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 12.3,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 14.16,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 17.88,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 20.74,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 27.2,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 30.48,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 35.33,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 39.56,
+    "sound": "key",
+    "gain_db": -21
+   },
+   {
+    "at": 42.38,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 50.56,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 57.57,
+    "sound": "key",
+    "gain_db": -21
+   },
+   {
+    "at": 65.5,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 67.22,
+    "sound": "key",
+    "gain_db": -21
+   },
+   {
+    "at": 76.33,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 82.43,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 85.59,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 86.67,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 88.3,
+    "sound": "air",
+    "gain_db": -22
+   },
+   {
+    "at": 88.55,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 95.38,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 99.38,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 102.68,
+    "sound": "key",
+    "gain_db": -21
+   },
+   {
+    "at": 108.97,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 115.73,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 121.1,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 123.26,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 125.98,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 127.72,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 129.06,
+    "sound": "blip",
+    "gain_db": -22
+   },
+   {
+    "at": 129.4333,
+    "sound": "air",
+    "gain_db": -22
+   },
+   {
+    "at": 132.633,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 136.353,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 140.353,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 145.093,
+    "sound": "click",
+    "gain_db": -17
+   },
+   {
+    "at": 154.1333,
+    "sound": "air",
+    "gain_db": -22
+   },
+   {
+    "at": 154.303,
+    "sound": "key",
+    "gain_db": -21
+   },
+   {
+    "at": 159.4333,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 159.4333,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 159.9333,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "textPlate": "#56A0FB"
+}
