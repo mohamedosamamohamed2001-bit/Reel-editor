@@ -1,0 +1,28 @@
+{
+ "frame": {
+  "media": "fg",
+  "from": 0.3,
+  "to": 0.9
+ },
+ "faceH": 300,
+ "faceTop": 360,
+ "eyebrow": "OSM · NUTRITION",
+ "headline": [
+  "WHEY ISN'T",
+  "MAGIC"
+ ],
+ "accent": "MAGIC",
+ "chips": [
+  {
+   "text": "OSM COACH OSAMA",
+   "blue": true
+  }
+ ],
+ "layout": {
+  "fadeStart": 1080,
+  "fadeEnd": 1250,
+  "eyebrowY": 1222,
+  "headSize": 88,
+  "logo": "bottom"
+ }
+}

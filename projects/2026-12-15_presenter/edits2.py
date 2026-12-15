@@ -95,7 +95,8 @@ def build(slug, r, spans, plan, overlays, cues, keywords, music_sections, extra_
     media = {"comp": f"../2026-12-15_presenter/work/{r}_comp2.mp4",
              "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
              "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
-             "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4"}
+             "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4",
+             "fg": f"../2026-12-15_presenter/work/{r}_fg.mp4"}          # cover frame only
     for (s0, s1), items in zip(spans, plan):
         for it in items:
             a, b = max(it["s0"], s0), min(it["s1"], s1)
@@ -160,7 +161,7 @@ def ifit(hook):
             talk(r, 13.90, 17.62, 1.2), talk(r, 17.62, 21.04, 1.24),
             cut("montage", 21.04, 23.40, 0.0),                                             # "ادخل على iFit، هتلاقي كل اللي انت محتاجه"
             cut("unbox", 23.40, 24.14, 9.6, zoom=1.35, focusY=0.56, grade=HLG),           # "وما تنساش": his iFIT order
-            cut("train", 24.14, 24.70, 2.35, zoom=1.12, focusY=0.42, grade=HLG),          # "تستعمل": him training
+            cut("train", 24.14, 24.70, 2.35, zoom=1.12, focusY=0.42, grade=HLG + ",eq=gamma=1.22:saturation=1.05"),          # "تستعمل": him training
             talk(r, 24.70, END, 1.26)]                                                     # "Promo Code OSAMA10 ..."
     TEASE = (11.48, 13.86)                                                                 # "الـWhey بروتين مش بديل سحري للأكل"
     plan = ([[talk(r, *TEASE, 1.2)]] if hook == "B" else []) + [plan]      # one picture list per voice span
