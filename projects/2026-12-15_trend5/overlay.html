@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- Trend 5 POV text (Coach Osama's exact text, 2026-12-15). OSM caption-bar style: white IBM Plex Sans Arabic 700 on solid
+     #56A0FB bars (no blur, no shadow), Latin runs (POV, PT, numbers) in Inter 700. Static for the whole Reel, like the original.
+     Position: spec.top (px) (waist level, below his chin; checked per take against the face box). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Plex; src: url('/osm/fonts/IBMPlexSansArabic-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; }
+#pov { position:absolute; left:0; right:0; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.l { direction:rtl; background:#56A0FB; color:#FFFFFF; border-radius:14px; padding:2px 26px 6px;
+     font:700 56px/1.6 Plex, 'Noto Color Emoji'; white-space:nowrap; }
+.en { font-family:Inter, 'Noto Color Emoji'; font-weight:700; font-size:54px; }
+</style></head><body>
+<div id="pov" class="layer">
+  <div class="l"><span class="en">POV:</span> لما عميل الـ <span class="en">PT</span> بتاعك يسألك</div>
+  <div class="l">لو ينفع يخس <span class="en">30</span> كيلو</div>
+  <div class="l">في <span class="en">14</span> يوم قبل أجازته 😂</div>
+</div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+window.seek = () => {};
+window.ready = (async () => {
+  const S = await (await fetch(q.get("spec") || "/spec.json")).json();
+  window.meta = { dur: S.dur };
+  document.getElementById("pov").style.top = (S.top || 1180) + "px";
+  await document.fonts.ready;
+})();
+</script></body></html>

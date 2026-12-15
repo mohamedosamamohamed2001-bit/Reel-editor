@@ -1,0 +1,63 @@
+{
+ "title": "POV 30 kg in 14 days (stare)",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "take": "source/IMG_7549.MOV"
+ },
+ "plates": {
+  "grade": "auto",
+  "sharpen": "cas=strength=0.2"
+ },
+ "clips": [
+  {
+   "src": "take",
+   "in": 0.1,
+   "out": 4.7333,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focusY": 0.35
+  },
+  {
+   "src": "take",
+   "in": 4.7,
+   "out": 6.1,
+   "freeze": true,
+   "zoom": [
+    1.1,
+    1.1302
+   ],
+   "focusY": 0.35
+  }
+ ],
+ "overlays": [],
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.0,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 2.4,
+    "sound": "impact",
+    "gain_db": -15
+   },
+   {
+    "at": 2.4,
+    "sound": "thump",
+    "gain_db": -18
+   },
+   {
+    "at": 4.82,
+    "sound": "thump",
+    "gain_db": -20
+   }
+  ]
+ },
+ "voiceTrack": "work/music.wav",
+ "textPlate": "#56A0FB"
+}

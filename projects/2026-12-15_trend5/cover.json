@@ -1,0 +1,10 @@
+{
+ "frame": {"media": "take", "from": 3.0, "to": 4.6},
+ "faceH": 150,
+ "faceTop": 380,
+ "eyebrow": "POV",
+ "headline": ["30 KG", "IN 14 DAYS?"],
+ "accent": "14 DAYS?",
+ "chips": [{"text": "OSM COACH OSAMA", "blue": true}],
+ "layout": {"fadeStart": 880, "fadeEnd": 1080, "eyebrowY": 990, "headSize": 150, "logo": "bottom"}
+}
