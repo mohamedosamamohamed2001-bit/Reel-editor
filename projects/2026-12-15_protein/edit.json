@@ -4,7 +4,8 @@
  "width": 1080,
  "height": 1920,
  "media": {
-  "comp": "../2026-12-15_presenter/work/a_comp.mp4"
+  "comp": "../2026-12-15_presenter/work/a_comp.mp4",
+  "fg": "../2026-12-15_presenter/work/a_fg.mp4"
  },
  "plates": {
   "grade": "null",

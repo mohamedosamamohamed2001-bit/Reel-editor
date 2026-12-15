@@ -74,7 +74,7 @@ def write(slug, r, T, clips, ov, cues, keywords, music_sections, extra_end=None)
                               "sections": music_sections + [{"type": "outro", "until": T + END_DUR}]}, gain_db=-15)
     write_edit(proj, {
         "title": slug, "fps": FPS, "width": 1080, "height": 1920,
-        "media": {"comp": f"../2026-12-15_presenter/work/{r}_comp.mp4"},
+        "media": {"comp": f"../2026-12-15_presenter/work/{r}_comp.mp4", "fg": f"../2026-12-15_presenter/work/{r}_fg.mp4"},  # fg: cover frame only
         "plates": {"grade": "null", "sharpen": "cas=strength=0.15"}, "clips": clips, "overlays": ov,
         "captions": {"wordsFile": "work/words.json", "outputTime": True, "style": "plate", "plateColor": "#56A0FB",
                      "keywordColor": "#FFFFFF", "karaoke": True, "maxWords": 3, "maxChars": 22, "keywords": keywords,
