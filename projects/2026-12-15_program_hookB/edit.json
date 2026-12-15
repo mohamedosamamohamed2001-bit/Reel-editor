@@ -4,7 +4,7 @@
  "width": 1080,
  "height": 1920,
  "media": {
-  "comp": "../2026-12-15_presenter/work/b_comp3.mp4",
+  "comp": "../2026-12-15_presenter/work/b_comp4.mp4",
   "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
   "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
   "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4",
@@ -37,8 +37,8 @@
    "src": "comp",
    "in": 2.933333333333333,
    "out": 4.833333333333332,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   },
@@ -55,8 +55,8 @@
    "src": "comp",
    "in": 9.2,
    "out": 12.7,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   },
@@ -73,45 +73,13 @@
    "src": "comp",
    "in": 17.066666666666666,
    "out": 22.099999999999998,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   }
  ],
  "overlays": [
-  {
-   "type": "kineticTitle",
-   "at": 0.06666666666666667,
-   "dur": 2.367,
-   "top": 0.64,
-   "motion": "smooth",
-   "depth": true,
-   "lines": [
-    {
-     "text": "STOP CHANGING",
-     "size": 86
-    },
-    {
-     "text": "YOUR PROGRAM",
-     "size": 86
-    }
-   ]
-  },
-  {
-   "type": "kineticTitle",
-   "at": 2.566666666666667,
-   "dur": 2.833,
-   "top": 0.69,
-   "motion": "smooth",
-   "depth": true,
-   "lines": [
-    {
-     "text": "NEW PROGRAM EVERY MONTH?",
-     "size": 76
-    }
-   ]
-  },
   {
    "type": "kineticTitle",
    "at": 11.666666666666666,

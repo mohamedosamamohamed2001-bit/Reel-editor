@@ -4,7 +4,7 @@
  "width": 1080,
  "height": 1920,
  "media": {
-  "comp": "../2026-12-15_presenter/work/a_comp3.mp4",
+  "comp": "../2026-12-15_presenter/work/a_comp4.mp4",
   "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
   "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
   "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4",
@@ -46,8 +46,8 @@
    "src": "comp",
    "in": 8.566666666666666,
    "out": 11.5,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   },
@@ -55,8 +55,8 @@
    "src": "comp",
    "in": 11.5,
    "out": 13.899999999999999,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   },
@@ -73,8 +73,8 @@
    "src": "comp",
    "in": 17.633333333333333,
    "out": 21.03333333333333,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   },
@@ -109,41 +109,13 @@
    "src": "comp",
    "in": 24.7,
    "out": 27.099999999999998,
-   "zoom": 1.05,
-   "focusY": 0.5238,
+   "zoom": 1.0,
+   "focusY": 0.5,
    "grade": "null",
    "volume": 0
   }
  ],
  "overlays": [
-  {
-   "type": "kineticTitle",
-   "at": 0.06666666666666667,
-   "dur": 2.267,
-   "top": 0.705,
-   "motion": "smooth",
-   "depth": true,
-   "lines": [
-    {
-     "text": "WHEY ISN'T MAGIC",
-     "size": 68
-    }
-   ]
-  },
-  {
-   "type": "kineticTitle",
-   "at": 2.466666666666667,
-   "dur": 2.1,
-   "top": 0.68,
-   "motion": "smooth",
-   "depth": true,
-   "lines": [
-    {
-     "text": "PROTEIN POWDER VS FOOD?",
-     "size": 76
-    }
-   ]
-  },
   {
    "type": "kineticTitle",
    "at": 14.933333333333334,
@@ -167,15 +139,16 @@
    "type": "kineticTitle",
    "at": 27.6,
    "dur": 1.867,
-   "top": 0.645,
+   "top": 0.4,
    "motion": "smooth",
    "depth": true,
    "lines": [
     {
      "text": "OSAMA10",
-     "size": 118
+     "size": 140
     }
    ],
+   "backdrop": true,
    "eyebrow": "PROMO CODE"
   },
   {
