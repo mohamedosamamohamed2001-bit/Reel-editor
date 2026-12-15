@@ -202,8 +202,130 @@ def comp3(r):
          "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", "-shortest", P / f"work/{r}_comp3.mp4"])
 
 
+# v4 (Coach Osama 2026-12-15, reference Reel he sent): split layout. The footage plays in a rounded card at the top
+# (CARD), uncovered; he stands below it, cut out, on a Night background with a faint grid and one Core Blue glow. He is
+# scaled S4 and placed per frame from his measured head (work/headpos.json, smoothed 0.5 s): chin held at CHIN_Y, but his
+# hair never above HAIR_Y (so he never covers the card), face centred. Shoulders/bottom fade out softly (no hard frame edges).
+CARD = (50, 150, 980, 560)          # x, y, w, h (output px)
+CARD_R = 34
+S4, CHIN_Y, HAIR_Y = 0.85, 1495, 728
+FADE4_B, FADE4_S = 110, 70
+
+
+def card_track(r):
+    """the SEGMENTS shots cut for the card (landscape crop), cross-dissolved like bg()"""
+    total = dur(P / f"source/{r}.mov")
+    cw, chh = CARD[2], CARD[3]
+    segs, t0, parts = SEGMENTS[r], 0.0, []
+    look = "eq=brightness=0.0:contrast=1.03:saturation=1.0"
+    for i, (until, src, sin, cx) in enumerate(segs):
+        until = min(until, total)
+        length = until - t0 + (XF if i < len(segs) - 1 else 0)
+        out = P / f"work/{r}_card{i:02d}.mp4"
+        if src == "trend4:products":
+            img = ROOT / "projects/2026-12-13_trend4/piece/products.png"
+            run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", FPS, "-i", img, "-vf",
+                 f"scale={int(cw * 1.2)}:-2,crop={int(cw * 1.2)}:{int(chh * 1.2)}:0:'(ih-oh)*0.45',"
+                 f"zoompan=z='1+0.0005*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s={cw}x{chh}:fps={FPS},setsar=1,{look},format=yuv420p",
+                 "-t", f"{length:.4f}", "-c:v", "libx264", "-crf", "12", "-preset", "fast", out])
+        else:
+            pre = f"{TM}," if src.upper().endswith(".MOV") else ""
+            vf = (f"{pre}fps={FPS},crop='min(iw,ih*{cw}/{chh})':'min(ih,iw*{chh}/{cw})':"
+                  f"'max(0,min(iw-ow,iw*{cx}-ow/2))':'(ih-oh)/2',scale={cw}:{chh}:flags=lanczos,setsar=1,{look},format=yuv420p")
+            run(["ffmpeg", "-v", "error", "-y", "-ss", sin, "-i", P / src, "-vf", vf, "-t", f"{length:.4f}", "-an",
+                 "-c:v", "libx264", "-crf", "12", "-preset", "fast", out])
+        parts.append((out, until - t0)); t0 = until
+    inputs, fc, last, acc = [], [], "0:v", 0.0
+    for f, d in parts:
+        inputs += ["-i", f]
+    for i in range(1, len(parts)):
+        acc += parts[i - 1][1]
+        fc.append(f"[{last}][{i}:v]xfade=transition=fade:duration={XF}:offset={acc - XF / 2:.4f}[x{i}]"); last = f"x{i}"
+    run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(fc), "-map", f"[{last}]", "-t", f"{total:.4f}",
+         "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-pix_fmt", "yuv420p", P / f"work/{r}_card.mp4"])
+
+
+def stage():
+    """static Night background: faint 90 px grid + one soft Core Blue glow behind him"""
+    from PIL import Image
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    base = np.array([10, 15, 22], np.float32)
+    img = np.broadcast_to(base, (H, W, 3)).copy()
+    g = np.exp(-(((xx - 540) / 620) ** 2 + ((yy - 1250) / 560) ** 2))
+    img += g[..., None] * (np.array([86, 160, 251], np.float32) - base) * 0.16
+    grid = ((xx.astype(int) % 90 == 0) | (yy.astype(int) % 90 == 0)).astype(np.float32)
+    img += grid[..., None] * np.array([10, 16, 26], np.float32) * (0.5 + 0.5 * g[..., None])
+    return np.clip(img, 0, 255)
+
+
+def track4(r, n):
+    from scipy.ndimage import gaussian_filter1d
+    d = json.loads((P / "work/headpos.json").read_text())[r]
+    t = np.array([q[0] for q in d]); ok = np.array([q[1] is not None for q in d])
+    q = np.array([[q[1], q[2], q[3]] if q[1] is not None else [0, 0, 0] for q in d], float)
+    ft = np.arange(n) / FPS
+    hair, chin, cx = (gaussian_filter1d(np.interp(ft, t[ok], q[ok, k]), 0.5 * FPS, mode="nearest") for k in range(3))
+    dy = CHIN_Y - S4 * chin
+    dy = np.maximum(dy, HAIR_Y - S4 * hair)          # hair never above HAIR_Y
+    dx = 540 - S4 * cx
+    json.dump({"dx": dx.round(1).tolist(), "dy": dy.round(1).tolist(), "hair": (dy + S4 * hair).round(1).tolist(),
+               "chin": (dy + S4 * chin).round(1).tolist()}, open(P / f"work/{r}_track4.json", "w"))
+    return dx, dy
+
+
+def comp4(r):
+    card_track(r)
+    n = int(round(dur(P / f"work/{r}_fg.mp4") * FPS))
+    dx, dy = track4(r, n)
+    sw, sh = round(W * S4 / 2) * 2, round(H * S4 / 2) * 2
+    cx0, cy0, cw, chh = CARD
+    bgimg = stage()
+    # rounded card mask + 2 px hairline
+    yy, xx = np.mgrid[0:chh, 0:cw].astype(np.float32)
+    ex = np.maximum(np.maximum(CARD_R - xx, xx - (cw - 1 - CARD_R)), 0); ey = np.maximum(np.maximum(CARD_R - yy, yy - (chh - 1 - CARD_R)), 0)
+    dist = np.sqrt(ex ** 2 + ey ** 2) - CARD_R
+    cmask = np.clip(0.5 - dist, 0, 1)[..., None]
+    ring = (np.clip(0.5 - np.abs(dist + 1.5) + 1.0, 0, 1) * 0.10)[..., None]
+    sm = lambda v: v * v * (3 - 2 * v)
+    fade = (sm(np.clip((sh - np.arange(sh, dtype=np.float32)) / FADE4_B, 0, 1))[:, None]
+            * sm(np.clip(np.minimum(np.arange(sw), sw - 1 - np.arange(sw)).astype(np.float32) / FADE4_S, 0, 1))[None, :])
+    rd = lambda f, pf, w, h: subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(f), "-vf", f"scale={w}:{h}:flags=lanczos",
+                                               "-f", "rawvideo", "-pix_fmt", pf, "-"], stdout=subprocess.PIPE)
+    fgp, ap, cp = rd(P / f"work/{r}_fg.mp4", "rgb24", sw, sh), rd(P / f"work/{r}_alpha.mp4", "gray", sw, sh), rd(P / f"work/{r}_card.mp4", "rgb24", cw, chh)
+    out = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
+                            "-i", str(P / f"work/{r}_fg.mp4"), "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "slow", "-crf", "12",
+                            "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
+                            "-c:a", "copy", "-shortest", str(P / f"work/{r}_comp4.mp4")], stdin=subprocess.PIPE)
+    last_card = None
+    for i in range(n):
+        f = fgp.stdout.read(sw * sh * 3); a = ap.stdout.read(sw * sh); c = cp.stdout.read(cw * chh * 3)
+        if len(f) < sw * sh * 3 or len(a) < sw * sh:
+            break
+        if len(c) == cw * chh * 3:
+            last_card = np.frombuffer(c, np.uint8).reshape(chh, cw, 3).astype(np.float32)
+        fr_ = bgimg.copy()
+        reg = fr_[cy0:cy0 + chh, cx0:cx0 + cw]
+        reg[:] = reg * (1 - cmask) + last_card * cmask
+        reg[:] = reg + (255 - reg) * ring
+        fa = np.frombuffer(a, np.uint8).reshape(sh, sw).astype(np.float32) / 255 * fade
+        fi = np.frombuffer(f, np.uint8).reshape(sh, sw, 3).astype(np.float32)
+        x0, y0 = int(round(dx[i])), int(round(dy[i]))
+        # clip the person box to the frame
+        ax0, ay0, ax1, ay1 = max(0, x0), max(0, y0), min(W, x0 + sw), min(H, y0 + sh)
+        sx0, sy0 = ax0 - x0, ay0 - y0
+        al = fa[sy0:sy0 + ay1 - ay0, sx0:sx0 + ax1 - ax0, None]
+        dst = fr_[ay0:ay1, ax0:ax1]
+        dst[:] = dst * (1 - al) + fi[sy0:sy0 + ay1 - ay0, sx0:sx0 + ax1 - ax0] * al
+        out.stdin.write(np.clip(fr_ + 0.5, 0, 255).astype(np.uint8).tobytes())
+        if i % 90 == 0:
+            print(f"comp4 {r}: {i}/{n}", flush=True)
+    out.stdin.close(); out.wait()
+    for p_ in (fgp, ap, cp):
+        p_.kill()
+
+
 if __name__ == "__main__":
     r, step = sys.argv[1], sys.argv[2]
-    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2, "comp3": comp3}
+    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2, "comp3": comp3, "comp4": comp4}
     for s in (["fg", "alpha", "bg", "comp"] if step == "all" else step.split(",")):
         steps[s](r)

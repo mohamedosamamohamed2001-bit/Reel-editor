@@ -9,6 +9,8 @@ exact words), a whoosh + thump, then the IDENTICAL main edit. So both versions o
 title, SFX and the music after the hook.
 
 Changes from v1 he asked for:
+  * v4 (his reference Reel): split layout, footage in a rounded card at the top, him cut out below on Night (pipeline.comp4);
+    no punch-ins; in-band titles removed (no room between chin and captions), statements stay as full title cards, OSAMA10 a code card.
   * v3 (his follow-up: "my picture covers the video behind me, make me a bit smaller, background clear and visible"):
     work/<r>_comp3.mp4 = him at 86 % hung from the top with soft bottom/side edges over the CLEAR background (no blur,
     pipeline.comp3); clips alternate zoom 1.0 / 1.05, focusY from his measured hair line + chin (work/headpos.json) so his
@@ -63,13 +65,9 @@ def framing(r, s0, s1, z):
 
 
 def talk(r, s0, s1, z):
-    """a clip of him (comp3), zoom lowered in 0.01 steps until his chin clears the captions"""
-    while True:
-        fy, chin = framing(r, s0, s1, z)
-        if chin <= CHIN_LIMIT or z <= 1.0:
-            break
-        z = round(z - 0.01, 3)
-    return {"kind": "talk", "s0": s0, "s1": s1, "zoom": z, "focusY": fy, "chin": round(chin, 3)}
+    """v4: a clip of him in the split layout (comp4). The layout is placed per frame in pipeline.comp4 (his chin held,
+    hair under the card), so the clip is shown whole: no punch-in (it would push the footage card off the frame)."""
+    return {"kind": "talk", "s0": s0, "s1": s1, "zoom": 1.0, "focusY": 0.5}
 
 
 def cut(media, s0, s1, src_in, **kw):
@@ -95,7 +93,7 @@ def build(slug, r, spans, plan, overlays, cues, keywords, music_sections, extra_
     shutil.copy(P / f"ref_{r}.txt", proj / "captions_exact.txt")
     W = words(r)
     clips, out_words, t = [], [], 0.0
-    media = {"comp": f"../2026-12-15_presenter/work/{r}_comp3.mp4",
+    media = {"comp": f"../2026-12-15_presenter/work/{r}_comp4.mp4",
              "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
              "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
              "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4",
@@ -173,11 +171,9 @@ def ifit(hook):
     ot = lambda s: fr(off + s)                       # main source time -> output time
     ov, cues = [], []
     if hook == "B":
-        ov.append(title(0.05, off - 0.05, ["WHEY ISN'T MAGIC"], top=0.705, size=68))
         cues += [cue(0.05, "thump", -16), cue(off, "whoosh_in", -15), cue(off + 0.04, "thump", -15)]
-    ov += [title(ot(0.10), ot(2.20), ["PROTEIN POWDER VS FOOD?"], top=0.68, size=76),
-           title(ot(at(W, "بديل") - 0.1), ot(at(W, "بديل") + 1.35), ["NOT A MAGIC", "SUBSTITUTE"], top=0.36, size=104, backdrop=True),
-           title(ot(at(W, "OSAMA10") - 0.12), ot(END), ["OSAMA10"], top=0.645, size=118, eyebrow="PROMO CODE")]
+    ov += [title(ot(at(W, "بديل") - 0.1), ot(at(W, "بديل") + 1.35), ["NOT A MAGIC", "SUBSTITUTE"], top=0.36, size=104, backdrop=True),
+           title(ot(at(W, "OSAMA10") - 0.12), ot(END), ["OSAMA10"], top=0.40, size=140, backdrop=True, eyebrow="PROMO CODE")]
     cues += [cue(ot(0.10), "click", -18), cue(ot(8.58), "thump", -16), cue(ot(at(W, "احتياجك")), "click", -18),
              cue(ot(at(W, "بديل") - 0.1), "thump", -16), cue(ot(at(W, "بديل") + 1.35), "click", -18),
              cue(ot(21.04), "whoosh_in", -17), *[cue(ot(x), "click", -19) for x in (21.96, 22.48)],
@@ -203,10 +199,8 @@ def program(hook):
     ot = lambda s: fr(off + s)
     ov, cues = [], []
     if hook == "B":
-        ov.append(title(0.05, off - 0.05, ["STOP CHANGING", "YOUR PROGRAM"], top=0.64, size=86))
         cues += [cue(0.05, "thump", -16), cue(off, "whoosh_in", -15), cue(off + 0.04, "thump", -15)]
-    ov += [title(ot(0.10), ot(2.92), ["NEW PROGRAM EVERY MONTH?"], top=0.69, size=76),
-           title(ot(9.20), ot(10.60), ["PROGRESS IN THE", "SAME EXERCISE"], top=0.36, size=92, backdrop=True),
+    ov += [title(ot(9.20), ot(10.60), ["PROGRESS IN THE", "SAME EXERCISE"], top=0.36, size=92, backdrop=True),
            title(ot(at(W, "تغيرهاش") - 0.05), ot(END), ["PROGRESS", "NOT THE CALENDAR"], top=0.36, size=96, backdrop=True)]
     cues += [cue(ot(0.10), "click", -18), cue(ot(9.20), "thump", -15), cue(ot(10.60), "click", -18),
              cue(ot(at(W, "الأوزان")), "blip", -19), cue(ot(at(W, "العدات")), "blip", -19), cue(ot(at(W, "التكنيك")), "blip", -19),
