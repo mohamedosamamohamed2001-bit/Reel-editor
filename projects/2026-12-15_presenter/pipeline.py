@@ -143,8 +143,23 @@ def comp(r):
          "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", P / f"work/{r}_comp.mp4"])
 
 
+# v2 (Coach Osama 2026-12-15): he is bigger and the footage behind him recedes. The background is softened (gaussian blur)
+# and dimmed so it reads as context and never competes with his face. He is NOT scaled here: the edit enlarges the whole
+# frame per clip (zoom 1.2-1.26) with a focusY computed from his measured hair line (work/headpos.json), so the top of his
+# head is never cut (a fixed bottom-anchored 1.15x scale cropped his hair whenever he raised his chin).
+BG_SOFT = "gblur=sigma=16:steps=2,eq=brightness=-0.09:saturation=0.82"
+
+
+def comp2(r):
+    run(["ffmpeg", "-v", "error", "-y", "-i", P / f"work/{r}_bg.mp4", "-i", P / f"work/{r}_fg.mp4", "-i", P / f"work/{r}_alpha.mp4",
+         "-filter_complex", f"[0:v]{BG_SOFT}[b];[2:v]format=gray[a];[1:v][a]alphamerge[p];"
+                            "[b][p]overlay=format=auto:shortest=1,format=yuv420p[v]",
+         "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-color_primaries", "bt709",
+         "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", P / f"work/{r}_comp2.mp4"])
+
+
 if __name__ == "__main__":
     r, step = sys.argv[1], sys.argv[2]
-    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp}
+    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2}
     for s in (["fg", "alpha", "bg", "comp"] if step == "all" else step.split(",")):
         steps[s](r)

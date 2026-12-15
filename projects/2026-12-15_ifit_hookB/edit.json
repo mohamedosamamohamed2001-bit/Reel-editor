@@ -1,0 +1,369 @@
+{
+ "title": "2026-12-15_ifit_hookB",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "comp": "../2026-12-15_presenter/work/a_comp2.mp4",
+  "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
+  "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
+  "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4"
+ },
+ "plates": {
+  "grade": "null",
+  "sharpen": "cas=strength=0.15"
+ },
+ "clips": [
+  {
+   "src": "comp",
+   "in": 11.466666666666667,
+   "out": 13.833333333333334,
+   "zoom": 1.2,
+   "focusY": 0.5638,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 0.0,
+   "out": 3.1,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 3.1,
+   "out": 8.566666666666666,
+   "zoom": 1.2,
+   "focusY": 0.5044,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 8.566666666666666,
+   "out": 11.5,
+   "zoom": 1.26,
+   "focusY": 0.4876,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 11.5,
+   "out": 13.899999999999999,
+   "zoom": 1.26,
+   "focusY": 0.5449,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 13.9,
+   "out": 17.633333333333333,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 17.633333333333333,
+   "out": 21.03333333333333,
+   "zoom": 1.24,
+   "focusY": 0.5968,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "montage",
+   "in": 0.0,
+   "zoom": 1,
+   "focusY": 0.5,
+   "grade": "null",
+   "volume": 0,
+   "out": 2.366666666666667
+  },
+  {
+   "src": "unbox",
+   "in": 9.6,
+   "zoom": 1.35,
+   "focusY": 0.56,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "volume": 0,
+   "out": 10.333333333333334
+  },
+  {
+   "src": "train",
+   "in": 2.3666666666666667,
+   "zoom": 1.12,
+   "focusY": 0.42,
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "volume": 0,
+   "out": 2.933333333333333
+  },
+  {
+   "src": "comp",
+   "in": 24.7,
+   "out": 27.099999999999998,
+   "zoom": 1.26,
+   "focusY": 0.5938,
+   "grade": "null",
+   "volume": 0
+  }
+ ],
+ "overlays": [
+  {
+   "type": "kineticTitle",
+   "at": 0.06666666666666667,
+   "dur": 2.267,
+   "top": 0.762,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "WHEY ISN'T MAGIC",
+     "size": 64
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 2.466666666666667,
+   "dur": 2.1,
+   "top": 0.715,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "PROTEIN POWDER VS FOOD?",
+     "size": 76
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 14.933333333333334,
+   "dur": 1.467,
+   "top": 0.36,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "NOT A MAGIC",
+     "size": 104
+    },
+    {
+     "text": "SUBSTITUTE",
+     "size": 104
+    }
+   ],
+   "backdrop": true
+  },
+  {
+   "type": "kineticTitle",
+   "at": 27.6,
+   "dur": 1.867,
+   "top": 0.36,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "OSAMA10",
+     "size": 170
+    }
+   ],
+   "backdrop": true,
+   "eyebrow": "PROMO CODE"
+  },
+  {
+   "type": "endCard",
+   "at": 29.4667,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg",
+   "sub": "CODE OSAMA10"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "البروتين.",
+   "سحري",
+   "iFit،",
+   "OSAMA10",
+   "احتياجك"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 29.477,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.05,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 2.3667,
+    "sound": "whoosh_in",
+    "gain_db": -15
+   },
+   {
+    "at": 2.4067,
+    "sound": "thump",
+    "gain_db": -15
+   },
+   {
+    "at": 2.4667,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 5.4667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 8.0333,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 9.2,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 10.4667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 10.9333,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 12.0667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 12.6333,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 13.8667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 14.9333,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 16.4,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 16.5667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 19.9667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 22.0333,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 23.4,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 24.3333,
+    "sound": "click",
+    "gain_db": -19
+   },
+   {
+    "at": 24.8333,
+    "sound": "click",
+    "gain_db": -19
+   },
+   {
+    "at": 25.3,
+    "sound": "whoosh_in",
+    "gain_db": -19
+   },
+   {
+    "at": 25.7667,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 26.5,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 27.0667,
+    "sound": "whoosh_in",
+    "gain_db": -19
+   },
+   {
+    "at": 27.6,
+    "sound": "slam",
+    "gain_db": -13
+   },
+   {
+    "at": 29.4667,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 29.4667,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 29.9667,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -15
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "textPlate": "#56A0FB"
+}

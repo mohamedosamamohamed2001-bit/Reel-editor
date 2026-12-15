@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- iFIT montage for the protein Reel (Coach Osama 2026-12-15): his words "ادخل على iFit، هتلاقي كل اللي انت محتاجه"
+     over the LIVE iFIT site (ifit-eg.com, captured 2026-12-15, no prices in frame) + his own iFIT product photo (IMG_5663).
+     Shots are timed to the words (seconds from the start of the piece = output 21.04 s):
+       0.00 hero banner (whey)  |  0.92 shop by category  |  1.44 shop by goals (whey tiles)  |  1.90 his iFIT products photo
+     Cards slide up into place (expo ease, motion blur from seek_render sub-frames), slow drift inside each card.
+     Night background, ONE Core Blue glow, "ifit-eg.com" pill under the site cards. Captions are added by the edit (0.815). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0A0F16}
+#glow{position:absolute;left:-200px;top:-260px;width:1480px;height:1300px;
+  background:radial-gradient(closest-side,rgba(86,160,251,.30),rgba(86,160,251,0) 70%)}
+.card{position:absolute;left:70px;top:190px;width:940px;height:1190px;border-radius:44px;overflow:hidden;
+  background:#fff;box-shadow:0 0 0 2px #263244;will-change:transform}
+.card img{position:absolute;left:0;top:0;width:940px}
+#photo{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#photo img{position:absolute;left:-67px;top:-120px;width:1215px;height:2160px}
+#pill{position:absolute;top:1430px;left:50%;padding:16px 38px 18px;border-radius:999px;background:#56A0FB;color:#fff;
+  font:700 46px Inter;letter-spacing:.01em;white-space:nowrap}
+</style></head><body>
+<div id="glow"></div>
+<div class="card" id="c0"><img src="img/s1_hero.jpg"></div>
+<div class="card" id="c1"><img src="img/s2_category.jpg"></div>
+<div class="card" id="c2"><img src="img/s3_goals.jpg"></div>
+<div id="photo"><img src="img/s4_products.jpg"></div>
+<div id="pill">ifit-eg.com</div>
+<script>
+const CUTS = [0, 0.92, 1.44, 1.90];           // shot starts (s)
+const DUR = 2.36;
+const SLIDE = 0.22;                            // card entrance
+const expo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const $ = id => document.getElementById(id);
+const cards = [$("c0"), $("c1"), $("c2")];
+// image drift inside each card (px over the shot): hero holds the banner, the grids scroll gently
+const DRIFT = [[0, -30], [-30, -150], [-40, -160]];
+const HEIGHTS = [1480 * 940 / 1170, 1560 * 940 / 1170, 1560 * 940 / 1170];
+window.ready = Promise.all([...document.images].map(i => i.decode())).then(() => document.fonts.ready);
+window.seek = (t) => {
+  for (let i = 0; i < 3; i++) {
+    const s = CUTS[i], e = CUTS[i + 1];
+    const c = cards[i], img = c.firstChild;
+    const on = t >= s && t < e + SLIDE;        // stays under the next card while it slides in
+    c.style.display = on ? "block" : "none";
+    if (!on) continue;
+    const k = expo(clamp((t - s) / SLIDE));
+    const y = i === 0 ? (1 - k) * 120 : (1 - k) * 1500;       // first card rises a little, the others slide up over it
+    const sc = i === 0 ? 0.94 + 0.06 * k : 1;
+    // leaving: pushed back while the next card covers it
+    const out = expo(clamp((t - e) / SLIDE));
+    c.style.transform = `translateY(${y - out * 60}px) scale(${sc - out * 0.05})`;
+    c.style.opacity = i === 0 ? Math.min(1, k * 1.6) : 1;
+    c.style.zIndex = 10 + i;
+    const p = clamp((t - s) / (e - s));
+    const [d0, d1] = DRIFT[i];
+    img.style.transform = `translateY(${d0 + (d1 - d0) * p}px)`;
+    c.style.height = Math.min(1190, HEIGHTS[i] - 10) + "px";
+  }
+  // product photo: full bleed, rises in, slow push
+  const ph = $("photo"), s3 = CUTS[3];
+  ph.style.display = t >= s3 ? "block" : "none";
+  if (t >= s3) {
+    const k = expo(clamp((t - s3) / SLIDE));
+    const p = clamp((t - s3) / (DUR - s3));
+    ph.style.transform = `translateY(${(1 - k) * 1920}px)`;
+    ph.style.zIndex = 20;
+    ph.firstChild.style.transform = `scale(${1 + 0.05 * p})`;
+  }
+  // pill: in with the first card, out when the photo arrives
+  const pin = expo(clamp((t - 0.12) / 0.25)), pout = clamp((t - s3) / 0.12);
+  $("pill").style.opacity = pin * (1 - pout);
+  $("pill").style.transform = `translateX(-50%) translateY(${(1 - pin) * 30}px)`;
+  $("pill").style.zIndex = 30;
+};
+</script></body></html>

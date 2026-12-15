@@ -1,0 +1,304 @@
+{
+ "title": "2026-12-15_program_hookB",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "comp": "../2026-12-15_presenter/work/b_comp2.mp4",
+  "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
+  "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
+  "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4"
+ },
+ "plates": {
+  "grade": "null",
+  "sharpen": "cas=strength=0.15"
+ },
+ "clips": [
+  {
+   "src": "comp",
+   "in": 19.4,
+   "out": 21.866666666666667,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 0.0,
+   "out": 2.9333333333333336,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 2.933333333333333,
+   "out": 4.833333333333332,
+   "zoom": 1.26,
+   "focusY": 0.6032,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 4.833333333333333,
+   "out": 9.2,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 9.2,
+   "out": 12.7,
+   "zoom": 1.26,
+   "focusY": 0.5918,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 12.7,
+   "out": 17.06666666666667,
+   "zoom": 1.2,
+   "focusY": 0.5833,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "comp",
+   "in": 17.066666666666666,
+   "out": 22.099999999999998,
+   "zoom": 1.26,
+   "focusY": 0.5668,
+   "grade": "null",
+   "volume": 0
+  }
+ ],
+ "overlays": [
+  {
+   "type": "kineticTitle",
+   "at": 0.06666666666666667,
+   "dur": 2.367,
+   "top": 0.665,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "STOP CHANGING",
+     "size": 84
+    },
+    {
+     "text": "YOUR PROGRAM",
+     "size": 84
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 2.566666666666667,
+   "dur": 2.833,
+   "top": 0.72,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "NEW PROGRAM EVERY MONTH?",
+     "size": 74
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 11.666666666666666,
+   "dur": 1.4,
+   "top": 0.36,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "PROGRESS IN THE",
+     "size": 92
+    },
+    {
+     "text": "SAME EXERCISE",
+     "size": 92
+    }
+   ],
+   "backdrop": true
+  },
+  {
+   "type": "kineticTitle",
+   "at": 22.2,
+   "dur": 2.367,
+   "top": 0.36,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "PROGRESS",
+     "size": 96
+    },
+    {
+     "text": "NOT THE CALENDAR",
+     "size": 96
+    }
+   ],
+   "backdrop": true
+  },
+  {
+   "type": "endCard",
+   "at": 24.5667,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "Plateau",
+   "بتتطور",
+   "الأوزان،",
+   "العدات،",
+   "شهر"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 24.577,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.05,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 2.4667,
+    "sound": "whoosh_in",
+    "gain_db": -15
+   },
+   {
+    "at": 2.5067,
+    "sound": "thump",
+    "gain_db": -15
+   },
+   {
+    "at": 2.5667,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 5.4,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 7.3,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 11.6667,
+    "sound": "thump",
+    "gain_db": -15
+   },
+   {
+    "at": 11.6667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 13.0667,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 15.1667,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 15.1667,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 16.2333,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 16.2333,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 17.4333,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 17.9333,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 19.5333,
+    "sound": "thump",
+    "gain_db": -15
+   },
+   {
+    "at": 19.6333,
+    "sound": "whoosh_in",
+    "gain_db": -23
+   },
+   {
+    "at": 22.2,
+    "sound": "slam",
+    "gain_db": -14
+   },
+   {
+    "at": 24.5667,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 24.5667,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 25.0667,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -15
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=70,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "textPlate": "#56A0FB"
+}
