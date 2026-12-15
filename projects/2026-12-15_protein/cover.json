@@ -1,0 +1,10 @@
+{
+ "frame": {"media": "comp", "from": 3.4, "to": 5.4},
+ "faceH": 300,
+ "faceTop": 360,
+ "eyebrow": "OSM · NUTRITION",
+ "headline": ["PROTEIN POWDER", "VS FOOD?"],
+ "accent": "VS FOOD?",
+ "chips": [{"text": "OSM COACH OSAMA", "blue": true}],
+ "layout": {"fadeStart": 880, "fadeEnd": 1080, "eyebrowY": 990, "headSize": 132, "logo": "bottom"}
+}

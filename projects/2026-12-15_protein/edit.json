@@ -75,113 +75,54 @@
  "overlays": [
   {
    "type": "kineticTitle",
-   "at": 0.15,
-   "dur": 2.85,
-   "top": 0.6,
+   "at": 1.9,
+   "dur": 1.2,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "PROTEIN POWDER",
-     "size": 92
+     "size": 104
     },
     {
      "text": "VS FOOD?",
-     "size": 92
-    }
-   ]
-  },
-  {
-   "type": "iconPop",
-   "at": 6.18,
-   "dur": 2.37,
-   "top": 0.57,
-   "items": [
-    {
-     "icon": "CupSoda",
-     "label": "SUPPLEMENT"
-    },
-    {
-     "icon": "Drumstick",
-     "label": "CHICKEN"
-    },
-    {
-     "icon": "Beef",
-     "label": "MEAT"
-    }
-   ]
-  },
-  {
-   "type": "checklist",
-   "at": 9.6,
-   "dur": 1.88,
-   "top": 0.6,
-   "scale": 1.25,
-   "items": [
-    {
-     "at": 0.66,
-     "text": "HIT YOUR DAILY PROTEIN"
+     "size": 104
     }
    ]
   },
   {
    "type": "kineticTitle",
-   "at": 12.58,
-   "dur": 1.62,
-   "top": 0.6,
+   "at": 12.566666666666666,
+   "dur": 1.467,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "NOT A MAGIC",
-     "size": 96
+     "size": 104
     },
     {
      "text": "SUBSTITUTE",
-     "size": 96
-    }
-   ]
-  },
-  {
-   "type": "iconPop",
-   "at": 14.85,
-   "dur": 2.65,
-   "top": 0.57,
-   "items": [
-    {
-     "icon": "Zap",
-     "label": "EASY"
-    },
-    {
-     "icon": "Clock",
-     "label": "FAST"
-    }
-   ]
-  },
-  {
-   "type": "checklist",
-   "at": 21.41,
-   "dur": 1.89,
-   "top": 0.6,
-   "scale": 1.25,
-   "items": [
-    {
-     "at": 0.0,
-     "text": "ORDER FROM iFIT"
+     "size": 104
     }
    ]
   },
   {
    "type": "kineticTitle",
-   "at": 25.24,
-   "dur": 1.84,
-   "top": 0.6,
+   "at": 25.233333333333334,
+   "dur": 1.867,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "OSAMA10",
-     "size": 150
+     "size": 170
     }
    ],
    "eyebrow": "PROMO CODE"
@@ -216,21 +157,21 @@
    {
     "at": 0,
     "dur": 27.11,
-    "top": 0.78
+    "top": 0.815
    }
   ]
  },
  "sfx": {
   "cues": [
    {
-    "at": 0.1,
-    "sound": "whoosh_in",
-    "gain_db": -17
-   },
-   {
-    "at": 0.18,
+    "at": 1.9,
     "sound": "thump",
     "gain_db": -16
+   },
+   {
+    "at": 3.1,
+    "sound": "click",
+    "gain_db": -18
    },
    {
     "at": 3.1,
@@ -243,29 +184,14 @@
     "gain_db": -23
    },
    {
-    "at": 6.28,
-    "sound": "blip",
-    "gain_db": -20
-   },
-   {
     "at": 6.82,
     "sound": "whoosh_in",
     "gain_db": -23
    },
    {
-    "at": 7.7,
-    "sound": "blip",
-    "gain_db": -20
-   },
-   {
     "at": 8.1,
     "sound": "whoosh_in",
     "gain_db": -23
-   },
-   {
-    "at": 8.14,
-    "sound": "blip",
-    "gain_db": -20
    },
    {
     "at": 8.58,
@@ -280,7 +206,7 @@
    {
     "at": 10.26,
     "sound": "click",
-    "gain_db": -15
+    "gain_db": -17
    },
    {
     "at": 11.5,
@@ -289,23 +215,18 @@
    },
    {
     "at": 12.58,
-    "sound": "click",
+    "sound": "thump",
     "gain_db": -16
+   },
+   {
+    "at": 14.03,
+    "sound": "click",
+    "gain_db": -18
    },
    {
     "at": 14.2,
     "sound": "whoosh_in",
     "gain_db": -23
-   },
-   {
-    "at": 14.9,
-    "sound": "blip",
-    "gain_db": -20
-   },
-   {
-    "at": 15.48,
-    "sound": "blip",
-    "gain_db": -20
    },
    {
     "at": 17.6,
@@ -320,7 +241,7 @@
    {
     "at": 21.46,
     "sound": "click",
-    "gain_db": -15
+    "gain_db": -16
    },
    {
     "at": 23.4,

@@ -64,94 +64,58 @@
  "overlays": [
   {
    "type": "kineticTitle",
-   "at": 0.15,
-   "dur": 4.55,
-   "top": 0.6,
+   "at": 3.3,
+   "dur": 1.533,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "NEW PROGRAM",
-     "size": 92
+     "size": 104
     },
     {
      "text": "EVERY MONTH?",
-     "size": 92
+     "size": 104
     }
    ]
   },
   {
    "type": "kineticTitle",
-   "at": 5.6,
-   "dur": 3.45,
-   "top": 0.6,
+   "at": 9.2,
+   "dur": 1.4,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
-   "lines": [
-    {
-     "text": "REPEATING",
-     "size": 100
-    },
-    {
-     "text": "≠ PLATEAU",
-     "size": 100
-    }
-   ]
-  },
-  {
-   "type": "kineticTitle",
-   "at": 9.3,
-   "dur": 3.25,
-   "top": 0.6,
-   "motion": "smooth",
-   "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "PROGRESS IN THE",
-     "size": 84
+     "size": 92
     },
     {
      "text": "SAME EXERCISE",
-     "size": 84
-    }
-   ]
-  },
-  {
-   "type": "checklist",
-   "at": 12.6,
-   "dur": 4.4,
-   "top": 0.58,
-   "scale": 1.25,
-   "items": [
-    {
-     "at": 0.1,
-     "text": "+ WEIGHT"
-    },
-    {
-     "at": 1.18,
-     "text": "+ REPS"
-    },
-    {
-     "at": 2.86,
-     "text": "BETTER TECHNIQUE"
+     "size": 92
     }
    ]
   },
   {
    "type": "kineticTitle",
-   "at": 19.73,
-   "dur": 2.35,
-   "top": 0.6,
+   "at": 19.733333333333334,
+   "dur": 2.367,
+   "top": 0.36,
    "motion": "smooth",
    "depth": true,
+   "backdrop": true,
    "lines": [
     {
      "text": "PROGRESS",
-     "size": 92
+     "size": 96
     },
     {
      "text": "NOT THE CALENDAR",
-     "size": 92
+     "size": 96
     }
    ]
   },
@@ -184,36 +148,31 @@
    {
     "at": 0,
     "dur": 22.11,
-    "top": 0.78
+    "top": 0.815
    }
   ]
  },
  "sfx": {
   "cues": [
    {
-    "at": 0.1,
-    "sound": "whoosh_in",
-    "gain_db": -17
-   },
-   {
-    "at": 0.18,
-    "sound": "thump",
-    "gain_db": -16
-   },
-   {
     "at": 2.92,
     "sound": "whoosh_in",
     "gain_db": -23
    },
    {
+    "at": 3.3,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 4.82,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
     "at": 4.82,
     "sound": "whoosh_in",
     "gain_db": -23
-   },
-   {
-    "at": 5.6,
-    "sound": "click",
-    "gain_db": -16
    },
    {
     "at": 9.2,
@@ -224,6 +183,11 @@
     "at": 9.2,
     "sound": "whoosh_in",
     "gain_db": -23
+   },
+   {
+    "at": 10.6,
+    "sound": "click",
+    "gain_db": -18
    },
    {
     "at": 12.7,
