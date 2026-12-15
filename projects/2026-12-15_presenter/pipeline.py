@@ -208,7 +208,7 @@ def comp3(r):
 # hair never above HAIR_Y (so he never covers the card), face centred. Shoulders/bottom fade out softly (no hard frame edges).
 CARD = (50, 150, 980, 560)          # x, y, w, h (output px)
 CARD_R = 34
-S4, CHIN_Y, HAIR_Y = 0.85, 1495, 728
+S4_MAX, CHIN_Y, HAIR_Y, CHIN_MAX = 0.85, 1470, 728, 1500   # chin held at CHIN_Y, never below CHIN_MAX
 FADE4_B, FADE4_S = 110, 70
 
 
@@ -258,8 +258,16 @@ def stage():
     return np.clip(img, 0, 255)
 
 
+def s4(r):
+    """his scale per take: the 99th-percentile head (hair to chin) fits between HAIR_Y and CHIN_MAX"""
+    d = json.loads((P / "work/headpos.json").read_text())[r]
+    h = np.percentile([q[2] - q[1] for q in d if q[1] is not None], 99)
+    return round(min(S4_MAX, (CHIN_MAX - HAIR_Y) / h), 3)
+
+
 def track4(r, n):
     from scipy.ndimage import gaussian_filter1d
+    S4 = s4(r)
     d = json.loads((P / "work/headpos.json").read_text())[r]
     t = np.array([q[0] for q in d]); ok = np.array([q[1] is not None for q in d])
     q = np.array([[q[1], q[2], q[3]] if q[1] is not None else [0, 0, 0] for q in d], float)
@@ -273,10 +281,12 @@ def track4(r, n):
     return dx, dy
 
 
-def comp4(r):
-    card_track(r)
+def comp4(r, card=True):
+    if card or not (P / f"work/{r}_card.mp4").exists():
+        card_track(r)
     n = int(round(dur(P / f"work/{r}_fg.mp4") * FPS))
     dx, dy = track4(r, n)
+    S4 = s4(r)
     sw, sh = round(W * S4 / 2) * 2, round(H * S4 / 2) * 2
     cx0, cy0, cw, chh = CARD
     bgimg = stage()
@@ -326,6 +336,6 @@ def comp4(r):
 
 if __name__ == "__main__":
     r, step = sys.argv[1], sys.argv[2]
-    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2, "comp3": comp3, "comp4": comp4}
+    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2, "comp3": comp3, "comp4": comp4, "comp4p": lambda r: comp4(r, card=False)}
     for s in (["fg", "alpha", "bg", "comp"] if step == "all" else step.split(",")):
         steps[s](r)
