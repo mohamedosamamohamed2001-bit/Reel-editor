@@ -9,10 +9,11 @@ exact words), a whoosh + thump, then the IDENTICAL main edit. So both versions o
 title, SFX and the music after the hook.
 
 Changes from v1 he asked for:
-  * He is bigger: every clip zooms 1.2-1.26 on work/<r>_comp2.mp4 (= v1 composite with a softened, dimmed background,
-    pipeline.py comp2). focusY per clip is computed from his measured hair line + chin (work/headpos.json, MODNet matte +
-    YuNet at 10 fps) so the top of his head is never cut and his chin stays above the captions.
-  * Background less visible + slightly blurred (pipeline.BG_SOFT).
+  * v3 (his follow-up: "my picture covers the video behind me, make me a bit smaller, background clear and visible"):
+    work/<r>_comp3.mp4 = him at 86 % hung from the top with soft bottom/side edges over the CLEAR background (no blur,
+    pipeline.comp3); clips alternate zoom 1.0 / 1.05, focusY from his measured hair line + chin (work/headpos.json) so his
+    head is never cut and his chin stays above the captions; hook titles sit just under his measured chin.
+    (v2 had him zoomed 1.2-1.26 over a blurred background: comp2.)
   * iFIT section rebuilt: his words "ادخل على iFit، هتلاقي كل اللي انت محتاجه" over the LIVE iFIT site (piece/ifit_montage.html:
     hero, shop by category, whey tiles; no prices) + his iFIT products photo; "وما تنساش" over his iFIT unboxing, "تستعمل"
     over his own training clip, back to him on "Promo Code", OSAMA10 code card, end card "CODE OSAMA10".
@@ -29,7 +30,7 @@ ROOT = P.parents[1]
 sys.path.insert(0, str(ROOT / "projects/_c5"))
 from common import cue, end_card, end_card_sfx, make_music, write_edit, END_DUR  # noqa: E402
 sys.path.insert(0, str(P))
-from pipeline import SEGMENTS  # noqa: E402
+from pipeline import SEGMENTS, FG3_SCALE, FG3_TOP  # noqa: E402
 
 FPS, H = 30, 1920
 fr = lambda t: round(t * FPS) / FPS
@@ -51,7 +52,9 @@ def at(W, text, n=0):
 
 def framing(r, s0, s1, z):
     """focusY for zoom z over source span s0-s1: as low as possible (chin up) while the hair keeps HAIR_MARGIN."""
-    v = [q for q in HEAD[r] if q[1] is not None and s0 - 0.05 <= q[0] <= s1 + 0.05]
+    # his measured hair line / chin (source px) mapped into comp3, where he is scaled FG3_SCALE and hung at FG3_TOP
+    v = [(q[0], FG3_TOP + FG3_SCALE * q[1], FG3_TOP + FG3_SCALE * q[2]) for q in HEAD[r]
+         if q[1] is not None and s0 - 0.05 <= q[0] <= s1 + 0.05]
     hair = min(q[1] for q in v)
     ch = H / z
     y = max(0.0, min(H - ch, hair - HAIR_MARGIN / z))
@@ -60,12 +63,12 @@ def framing(r, s0, s1, z):
 
 
 def talk(r, s0, s1, z):
-    """a clip of him (comp2), zoom lowered in 0.02 steps until his chin clears the captions"""
+    """a clip of him (comp3), zoom lowered in 0.01 steps until his chin clears the captions"""
     while True:
         fy, chin = framing(r, s0, s1, z)
-        if chin <= CHIN_LIMIT or z <= 1.12:
+        if chin <= CHIN_LIMIT or z <= 1.0:
             break
-        z = round(z - 0.02, 3)
+        z = round(z - 0.01, 3)
     return {"kind": "talk", "s0": s0, "s1": s1, "zoom": z, "focusY": fy, "chin": round(chin, 3)}
 
 
@@ -92,7 +95,7 @@ def build(slug, r, spans, plan, overlays, cues, keywords, music_sections, extra_
     shutil.copy(P / f"ref_{r}.txt", proj / "captions_exact.txt")
     W = words(r)
     clips, out_words, t = [], [], 0.0
-    media = {"comp": f"../2026-12-15_presenter/work/{r}_comp2.mp4",
+    media = {"comp": f"../2026-12-15_presenter/work/{r}_comp3.mp4",
              "montage": "../2026-12-15_presenter/work/ifit_montage.mp4",
              "unbox": "../2026-12-15_presenter/source/ifit/new_copy5F20.mov",
              "train": "../2026-12-15_presenter/source/ifit/ifit_7DD.mp4",
@@ -157,24 +160,24 @@ def bg_changes(r, s0, s1):
 def ifit(hook):
     r, W = "a", words("a")
     END = fr(27.10)
-    plan = [talk(r, 0, 3.10, 1.2), talk(r, 3.10, 8.58, 1.2), talk(r, 8.58, 11.50, 1.26), talk(r, 11.50, 13.90, 1.26),
-            talk(r, 13.90, 17.62, 1.2), talk(r, 17.62, 21.04, 1.24),
+    plan = [talk(r, 0, 3.10, 1.0), talk(r, 3.10, 8.58, 1.0), talk(r, 8.58, 11.50, 1.05), talk(r, 11.50, 13.90, 1.05),
+            talk(r, 13.90, 17.62, 1.0), talk(r, 17.62, 21.04, 1.05),
             cut("montage", 21.04, 23.40, 0.0),                                             # "ادخل على iFit، هتلاقي كل اللي انت محتاجه"
             cut("unbox", 23.40, 24.14, 9.6, zoom=1.35, focusY=0.56, grade=HLG),           # "وما تنساش": his iFIT order
             cut("train", 24.14, 24.70, 2.35, zoom=1.12, focusY=0.42, grade=HLG + ",eq=gamma=1.22:saturation=1.05"),          # "تستعمل": him training
-            talk(r, 24.70, END, 1.26)]                                                     # "Promo Code OSAMA10 ..."
+            talk(r, 24.70, END, 1.05)]                                                     # "Promo Code OSAMA10 ..."
     TEASE = (11.48, 13.86)                                                                 # "الـWhey بروتين مش بديل سحري للأكل"
-    plan = ([[talk(r, *TEASE, 1.2)]] if hook == "B" else []) + [plan]      # one picture list per voice span
+    plan = ([[talk(r, *TEASE, 1.0)]] if hook == "B" else []) + [plan]      # one picture list per voice span
     spans = ([TEASE] if hook == "B" else []) + [(0.0, END)]
     off = fr(TEASE[1] - TEASE[0]) if hook == "B" else 0.0
     ot = lambda s: fr(off + s)                       # main source time -> output time
     ov, cues = [], []
     if hook == "B":
-        ov.append(title(0.05, off - 0.05, ["WHEY ISN'T MAGIC"], top=0.768, size=60))
+        ov.append(title(0.05, off - 0.05, ["WHEY ISN'T MAGIC"], top=0.705, size=68))
         cues += [cue(0.05, "thump", -16), cue(off, "whoosh_in", -15), cue(off + 0.04, "thump", -15)]
-    ov += [title(ot(0.10), ot(2.20), ["PROTEIN POWDER VS FOOD?"], top=0.715, size=76),
+    ov += [title(ot(0.10), ot(2.20), ["PROTEIN POWDER VS FOOD?"], top=0.68, size=76),
            title(ot(at(W, "بديل") - 0.1), ot(at(W, "بديل") + 1.35), ["NOT A MAGIC", "SUBSTITUTE"], top=0.36, size=104, backdrop=True),
-           title(ot(at(W, "OSAMA10") - 0.12), ot(END), ["OSAMA10"], top=0.672, size=112, eyebrow="PROMO CODE")]
+           title(ot(at(W, "OSAMA10") - 0.12), ot(END), ["OSAMA10"], top=0.645, size=118, eyebrow="PROMO CODE")]
     cues += [cue(ot(0.10), "click", -18), cue(ot(8.58), "thump", -16), cue(ot(at(W, "احتياجك")), "click", -18),
              cue(ot(at(W, "بديل") - 0.1), "thump", -16), cue(ot(at(W, "بديل") + 1.35), "click", -18),
              cue(ot(21.04), "whoosh_in", -17), *[cue(ot(x), "click", -19) for x in (21.96, 22.48)],
@@ -191,18 +194,18 @@ def ifit(hook):
 def program(hook):
     r, W = "b", words("b")
     END = fr(22.10)
-    plan = [talk(r, 0, 2.92, 1.2), talk(r, 2.92, 4.82, 1.26), talk(r, 4.82, 9.20, 1.2), talk(r, 9.20, 12.70, 1.26),
-            talk(r, 12.70, 17.08, 1.2), talk(r, 17.08, END, 1.26)]
+    plan = [talk(r, 0, 2.92, 1.0), talk(r, 2.92, 4.82, 1.05), talk(r, 4.82, 9.20, 1.0), talk(r, 9.20, 12.70, 1.05),
+            talk(r, 12.70, 17.08, 1.0), talk(r, 17.08, END, 1.05)]
     TEASE = (19.40, 21.85)                                                                 # "ما تغيرهاش لمجرد إنه عدى شهر وخلاص"
-    plan = ([[talk(r, *TEASE, 1.2)]] if hook == "B" else []) + [plan]
+    plan = ([[talk(r, *TEASE, 1.0)]] if hook == "B" else []) + [plan]
     spans = ([TEASE] if hook == "B" else []) + [(0.0, END)]
     off = fr(TEASE[1] - TEASE[0]) if hook == "B" else 0.0
     ot = lambda s: fr(off + s)
     ov, cues = [], []
     if hook == "B":
-        ov.append(title(0.05, off - 0.05, ["STOP CHANGING", "YOUR PROGRAM"], top=0.665, size=84))
+        ov.append(title(0.05, off - 0.05, ["STOP CHANGING", "YOUR PROGRAM"], top=0.64, size=86))
         cues += [cue(0.05, "thump", -16), cue(off, "whoosh_in", -15), cue(off + 0.04, "thump", -15)]
-    ov += [title(ot(0.10), ot(2.92), ["NEW PROGRAM EVERY MONTH?"], top=0.72, size=74),
+    ov += [title(ot(0.10), ot(2.92), ["NEW PROGRAM EVERY MONTH?"], top=0.69, size=76),
            title(ot(9.20), ot(10.60), ["PROGRESS IN THE", "SAME EXERCISE"], top=0.36, size=92, backdrop=True),
            title(ot(at(W, "تغيرهاش") - 0.05), ot(END), ["PROGRESS", "NOT THE CALENDAR"], top=0.36, size=96, backdrop=True)]
     cues += [cue(ot(0.10), "click", -18), cue(ot(9.20), "thump", -15), cue(ot(10.60), "click", -18),

@@ -158,8 +158,52 @@ def comp2(r):
          "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", P / f"work/{r}_comp2.mp4"])
 
 
+# v3 (Coach Osama 2026-12-15, after v2): "my picture covers the video behind me: make me a bit smaller, I want the
+# background clear and visible". He is scaled FG3_SCALE and hung from the top (hair stays in frame, chin rises well above
+# the captions); his cut-out fades out softly over the bottom FG3_FADE_B and side FG3_FADE_S px of his scaled frame
+# (fade_mask), so the straight edges of the original frame (shoulders, bottom) never show as hard lines. Background: no blur, only a light dim.
+FG3_SCALE, FG3_TOP = 0.86, 40
+FG3_FADE_B, FG3_FADE_S = 240, 60      # soft falloff (px) at the bottom and side edges of his scaled frame
+BG_CLEAR = "eq=brightness=-0.03:saturation=0.97"
+
+
+def fg3_box():
+    w, h = round(1080 * FG3_SCALE / 2) * 2, round(1920 * FG3_SCALE / 2) * 2
+    return w, h, (1080 - w) // 2, FG3_TOP
+
+
+def fade_mask():
+    """static 1080x1920 gray mask (output frame): 1 inside his scaled frame, a short smooth falloff at its bottom and side
+    edges, so the straight edges of the original frame (shoulders, bottom) never show as hard lines."""
+    import numpy as np
+    from PIL import Image
+    w, h, x0, y0 = fg3_box()
+    m = np.zeros((1920, 1080), np.float32)
+    ys, xs = np.arange(h, dtype=np.float32), np.arange(w, dtype=np.float32)
+    sm = lambda v: v * v * (3 - 2 * v)
+    fy = sm(np.clip((h - ys) / FG3_FADE_B, 0, 1))
+    fx = sm(np.clip(np.minimum(xs, w - 1 - xs) / FG3_FADE_S, 0, 1))
+    m[y0:y0 + h, x0:x0 + w] = fy[:, None] * fx[None, :]
+    out = P / "work/fg3_mask.png"
+    Image.fromarray((m * 255).round().astype(np.uint8)).save(out)
+    return out
+
+
+def comp3(r):
+    w, h, x0, y0 = fg3_box()
+    mask = fade_mask()
+    fit = f"scale={w}:{h}:flags=lanczos,pad=1080:1920:{x0}:{y0}:color=black"
+    run(["ffmpeg", "-v", "error", "-y", "-i", P / f"work/{r}_bg.mp4", "-i", P / f"work/{r}_fg.mp4", "-i", P / f"work/{r}_alpha.mp4",
+         "-loop", "1", "-i", mask,
+         "-filter_complex", f"[0:v]{BG_CLEAR}[b];[1:v]{fit}[f];[2:v]format=gray,{fit}[a0];[3:v]format=gray[m];"
+                            "[a0][m]blend=all_mode=multiply[a];[f][a]alphamerge[p];"
+                            "[b][p]overlay=format=auto:shortest=1,format=yuv420p[v]",
+         "-map", "[v]", "-map", "1:a", "-c:v", "libx264", "-crf", "12", "-preset", "slow", "-color_primaries", "bt709",
+         "-color_trc", "bt709", "-colorspace", "bt709", "-c:a", "copy", "-shortest", P / f"work/{r}_comp3.mp4"])
+
+
 if __name__ == "__main__":
     r, step = sys.argv[1], sys.argv[2]
-    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2}
+    steps = {"fg": fg, "alpha": alpha, "bg": bg, "comp": comp, "comp2": comp2, "comp3": comp3}
     for s in (["fg", "alpha", "bg", "comp"] if step == "all" else step.split(",")):
         steps[s](r)
