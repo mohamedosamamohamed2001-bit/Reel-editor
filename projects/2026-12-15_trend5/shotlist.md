@@ -36,3 +36,9 @@ Original: "POV: When your PT Client Asks you if they can lose 30kg in 14 days be
 
 Placement: centred at his waist/thigh level (as in the original), never over or above his head.
 OSM style: IBM Plex Sans Arabic 700, white text on the #56A0FB bar, "POV" in Inter.
+
+## Approved text (Coach Osama 2026-12-15), use exactly
+POV: لما عميل الـ PT بتاعك يسألك لو ينفع يخس 30 كيلو في 14 يوم قبل أجازته 😂
+
+OSM style: white Arabic text on the #56A0FB bar, waist level, never over his face or head. Serious face throughout.
+Timing, movements and music as the original. Face swap declined again: his own take is needed (shot list above).
