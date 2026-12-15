@@ -100,7 +100,7 @@
    "in": 2.3666666666666667,
    "zoom": 1.12,
    "focusY": 0.42,
-   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv",
+   "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,eq=gamma=1.22:saturation=1.05",
    "volume": 0,
    "out": 2.933333333333333
   },
@@ -119,13 +119,13 @@
    "type": "kineticTitle",
    "at": 0.06666666666666667,
    "dur": 2.267,
-   "top": 0.762,
+   "top": 0.768,
    "motion": "smooth",
    "depth": true,
    "lines": [
     {
      "text": "WHEY ISN'T MAGIC",
-     "size": 64
+     "size": 60
     }
    ]
   },
@@ -166,16 +166,15 @@
    "type": "kineticTitle",
    "at": 27.6,
    "dur": 1.867,
-   "top": 0.36,
+   "top": 0.672,
    "motion": "smooth",
    "depth": true,
    "lines": [
     {
      "text": "OSAMA10",
-     "size": 170
+     "size": 112
     }
    ],
-   "backdrop": true,
    "eyebrow": "PROMO CODE"
   },
   {
