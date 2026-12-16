@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- OSM "Gym Floor Etiquette" series sting (Coach Osama 2026-12-16). 1080x1920, 1.8 s, 30 fps.
+     Concept: the gym floor marks the rule. Floor-tape lines slash across a rubber gym floor, the rule number lands,
+     the rule is written, then one Core Blue tape band wipes the frame into the next shot.
+     Params in the query string: ?rule=01&title=SHARE%20THE%20MACHINE (seek_render passes extra query after ?render).
+     Every style is computed from t in window.seek(t). Night, white, Core Blue #56A0FB only; Barlow Condensed + IBM Plex Sans Arabic.
+     Render: node tools/seek_render.js motion/pieces/etiquette_rule/piece.html OUT.mp4 --dur 1.8 -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Barlow; src: url('/osm/fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Plex; src: url('/osm/fonts/IBMPlexSansArabic-Bold.ttf'); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0A0F16; }
+#floorWrap { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 540px 700px; overflow: hidden; }
+#floor { position: absolute; left: -900px; top: 700px; width: 2880px; height: 2600px; transform-origin: 50% 0;
+         background: #10161F; }
+#floor canvas { position: absolute; inset: 0; }
+.tape { position: absolute; height: 34px; background: #56A0FB; transform-origin: 0 50%; }
+.tapeW { background: #FFFFFF; }
+#num { position: absolute; left: 0; width: 1080px; top: 470px; text-align: center; font-family: Barlow; font-size: 470px; line-height: 1;
+       color: #fff; letter-spacing: -6px; }
+#rule { position: absolute; left: 0; width: 1080px; top: 400px; text-align: center; font-family: Barlow; font-size: 92px; letter-spacing: 22px;
+        color: #56A0FB; line-height: 1; }
+.mask { position: absolute; left: 0; width: 1080px; overflow: hidden; }
+#title { display: inline-block; font-family: Barlow; font-size: 120px; line-height: 1; color: #fff; text-align: center; letter-spacing: 1px; }
+#eyeM { top: 1290px; height: 60px; }
+#eye { font-family: Barlow; font-size: 44px; letter-spacing: 10px; color: #8C98AA; text-align: center; line-height: 60px; }
+#arM { top: 1360px; height: 90px; }
+#ar { font-family: Plex; font-weight: 700; font-size: 58px; color: #fff; text-align: center; line-height: 90px; direction: rtl; }
+#bar { position: absolute; left: 440px; width: 200px; top: 1278px; height: 8px; background: #56A0FB; transform-origin: 50% 50%; }
+#wipe { position: absolute; left: -600px; width: 2280px; height: 2900px; background: #56A0FB; transform-origin: 50% 50%; }
+</style></head>
+<body>
+<div id="floorWrap"><div id="floor"><canvas id="cv" width="1440" height="1300"></canvas></div></div>
+<div id="horizon" style="position:absolute;left:0;top:600px;width:1080px;height:420px;background:linear-gradient(#0A0F16 25%, rgba(10,15,22,0))"></div>
+<div id="tapes"></div>
+<div id="rule">RULE</div>
+<div id="num">01</div>
+<div class="mask" id="tM" style="top:1060px;height:150px"><div id="titleW" style="text-align:center"><span id="title">SHARE THE MACHINE</span></div></div>
+<div id="bar"></div>
+<div class="mask" id="eyeM"><div id="eye">GYM FLOOR ETIQUETTE</div></div>
+<div class="mask" id="arM"><div id="ar">آداب الفلور</div></div>
+<div id="wipe"></div>
+<script type="module">
+import * as M from "/osm/motion-core.js";
+const { spring, expoIn, expoOut, expoInOut, clamp01, lerp } = M;
+const q = new URLSearchParams(location.search);
+const RULE = q.get("rule") || "01", TITLE = q.get("title") || "SHARE THE MACHINE", AR = q.get("ar") || "آداب الفلور";
+const DUR = 1.8;
+window.meta = { dur: DUR, size: [1080, 1920], concept: "The gym floor marks the rule." };
+const $ = (id) => document.getElementById(id);
+$("num").textContent = RULE; $("title").textContent = TITLE; $("ar").textContent = AR;
+// long titles: fit the width
+const fit = () => { const el = $("title"); let s = 128; el.style.fontSize = s + "px";
+  while (el.scrollWidth > 980 && s > 70) { s -= 4; el.style.fontSize = s + "px"; } };
+
+// rubber gym floor: deterministic speckle + floor-tape grid (seeded, no Math.random)
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const cv = $("cv"), cx = cv.getContext("2d");
+cx.fillStyle = "#121923"; cx.fillRect(0, 0, 1440, 1300);
+for (let i = 0; i < 26000; i++) { const g = 22 + Math.floor(rnd() * 26); cx.fillStyle = `rgb(${g},${g + 4},${g + 10})`;
+  cx.fillRect(rnd() * 1440, rnd() * 1300, 1 + rnd() * 2, 1 + rnd() * 2); }
+cx.fillStyle = "rgba(86,160,251,0.55)"; for (let x = 120; x < 1440; x += 300) cx.fillRect(x, 0, 10, 1300);
+cx.fillStyle = "rgba(255,255,255,0.10)"; for (let y = 160; y < 1300; y += 260) cx.fillRect(0, y, 1440, 6);
+cv.style.width = "2880px"; cv.style.height = "2600px";
+
+// floor-tape slashes (screen space): [y, angle deg, delay, white?, length]
+const TAPES = [[300, -14, 0.00, false, 1500], [1640, -14, 0.06, true, 1500], [1720, -14, 0.11, false, 1500]];
+const tapes = TAPES.map(([y, a, d, w, len]) => { const e = document.createElement("div"); e.className = "tape" + (w ? " tapeW" : "");
+  e.style.width = len + "px"; e.style.top = y + "px"; $("tapes").appendChild(e); return { e, y, a, d, len }; });
+
+function seek(t) {
+  fit();
+  // floor: slides toward camera the whole time (constant motion = never a hold)
+  const fz = lerp(0, 380, t / DUR);
+  $("floor").style.transform = `rotateX(72deg) translateY(${-fz}px)`;
+  // tapes slash in from the left (expo), then hold, then slide out with the wipe
+  for (const { e, a, d } of tapes) {
+    const p = expoOut(clamp01((t - d) / 0.32));
+    const out = expoIn(clamp01((t - 1.35) / 0.3));
+    e.style.left = (-200 - 1500 * (1 - p) + 1600 * out) + "px";
+    e.style.transform = `rotate(${a}deg)`;
+  }
+  // RULE + number: spring in with a hard 3D extrusion (no soft shadows)
+  const sN = spring(t - 0.16, { k: 260, c: 18 });
+  const ext = Array.from({ length: 14 }, (_, i) => `${i + 1}px ${i + 1}px 0 ${i < 13 ? "#1d3b66" : "#0A0F16"}`).join(",");
+  $("num").style.textShadow = ext;
+  $("num").style.transform = `translateY(${(1 - sN) * 260}px) scale(${0.6 + 0.4 * sN}) rotate(${(1 - sN) * -6}deg)`;
+  $("num").style.opacity = clamp01((t - 0.16) / 0.06);
+  const sR = expoOut(clamp01((t - 0.10) / 0.35));
+  $("rule").style.opacity = sR; $("rule").style.letterSpacing = (60 - 38 * sR) + "px";
+  // title: masked rise, bar grows, eyebrow + arabic line rise
+  const pT = expoOut(clamp01((t - 0.42) / 0.38));
+  $("titleW").style.transform = `translateY(${(1 - pT) * 150}px)`;
+  $("bar").style.transform = `scaleX(${expoInOut(clamp01((t - 0.55) / 0.3))})`;
+  const pE = expoOut(clamp01((t - 0.62) / 0.35));
+  $("eye").style.transform = `translateY(${(1 - pE) * 64}px)`;
+  const pA = expoOut(clamp01((t - 0.70) / 0.35));
+  $("ar").style.transform = `translateY(${(1 - pA) * 92}px)`;
+  // slow push on the whole type group so nothing holds still
+  const push = 1 + 0.035 * clamp01(t / 1.35);
+  document.body.style.transform = `scale(${push})`; document.body.style.transformOrigin = "540px 960px";
+  // exit wipe: one Core Blue tape band sweeps up across the frame and covers it (cut happens under it)
+  const w = expoInOut(clamp01((t - 1.42) / 0.38));
+  $("wipe").style.top = lerp(2300, -420, w) + "px";
+  $("wipe").style.transform = `rotate(-14deg)`;
+}
+window.seek = seek;
+window.ready = document.fonts.ready.then(() => { fit(); seek(0); });
+</script>
+</body></html>

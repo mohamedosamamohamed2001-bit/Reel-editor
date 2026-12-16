@@ -1,0 +1,695 @@
+{
+ "title": "2026-12-16_etq3B",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "one1": "../2026-12-16_etiquette/source/dl/one1.mov",
+  "one2": "../2026-12-16_etiquette/source/dl/one2.mov",
+  "one3": "../2026-12-16_etiquette/source/dl/one3.mov",
+  "two1": "../2026-12-16_etiquette/source/dl/two1.mov",
+  "two2": "../2026-12-16_etiquette/source/dl/two2.mov",
+  "two3": "../2026-12-16_etiquette/source/dl/two3.mov",
+  "three1": "../2026-12-16_etiquette/source/dl/three1.mov",
+  "three2": "../2026-12-16_etiquette/source/dl/three2.mov",
+  "sting1": "../2026-12-16_etiquette/work/sting1.mp4",
+  "sting2": "../2026-12-16_etiquette/work/sting2.mp4",
+  "sting3": "../2026-12-16_etiquette/work/sting3.mp4"
+ },
+ "plates": {
+  "grade": "auto",
+  "sharpen": "cas=strength=0.25"
+ },
+ "clips": [
+  {
+   "src": "three2",
+   "in": 1.8,
+   "out": 9.9,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "speed": 3.0
+  },
+  {
+   "src": "three2",
+   "in": 9.9,
+   "out": 11.0,
+   "zoom": 1.35,
+   "focusY": 0.7,
+   "focusX": 0.4,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   },
+   "speed": 0.35
+  },
+  {
+   "src": "three2",
+   "in": 11.3,
+   "out": 12.7,
+   "zoom": 1.35,
+   "focusY": 0.76,
+   "focusX": 0.4,
+   "volume": 0,
+   "freeze": true
+  },
+  {
+   "src": "sting3",
+   "in": 0,
+   "out": 1.8,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "three2",
+   "in": 12.1,
+   "out": 15.7333,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "focusY": 0.35,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "three1",
+   "in": 0.0,
+   "out": 2.5333,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 5
+   }
+  },
+  {
+   "src": "three1",
+   "in": 2.5333,
+   "out": 5.1333,
+   "zoom": 1.22,
+   "focusY": 0.58,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "three1",
+   "in": 5.1333,
+   "out": 7.0667,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "three2",
+   "in": 11.4,
+   "out": 14.1333,
+   "zoom": 1.3,
+   "focusY": 0.74,
+   "focusX": 0.42,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "left"
+   }
+  },
+  {
+   "src": "three1",
+   "in": 9.8,
+   "out": 11.5,
+   "zoom": 1.22,
+   "focusY": 0.58,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "three2",
+   "in": 11.0,
+   "out": 14.7,
+   "zoom": 1.45,
+   "focusY": 0.78,
+   "focusX": 0.4,
+   "volume": 0
+  },
+  {
+   "src": "three1",
+   "in": 15.2,
+   "out": 17.6,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "right"
+   }
+  },
+  {
+   "src": "three1",
+   "in": 17.6,
+   "out": 19.9333,
+   "zoom": 1.22,
+   "focusY": 0.58,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "three1",
+   "in": 19.9333,
+   "out": 22.7,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0
+  }
+ ],
+ "overlays": [
+  {
+   "type": "stepBadge",
+   "at": 0.1,
+   "dur": 2.6,
+   "mark": "▶",
+   "label": "REPLAY",
+   "top": 0.16,
+   "side": "left",
+   "plate": true,
+   "sub": "GYM FLOOR CAM"
+  },
+  {
+   "type": "kineticTitle",
+   "at": 5.8667,
+   "dur": 1.3333,
+   "top": 0.18,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "WHO'S PUTTING",
+     "size": 110
+    },
+    {
+     "text": "THESE BACK?",
+     "size": 110
+    }
+   ]
+  },
+  {
+   "type": "trackedLabel",
+   "at": 5.9333,
+   "dur": 1.3,
+   "text": "LEFT HERE",
+   "keys": [
+    {
+     "t": 0,
+     "x": 0.4,
+     "y": 0.8
+    },
+    {
+     "t": 1.3,
+     "x": 0.4,
+     "y": 0.8
+    }
+   ],
+   "side": "right"
+  },
+  {
+   "type": "iconPop",
+   "at": 13.0667,
+   "dur": 2.0,
+   "items": [
+    {
+     "icon": "Dumbbell",
+     "label": "BACK ON THE RACK",
+     "mark": "check"
+    }
+   ],
+   "top": 0.6,
+   "size": 170
+  },
+  {
+   "type": "iconPop",
+   "at": 17.9667,
+   "dur": 1.6667,
+   "items": [
+    {
+     "icon": "LayoutGrid",
+     "label": "READY FOR YOUR NEXT EXERCISE"
+    }
+   ],
+   "top": 0.6,
+   "size": 170
+  },
+  {
+   "type": "trackedLabel",
+   "at": 19.8667,
+   "dur": 2.4,
+   "text": "ON THE FLOOR",
+   "keys": [
+    {
+     "t": 0,
+     "x": 0.42,
+     "y": 0.74
+    },
+    {
+     "t": 2.4,
+     "x": 0.42,
+     "y": 0.74
+    }
+   ],
+   "side": "right"
+  },
+  {
+   "type": "iconPop",
+   "at": 24.2667,
+   "dur": 0.9333,
+   "items": [
+    {
+     "icon": "TriangleAlert",
+     "label": "TRIP HAZARD"
+    }
+   ],
+   "top": 0.6,
+   "size": 170
+  },
+  {
+   "type": "kineticTitle",
+   "at": 25.3667,
+   "dur": 2.4,
+   "top": 0.4,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "SOMEONE",
+     "size": 120
+    },
+    {
+     "text": "COULD TRIP",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 30.3667,
+   "dur": 2.2,
+   "top": 0.6,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "NOT ANYONE",
+     "size": 110
+    },
+    {
+     "text": "ELSE'S JOB",
+     "size": 110,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "at": 32.7667,
+   "dur": 2.5333,
+   "top": 0.58,
+   "items": [
+    {
+     "at": 32.8667,
+     "text": "RE-RACK YOUR WEIGHTS"
+    },
+    {
+     "at": 33.4667,
+     "text": "KEEP THE FLOOR CLEAR"
+    },
+    {
+     "at": 34.0667,
+     "text": "RESPECT THE GYM"
+    }
+   ]
+  },
+  {
+   "type": "endCard",
+   "at": 35.3667,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg",
+   "sub": "GYM FLOOR ETIQUETTE · RULE 03"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "ترجّع",
+   "الوزن",
+   "الأرض،",
+   "يخبط",
+   "دور"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 35.377,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.0,
+    "sound": "rewind",
+    "gain_db": -15,
+    "dur": 0.5
+   },
+   {
+    "at": 0.05,
+    "sound": "impact",
+    "gain_db": -17
+   },
+   {
+    "at": 0.1,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 0.35,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 0.77,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 1.19,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 1.61,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 2.03,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 2.6,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 2.7,
+    "sound": "swell",
+    "gain_db": -18
+   },
+   {
+    "at": 4.13,
+    "sound": "clank",
+    "gain_db": -9
+   },
+   {
+    "at": 4.13,
+    "sound": "thump",
+    "gain_db": -12
+   },
+   {
+    "at": 5.8333,
+    "sound": "shutter",
+    "gain_db": -14
+   },
+   {
+    "at": 5.8833,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 5.9333,
+    "sound": "blip",
+    "gain_db": -17
+   },
+   {
+    "at": 6.0033,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 6.2633,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 7.1333,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 7.2333,
+    "sound": "rewind",
+    "gain_db": -14
+   },
+   {
+    "at": 7.2333,
+    "sound": "whip",
+    "gain_db": -14
+   },
+   {
+    "at": 7.2933,
+    "sound": "air",
+    "gain_db": -18
+   },
+   {
+    "at": 7.4733,
+    "sound": "slam",
+    "gain_db": -11
+   },
+   {
+    "at": 7.4733,
+    "sound": "thump",
+    "gain_db": -12
+   },
+   {
+    "at": 7.7333,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 7.8533,
+    "sound": "blip",
+    "gain_db": -20
+   },
+   {
+    "at": 7.9533,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 9.0333,
+    "sound": "whoosh_in",
+    "gain_db": -13
+   },
+   {
+    "at": 13.2833,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 13.7333,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 13.8833,
+    "sound": "key",
+    "gain_db": -18
+   },
+   {
+    "at": 15.2167,
+    "sound": "whip",
+    "gain_db": -19
+   },
+   {
+    "at": 17.8167,
+    "sound": "thump",
+    "gain_db": -18
+   },
+   {
+    "at": 18.1833,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 18.6333,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 19.7167,
+    "sound": "whoosh_out",
+    "gain_db": -20
+   },
+   {
+    "at": 19.8667,
+    "sound": "blip",
+    "gain_db": -17
+   },
+   {
+    "at": 20.1967,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 22.4667,
+    "sound": "thump",
+    "gain_db": -17
+   },
+   {
+    "at": 24.1667,
+    "sound": "whip",
+    "gain_db": -18
+   },
+   {
+    "at": 24.4833,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 24.9333,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 25.3667,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 25.3667,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 27.3667,
+    "sound": "clank",
+    "gain_db": -13
+   },
+   {
+    "at": 27.6667,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 27.8667,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 30.2667,
+    "sound": "thump",
+    "gain_db": -17
+   },
+   {
+    "at": 30.3667,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 30.4867,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 32.4667,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 32.6167,
+    "sound": "whip",
+    "gain_db": -19
+   },
+   {
+    "at": 32.8667,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 32.9167,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 33.4667,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 33.5167,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 34.0667,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 34.1167,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 35.3667,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 35.3667,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 35.8667,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -16
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=80,afftdn=nf=-30,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "shakes": [
+  {
+   "at": 4.13,
+   "amp": 0.5
+  },
+  {
+   "at": 27.367,
+   "amp": 0.45
+  }
+ ],
+ "textPlate": "#56A0FB"
+}

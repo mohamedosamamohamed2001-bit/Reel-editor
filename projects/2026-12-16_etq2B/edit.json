@@ -1,0 +1,620 @@
+{
+ "title": "2026-12-16_etq2B",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "one1": "../2026-12-16_etiquette/source/dl/one1.mov",
+  "one2": "../2026-12-16_etiquette/source/dl/one2.mov",
+  "one3": "../2026-12-16_etiquette/source/dl/one3.mov",
+  "two1": "../2026-12-16_etiquette/source/dl/two1.mov",
+  "two2": "../2026-12-16_etiquette/source/dl/two2.mov",
+  "two3": "../2026-12-16_etiquette/source/dl/two3.mov",
+  "three1": "../2026-12-16_etiquette/source/dl/three1.mov",
+  "three2": "../2026-12-16_etiquette/source/dl/three2.mov",
+  "sting1": "../2026-12-16_etiquette/work/sting1.mp4",
+  "sting2": "../2026-12-16_etiquette/work/sting2.mp4",
+  "sting3": "../2026-12-16_etiquette/work/sting3.mp4"
+ },
+ "plates": {
+  "grade": "auto",
+  "sharpen": "cas=strength=0.25"
+ },
+ "clips": [
+  {
+   "src": "two3",
+   "in": 1.0,
+   "out": 2.2,
+   "zoom": 1.45,
+   "focusY": 0.62,
+   "focusX": 0.62,
+   "volume": 0,
+   "speed": 0.42
+  },
+  {
+   "src": "sting2",
+   "in": 0,
+   "out": 1.8,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "two3",
+   "in": 0.2,
+   "out": 3.6333,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "focusY": 0.45,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "two2",
+   "in": 0.0,
+   "out": 1.4,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 5
+   }
+  },
+  {
+   "src": "two3",
+   "in": 1.4,
+   "out": 2.8,
+   "zoom": 1.5,
+   "focusY": 0.64,
+   "focusX": 0.6,
+   "volume": 0
+  },
+  {
+   "src": "two2",
+   "in": 2.8,
+   "out": 5.2,
+   "zoom": 1.2,
+   "focusY": 0.4,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "left"
+   }
+  },
+  {
+   "src": "two3",
+   "in": 0.4,
+   "out": 3.1,
+   "zoom": 1.25,
+   "focusY": 0.42,
+   "focusX": 0.3,
+   "volume": 0
+  },
+  {
+   "src": "two2",
+   "in": 7.9,
+   "out": 8.9333,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "two1",
+   "in": 0.0,
+   "out": 1.6333,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "right"
+   }
+  },
+  {
+   "src": "two1",
+   "in": 1.6333,
+   "out": 3.9,
+   "zoom": 1.22,
+   "focusY": 0.4,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "two3",
+   "in": 0.9,
+   "out": 3.2,
+   "zoom": 1.15,
+   "focusY": 0.45,
+   "focusX": 0.45,
+   "volume": 0
+  },
+  {
+   "src": "two1",
+   "in": 6.2,
+   "out": 8.0667,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 5
+   }
+  },
+  {
+   "src": "two1",
+   "in": 8.0667,
+   "out": 10.0667,
+   "zoom": 1.22,
+   "focusY": 0.4,
+   "focusX": 0.5,
+   "volume": 0
+  }
+ ],
+ "overlays": [
+  {
+   "type": "stepBadge",
+   "at": 0.1,
+   "dur": 2.7,
+   "mark": "▶",
+   "label": "REPLAY",
+   "top": 0.16,
+   "side": "left",
+   "plate": true,
+   "sub": "GYM FLOOR CAM"
+  },
+  {
+   "type": "trackedLabel",
+   "at": 0.4667,
+   "dur": 2.3,
+   "text": "SCROLL TIME",
+   "keys": [
+    {
+     "t": 0,
+     "x": 0.62,
+     "y": 0.7
+    },
+    {
+     "t": 2.3,
+     "x": 0.62,
+     "y": 0.7
+    }
+   ],
+   "side": "left"
+  },
+  {
+   "type": "kineticTitle",
+   "at": 1.2667,
+   "dur": 1.5333,
+   "top": 0.4,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "SET OR",
+     "size": 150
+    },
+    {
+     "text": "SCROLL?",
+     "size": 150
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 8.2,
+   "dur": 1.2667,
+   "items": [
+    {
+     "icon": "Timer",
+     "label": "YOUR REST"
+    }
+   ],
+   "top": 0.52,
+   "size": 170
+  },
+  {
+   "type": "trackedLabel",
+   "at": 9.6,
+   "dur": 1.2667,
+   "text": "SCROLLING...",
+   "keys": [
+    {
+     "t": 0,
+     "x": 0.55,
+     "y": 0.66
+    },
+    {
+     "t": 1.25,
+     "x": 0.55,
+     "y": 0.66
+    }
+   ],
+   "side": "left"
+  },
+  {
+   "type": "iconPop",
+   "at": 11.0,
+   "dur": 2.2,
+   "items": [
+    {
+     "icon": "UserRound",
+     "label": "SOMEONE'S WAITING"
+    }
+   ],
+   "top": 0.55,
+   "size": 170
+  },
+  {
+   "type": "kineticTitle",
+   "at": 13.4667,
+   "dur": 2.4667,
+   "top": 0.56,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "TOO SHY",
+     "size": 120
+    },
+    {
+     "text": "TO ASK",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 18.8,
+   "dur": 2.0,
+   "items": [
+    {
+     "icon": "Eye",
+     "label": "LOOK AROUND"
+    }
+   ],
+   "top": 0.55,
+   "size": 170
+  },
+  {
+   "type": "kineticTitle",
+   "at": 25.1333,
+   "dur": 1.8667,
+   "top": 0.55,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "WE ALL",
+     "size": 110
+    },
+    {
+     "text": "HELP EACH OTHER",
+     "size": 110,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "at": 23.3333,
+   "dur": 1.7,
+   "top": 0.58,
+   "items": [
+    {
+     "at": 23.4333,
+     "text": "PHONE DOWN IN YOUR REST"
+    },
+    {
+     "at": 24.0,
+     "text": "LET OTHERS SWAP IN"
+    }
+   ]
+  },
+  {
+   "type": "endCard",
+   "at": 27.1,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg",
+   "sub": "GYM FLOOR ETIQUETTE · RULE 02"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "بتسكرول",
+   "مكسوف",
+   "واخد",
+   "بالك",
+   "نساعد"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 27.11,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.0,
+    "sound": "rewind",
+    "gain_db": -15,
+    "dur": 0.5
+   },
+   {
+    "at": 0.0,
+    "sound": "swell",
+    "gain_db": -20
+   },
+   {
+    "at": 0.02,
+    "sound": "impact",
+    "gain_db": -16
+   },
+   {
+    "at": 0.1,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 0.45,
+    "sound": "blip",
+    "gain_db": -17
+   },
+   {
+    "at": 0.78,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 1.25,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 1.25,
+    "sound": "thump",
+    "gain_db": -18
+   },
+   {
+    "at": 1.37,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 2.7,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 2.7,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 2.8667,
+    "sound": "rewind",
+    "gain_db": -14
+   },
+   {
+    "at": 2.8667,
+    "sound": "whip",
+    "gain_db": -14
+   },
+   {
+    "at": 2.9267,
+    "sound": "air",
+    "gain_db": -18
+   },
+   {
+    "at": 3.1067,
+    "sound": "slam",
+    "gain_db": -11
+   },
+   {
+    "at": 3.1067,
+    "sound": "thump",
+    "gain_db": -12
+   },
+   {
+    "at": 3.3667,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 3.4867,
+    "sound": "blip",
+    "gain_db": -20
+   },
+   {
+    "at": 3.5867,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 4.6667,
+    "sound": "whoosh_in",
+    "gain_db": -13
+   },
+   {
+    "at": 8.4167,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 8.8667,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 9.5,
+    "sound": "whip",
+    "gain_db": -18
+   },
+   {
+    "at": 9.6,
+    "sound": "blip",
+    "gain_db": -17
+   },
+   {
+    "at": 9.93,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 10.9,
+    "sound": "whip",
+    "gain_db": -19
+   },
+   {
+    "at": 11.2167,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 11.6667,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 13.3,
+    "sound": "thump",
+    "gain_db": -18
+   },
+   {
+    "at": 13.45,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 13.57,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 15.8,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 16.0,
+    "sound": "whoosh_out",
+    "gain_db": -20
+   },
+   {
+    "at": 18.6533,
+    "sound": "thump",
+    "gain_db": -18
+   },
+   {
+    "at": 19.0,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 19.45,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 20.9333,
+    "sound": "whip",
+    "gain_db": -18
+   },
+   {
+    "at": 23.2333,
+    "sound": "whoosh_in",
+    "gain_db": -17
+   },
+   {
+    "at": 23.4333,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 23.4833,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 23.9833,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 24.0333,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 25.0833,
+    "sound": "thump",
+    "gain_db": -17
+   },
+   {
+    "at": 25.1333,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 25.2533,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 26.8833,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 27.1,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 27.1,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 27.6,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -16
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=80,afftdn=nf=-30,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "pulses": [
+  {
+   "at": 1.25,
+   "amp": 0.04
+  }
+ ],
+ "textPlate": "#56A0FB"
+}

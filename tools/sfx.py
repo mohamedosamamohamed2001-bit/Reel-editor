@@ -323,10 +323,69 @@ def reverse_hit(dur=0.7):
     return _norm(y), k - 1
 
 
+def whistle(dur=0.55, f=3050.0, short=False):
+    """Referee pea whistle: a bright tone with the pea's fast warble (~40 Hz FM + AM), breathy noise, quick attack,
+    hard stop. short=True = one sharp blast (0.28 s). Hit at the attack."""
+    if short:
+        dur = 0.28
+    n = int(dur * SR)
+    t = _t(n)
+    war = np.sin(2 * np.pi * 41 * t)
+    fi = f * (1 + 0.035 * war) * (1 + 0.02 * np.clip(t / 0.05, 0, 1))
+    ph = 2 * np.pi * np.cumsum(fi) / SR
+    tone = np.sin(ph) + 0.35 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+    am = 0.75 + 0.25 * (0.5 + 0.5 * war)
+    breath = _stft_filter(RNG.standard_normal(n), lambda tt, fr: _band(fr, f, 0.8)) * 0.35
+    env = np.clip(t / 0.012, 0, 1) * np.clip((dur - t) / 0.03, 0, 1)
+    y = (tone * am + breath) * env
+    return _norm(_reverb(y * 0.9, seconds=0.6, damp=6000, wet=0.18)), 0
+
+
+def clank(dur=0.9, pitch=1.0):
+    """Metal weight clank (dumbbell / plate on steel): inharmonic partials with fast-decaying highs, a dull body thud
+    and a short room. pitch scales the partials (0.8 = heavier). Hit at 0."""
+    n = int(dur * SR)
+    t = _t(n)
+    parts = [(410, 1.0, 0.18), (1090, 0.7, 0.09), (1730, 0.5, 0.06), (2690, 0.35, 0.04), (3920, 0.25, 0.025)]
+    y = sum(a * np.sin(2 * np.pi * fr_ * pitch * t + k) * np.exp(-t / d) for k, (fr_, a, d) in enumerate(parts))
+    body = np.sin(2 * np.pi * 95 * t) * np.exp(-t / 0.05) * 0.9
+    tick = _stft_filter(RNG.standard_normal(n), lambda tt, fr: _highpass(fr, 2500)) * np.exp(-t / 0.004) * 0.8
+    dry = y * 0.55 + body + tick
+    dry[:12] *= np.linspace(0, 1, 12)
+    return _norm(_reverb(dry, seconds=0.7, damp=5000, wet=0.2)), 0
+
+
+def rewind(dur=0.7):
+    """Tape-rewind sweep into a replay: stuttering pitched noise rising fast, ends on the cut. Hit = last sample."""
+    n = int(dur * SR)
+    t = _t(n)
+    u = t / dur
+    f = 300 * 2 ** (u * 3.5)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4 + np.sin(2 * np.pi * np.cumsum(f * 2.01) / SR) * 0.2
+    nz = _stft_filter(RNG.standard_normal(n), lambda tt, fr: _band(fr, 600 + 5000 * tt / dur, 1.2))
+    stut = 0.55 + 0.45 * np.tanh(3 * np.sin(2 * np.pi * np.cumsum(14 + 30 * u) / SR))
+    y = (tone + nz * 0.6) * stut * (0.25 + 0.75 * u ** 1.5)
+    y[-int(0.004 * SR):] *= np.linspace(1, 0, int(0.004 * SR))
+    return _norm(_stereo(y, width_ms=0.7)), n - 1
+
+
+def shutter(dur=0.25):
+    """Freeze-frame camera shutter: two mechanical clicks 40 ms apart with a short body. Hit at 0."""
+    n = int(dur * SR)
+    t = _t(n)
+    y = np.zeros(n)
+    for off, b in ((0.0, 4200), (0.04, 2600)):
+        s = int(off * SR); m = int(0.02 * SR)
+        y[s:s + m] += _stft_filter(RNG.standard_normal(m), lambda tt, fr: _band(fr, b, 1.2), n_fft=256, hop=64) * np.exp(-_t(m) / 0.004)
+    y += np.sin(2 * np.pi * 180 * t) * np.exp(-t / 0.02) * 0.4
+    return _norm(_stereo(y, width_ms=0.3)), 0
+
+
 SOUNDS = {
     "air": air, "whoosh_in": whoosh_in, "whoosh_out": whoosh_out, "swell": swell, "thump": thump, "impact": impact,
     "click": click, "key": key_tick, "blip": blip, "chime": chime, "accent": accent,
     "whip": whip, "boom": boom, "riser": riser, "slam": slam, "mech": mech, "bass_drop": bass_drop, "reverse_hit": reverse_hit,
+    "whistle": whistle, "clank": clank, "rewind": rewind, "shutter": shutter,
 }
 
 
