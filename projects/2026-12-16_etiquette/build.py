@@ -330,23 +330,23 @@ def v3(ver):
         # A: his hook line first (the dumbbells he just left lie on the floor behind him), then the FOUL replay
         R.talk("three2", 12.10, 15.75, zoom=[1.0, 1.08], fy=0.35)
         R.cues += [cue(R.t - 0.05, "swell", -19)]
-        t0 = R.pic("three2", 10.10, 10.95, speed=0.35, zoom=1.35, fy=0.70, fx=0.40, tin={"type": "flash"})
+        t0 = R.pic("three2", 10.10, 10.95, speed=0.35, zoom=1.12, fy=0.55, fx=0.50, tin={"type": "flash"})
         R.cues += [cue(t0, "rewind", -16, dur=0.4), cue(t0 + 1.25, "clank", -9), cue(t0 + 1.25, "thump", -12)]
         R.shake(t0 + 1.25, 0.5)
-        R.foul("three2", 11.20, 1.05, zoom=1.35, fy=0.76, fx=0.40, eyebrow="WEIGHTS LEFT ON THE FLOOR")
+        R.foul("three2", 11.20, 1.05, zoom=1.0, fy=0.5, fx=0.5, eyebrow="WEIGHTS LEFT ON THE FLOOR")
         R.sting(3)
     else:
         # B: the whole set as a fast time-lapse, the drop in real slow motion, the question, then the hook line
         R.pic("three2", 1.80, 9.90, speed=3.0, zoom=1.0)
         R.badge(0.10, 2.6, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.70, side="left")   # no speech here: low, never above his head
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.05, "impact", -17)] + [cue(0.35 + 0.42 * k, "key", -22) for k in range(5)]
-        t0 = R.pic("three2", 9.90, 11.0, speed=0.35, zoom=1.35, fy=0.70, fx=0.40, tin={"type": "zoom", "frames": 4})
+        t0 = R.pic("three2", 9.90, 11.0, speed=0.35, zoom=1.12, fy=0.55, fx=0.50, tin={"type": "zoom", "frames": 4})
         R.cues += [cue(t0, "swell", -18), cue(t0 + 1.43, "clank", -9), cue(t0 + 1.43, "thump", -12)]
         R.shake(t0 + 1.43, 0.5)
-        t1 = R.pic("three2", 11.30, 11.30, freeze=1.4, zoom=1.35, fy=0.76, fx=0.40)
+        t1 = R.pic("three2", 11.30, 11.30, freeze=1.4, zoom=1.0)
         R.cues += [cue(t1, "shutter", -14)]
-        R.title(t1 + 0.05, 1.35, ["WHO'S PUTTING", "THESE BACK?"], top=0.18, size=110, motion="smooth")
-        R.track(t1 + 0.1, 1.3, "LEFT HERE", [{"t": 0, "x": 0.40, "y": 0.80}, {"t": 1.3, "x": 0.40, "y": 0.80}], side="right")
+        R.title(t1 + 0.05, 1.35, ["WHO'S PUTTING", "THESE BACK?"], top=0.58, size=110, motion="smooth")
+        R.track(t1 + 0.1, 1.3, "LEFT HERE", [{"t": 0, "x": 0.47, "y": 0.90}, {"t": 1.3, "x": 0.47, "y": 0.90}], side="right")
         R.cues.append(cue(R.t, "rewind", -14))
         R.sting(3)
         R.talk("three2", 12.10, 15.75, zoom=[1.0, 1.08], fy=0.35)
@@ -355,9 +355,10 @@ def v3(ver):
         (2.55, dict(zoom=1.0, tin={"type": "zoom", "frames": 5})),           # "يستحسن بعد ما تخلّص تمرينتك ترجّع الوزن مكانه"
         (5.15, dict(zoom=1.22, fy=0.58)),                                      # "عشان انت نفسك لما تيجي تمرّن التمرينة اللي بعدها"
         (7.05, dict(zoom=1.0)),                                                # "تلاقي الأوزان مترتبة في مكانها"
-        (9.80, dict(src="three2", cin=11.4, zoom=1.3, fy=0.74, fx=0.42, tin={"type": "whip", "dir": "left"})),  # "أوزان كتير على الأرض"
-        (11.50, dict(zoom=1.22, fy=0.58)),                                     # "عينك مش هتبقى مرتاحة في المكان"
-        (15.20, dict(src="three2", cin=11.0, zoom=1.45, fy=0.78, fx=0.40)),   # cutaway: "أي حد معدّي يخبط في الوزن يقع"
+        # (Coach Osama 2026-12-16: no floor cutaways here, his face stays in frame; the drop is shown once, in the opening)
+        (9.80, dict(zoom=1.32, fy=0.42, tin={"type": "whip", "dir": "left"})),  # "أوزان كتير على الأرض"
+        (11.50, dict(zoom=1.0)),                                               # "عينك مش هتبقى مرتاحة في المكان"
+        (15.20, dict(zoom=1.22, fy=0.58, settle=1.04)),                        # "أي حد معدّي يخبط في الوزن يقع"
         (17.60, dict(zoom=1.0, tin={"type": "whip", "dir": "right"})),        # "وغير كل ده مش دور أي حد في الجيم"
         (19.95, dict(zoom=1.22, fy=0.58)),                                     # "إن هو يرجّع الوزن مكان حد مكانه"
         (22.70, dict(zoom=1.0)),                                               # "فياريت كده، وشكراً"
@@ -365,9 +366,9 @@ def v3(ver):
     lt = lambda x: L + x
     R.icons(lt(0.40), 2.0, [{"icon": "Dumbbell", "label": "BACK ON THE RACK", "mark": "check"}], top=0.60)
     R.icons(lt(5.30), 1.65, [{"icon": "LayoutGrid", "label": "READY FOR YOUR NEXT EXERCISE"}], top=0.60)
-    R.track(lt(7.20), 2.4, "ON THE FLOOR", [{"t": 0, "x": 0.42, "y": 0.74}, {"t": 2.4, "x": 0.42, "y": 0.74}], side="right")
+    R.icons(lt(7.20), 2.4, [{"icon": "Dumbbell", "label": "WEIGHTS ON THE FLOOR", "mark": "x"}], top=0.62)
     R.icons(lt(11.6), 0.95, [{"icon": "TriangleAlert", "label": "TRIP HAZARD"}], top=0.60)
-    R.title(lt(12.70), 2.4, ["SOMEONE", "COULD TRIP"], top=0.40, size=120, motion="slam")
+    R.title(lt(12.70), 2.4, ["SOMEONE", "COULD TRIP"], top=0.58, size=120, motion="slam")
     R.shake(lt(14.70), 0.45)
     R.cues += [cue(lt(14.70), "clank", -13)]
     R.title(lt(17.70), 2.2, ["NOT ANYONE", "ELSE'S JOB"], top=0.60, size=110, motion="smooth", accent_last=True)
