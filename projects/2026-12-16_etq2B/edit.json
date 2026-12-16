@@ -217,7 +217,7 @@
     }
    ],
    "top": 0.52,
-   "size": 170
+   "size": 200
   },
   {
    "type": "trackedLabel",
@@ -249,7 +249,7 @@
     }
    ],
    "top": 0.55,
-   "size": 170
+   "size": 200
   },
   {
    "type": "kineticTitle",
@@ -280,7 +280,7 @@
     }
    ],
    "top": 0.55,
-   "size": 170
+   "size": 200
   },
   {
    "type": "kineticTitle",
@@ -308,11 +308,11 @@
    "top": 0.58,
    "items": [
     {
-     "at": 23.4333,
+     "at": 0.1,
      "text": "PHONE DOWN IN YOUR REST"
     },
     {
-     "at": 24.0,
+     "at": 0.6333,
      "text": "LET OTHERS SWAP IN"
     }
    ]

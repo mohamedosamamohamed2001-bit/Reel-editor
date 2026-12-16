@@ -1,0 +1,22 @@
+{
+ "frame": {
+  "media": "three2",
+  "from": 13.0,
+  "to": 15.4
+ },
+ "headline": [
+  "ترجّع الوزن",
+  "مكانه"
+ ],
+ "accent": "مكانه",
+ "chips": [
+  {
+   "text": "03",
+   "blue": true
+  }
+ ],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "GYM FLOOR × ETIQUETTE",
+ "sub": "آداب الفلور"
+}

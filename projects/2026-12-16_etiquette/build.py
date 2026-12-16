@@ -115,7 +115,7 @@ class Reel:
                 self.cues += [cue(a, "whoosh_out", -19), cue(a + 0.12, "accent", -20)]
             self.cues.append(cue(a + dur - 0.1, "air", -24))
 
-    def icons(self, a, dur, items, top, size=170):
+    def icons(self, a, dur, items, top, size=200):
         self.ov.append({"type": "iconPop", "at": snap(a), "dur": snap(dur), "items": items, "top": top, "size": size})
         for i, it in enumerate(items):
             st = a + (2 + i * 5) / FPS
@@ -139,7 +139,7 @@ class Reel:
 
     def checklist(self, a, dur, items, top=0.56):
         self.ov.append({"type": "checklist", "at": snap(a), "dur": snap(dur), "top": top,
-                        "items": [{"at": snap(x), "text": s} for x, s in items]})
+                        "items": [{"at": snap(x - a), "text": s} for x, s in items]})
         for x, _ in items:
             self.cues += [cue(x, "key", -17), cue(x + 0.05, "click", -20)]
 
@@ -215,7 +215,7 @@ def v1(ver):
     if ver == "A":
         # A: FOUL CALL. His hook line with a slow push, the other member resting on the machine behind him.
         R.talk("one1", 0.0, 2.80, zoom=[1.0, 1.10], fy=0.42)
-        R.track(0.70, 1.9, "THIS GUY", [{"t": 0, "x": 0.70, "y": 0.40}, {"t": 1.9, "x": 0.70, "y": 0.39}], side="left")
+        R.track(0.70, 1.9, "THIS GUY", [{"t": 0, "x": 0.72, "y": 0.47}, {"t": 1.9, "x": 0.74, "y": 0.47}], side="right")
         R.foul("one3", 6.30, 1.05, zoom=1.45, fy=0.50, fx=0.66, eyebrow="RESTING ON THE MACHINE")
         R.sting(1)
     else:
@@ -223,7 +223,7 @@ def v1(ver):
         t0 = R.pic("one3", 5.30, 6.50, speed=0.42, zoom=1.35, fy=0.52, fx=0.62)
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.02, "impact", -16), cue(0.0, "swell", -20)]
         R.badge(0.10, 2.70, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.16, side="left")
-        R.track(0.45, 2.30, "PHONE MODE: ON", [{"t": 0, "x": 0.60, "y": 0.60}, {"t": 2.3, "x": 0.60, "y": 0.60}], side="left")
+        R.track(0.45, 2.30, "PHONE MODE: ON", [{"t": 0, "x": 0.58, "y": 0.62}, {"t": 2.3, "x": 0.58, "y": 0.62}], side="right")
         R.title(1.25, 1.55, ["IS THIS", "YOU?"], top=0.66, size=150, motion="smooth")
         R.pulse(1.25)
         R.cues.append(cue(R.t, "rewind", -14))

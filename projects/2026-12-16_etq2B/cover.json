@@ -1,0 +1,22 @@
+{
+ "frame": {
+  "media": "two1",
+  "from": 7.5,
+  "to": 10.0
+ },
+ "headline": [
+  "قاعد بتسكرول",
+  "بالتليفون؟"
+ ],
+ "accent": "بالتليفون؟",
+ "chips": [
+  {
+   "text": "02",
+   "blue": true
+  }
+ ],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "GYM FLOOR × ETIQUETTE",
+ "sub": "آداب الفلور"
+}

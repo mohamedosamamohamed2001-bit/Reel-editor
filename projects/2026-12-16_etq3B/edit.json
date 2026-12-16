@@ -229,7 +229,7 @@
     }
    ],
    "top": 0.6,
-   "size": 170
+   "size": 200
   },
   {
    "type": "iconPop",
@@ -242,7 +242,7 @@
     }
    ],
    "top": 0.6,
-   "size": 170
+   "size": 200
   },
   {
    "type": "trackedLabel",
@@ -274,7 +274,7 @@
     }
    ],
    "top": 0.6,
-   "size": 170
+   "size": 200
   },
   {
    "type": "kineticTitle",
@@ -320,15 +320,15 @@
    "top": 0.58,
    "items": [
     {
-     "at": 32.8667,
+     "at": 0.1,
      "text": "RE-RACK YOUR WEIGHTS"
     },
     {
-     "at": 33.4667,
+     "at": 0.7,
      "text": "KEEP THE FLOOR CLEAR"
     },
     {
-     "at": 34.0667,
+     "at": 1.3,
      "text": "RESPECT THE GYM"
     }
    ]

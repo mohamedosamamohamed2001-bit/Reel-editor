@@ -184,16 +184,16 @@
    "keys": [
     {
      "t": 0,
-     "x": 0.6,
-     "y": 0.6
+     "x": 0.58,
+     "y": 0.62
     },
     {
      "t": 2.3,
-     "x": 0.6,
-     "y": 0.6
+     "x": 0.58,
+     "y": 0.62
     }
    ],
-   "side": "left"
+   "side": "right"
   },
   {
    "type": "kineticTitle",
@@ -258,7 +258,7 @@
     }
    ],
    "top": 0.58,
-   "size": 170
+   "size": 200
   },
   {
    "type": "iconPop",
@@ -272,7 +272,7 @@
     }
    ],
    "top": 0.62,
-   "size": 170
+   "size": 200
   },
   {
    "type": "iconPop",
@@ -285,7 +285,7 @@
     }
    ],
    "top": 0.58,
-   "size": 170
+   "size": 200
   },
   {
    "type": "iconPop",
@@ -299,7 +299,7 @@
     }
    ],
    "top": 0.62,
-   "size": 170
+   "size": 200
   },
   {
    "type": "checklist",
@@ -308,15 +308,15 @@
    "top": 0.56,
    "items": [
     {
-     "at": 22.7333,
+     "at": 0.1,
      "text": "SHARE THE MACHINE"
     },
     {
-     "at": 23.2667,
+     "at": 0.6333,
      "text": "SWAP SETS IN YOUR REST"
     },
     {
-     "at": 23.8,
+     "at": 1.2,
      "text": "IT COULD BE YOU NEXT"
     }
    ]

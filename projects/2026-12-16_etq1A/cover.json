@@ -1,0 +1,22 @@
+{
+ "frame": {
+  "media": "one1",
+  "from": 1.8,
+  "to": 3.2
+ },
+ "headline": [
+  "مش احتكار",
+  "ليك لوحدك"
+ ],
+ "accent": "لوحدك",
+ "chips": [
+  {
+   "text": "01",
+   "blue": true
+  }
+ ],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "GYM FLOOR × ETIQUETTE",
+ "sub": "آداب الفلور"
+}
