@@ -26,7 +26,7 @@ snap = lambda t: round(round(t * FPS) / FPS, 4)
 js = lambda x: int(math.floor(x + 0.5))
 SRC = {k: f"source/dl/{k}.mov" for k in ["one1", "one2", "one3", "two1", "two2", "two3", "three1", "three2"]}
 WORDS = {k: json.loads((P / f"work/words/{k}.json").read_text())["segments"][0]["words"] for k in SRC}
-RULES = {1: ("01", "SHARE THE MACHINE"), 2: ("02", "NO SCROLLING ON THE MACHINE"), 3: ("03", "RE-RACK YOUR WEIGHTS")}
+RULES = {1: ("01", "SHARE THE MACHINE"), 2: ("02", "NO SCROLLING|ON THE MACHINE"), 3: ("03", "RE-RACK YOUR WEIGHTS")}
 STING_DUR = 1.8
 # Coach Osama 2026-12-16: "don't touch the colours, I want the real colours of the video". No creative grade: only the
 # technical HLG (iPhone HDR) -> BT.709 conversion every SDR player does to show it, nothing else (no WB, contrast,

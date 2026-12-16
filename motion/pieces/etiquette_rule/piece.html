@@ -48,7 +48,14 @@ const RULE = q.get("rule") || "01", TITLE = q.get("title") || "SHARE THE MACHINE
 const DUR = 1.8;
 window.meta = { dur: DUR, size: [1080, 1920], concept: "The gym floor marks the rule." };
 const $ = (id) => document.getElementById(id);
-$("num").textContent = RULE; $("title").textContent = TITLE; $("ar").textContent = AR;
+$("num").textContent = RULE; $("ar").textContent = AR;
+// "LINE ONE|LINE TWO" = a two-line rule (long rules stay big instead of shrinking); the blocks under it move down
+const TL = TITLE.split("|");
+$("title").innerHTML = TL.map((l) => l.replace(/[&<>]/g, "")).join("<br>");
+if (TL.length > 1) {
+  $("tM").style.height = "260px";
+  for (const [id, y] of [["bar", 1388], ["eyeM", 1400], ["arM", 1470]]) $(id).style.top = y + "px";
+}
 // long titles: fit the width
 const fit = () => { const el = $("title"); let s = 128; el.style.fontSize = s + "px";
   while (el.scrollWidth > 980 && s > 70) { s -= 4; el.style.fontSize = s + "px"; } };
@@ -64,7 +71,8 @@ cx.fillStyle = "rgba(255,255,255,0.10)"; for (let y = 160; y < 1300; y += 260) c
 cv.style.width = "2880px"; cv.style.height = "2600px";
 
 // floor-tape slashes (screen space): [y, angle deg, delay, white?, length]
-const TAPES = [[300, -14, 0.00, false, 1500], [1640, -14, 0.06, true, 1500], [1720, -14, 0.11, false, 1500]];
+const LO = TL.length > 1 ? 150 : 0;   // two-line rule: the low tapes move down, clear of the text
+const TAPES = [[300, -14, 0.00, false, 1500], [1640 + LO, -14, 0.06, true, 1500], [1720 + LO, -14, 0.11, false, 1500]];
 const tapes = TAPES.map(([y, a, d, w, len]) => { const e = document.createElement("div"); e.className = "tape" + (w ? " tapeW" : "");
   e.style.width = len + "px"; e.style.top = y + "px"; $("tapes").appendChild(e); return { e, y, a, d, len }; });
 
