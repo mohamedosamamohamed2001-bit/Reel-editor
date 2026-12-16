@@ -60,3 +60,8 @@ on the hook, settle punch-ins, zoom / whip / flash transitions on the beat chang
 His exact Egyptian words (ref/*.txt), from three Whisper passes (large-v3 and medium, with and without a dialect prompt).
 Words to confirm by ear: in the skit the member's reply after "إيه" (a word Whisper could not read is left out:
 caption "إيه؟"); "تمرّن التمرينة اللي بعدها" and "يخبط في الوزن يقع" (video 3).
+
+## Colour — CHANGED (Coach Osama 2026-12-16, after the first render)
+"مش عايزك تلعب في الوان الفيديو، عايز الوان الفيديو الحقيقي": no grade. The plates get ONLY the technical HLG → BT.709
+conversion (`NATIVE` in build.py) that any SDR player applies to show iPhone HDR footage; no white balance, contrast,
+saturation or vibrance change. Covers use the same chain (`frame.grade`).

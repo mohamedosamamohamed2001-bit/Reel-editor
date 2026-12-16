@@ -275,3 +275,6 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
   only as the internal sync guide: the delivered file is video-only and he adds the original audio in Instagram ("Use audio", 0:00).
   Cover tool: frame `grade` override (the video's own look) and LTR headlines detected automatically. At his explicit request a
   second file carries the reference audio stream copied bit-for-bit (`-c:a copy`, last frame held so no audio is cut).
+- 2026-12-16 (Coach Osama, Gym Floor Etiquette series `projects/2026-12-16_etiquette`): "don't touch the video colours, I want
+  the real colours". For this series the plates carry ONLY the HLG -> BT.709 conversion (no WB/contrast/saturation/vibrance);
+  ask him before applying `grade: "auto"` on his next videos. New SFX in tools/sfx.py: whistle, clank, rewind, shutter.

@@ -28,6 +28,11 @@ SRC = {k: f"source/dl/{k}.mov" for k in ["one1", "one2", "one3", "two1", "two2",
 WORDS = {k: json.loads((P / f"work/words/{k}.json").read_text())["segments"][0]["words"] for k in SRC}
 RULES = {1: ("01", "SHARE THE MACHINE"), 2: ("02", "NO SCROLLING ON THE MACHINE"), 3: ("03", "RE-RACK YOUR WEIGHTS")}
 STING_DUR = 1.8
+# Coach Osama 2026-12-16: "don't touch the colours, I want the real colours of the video". No creative grade: only the
+# technical HLG (iPhone HDR) -> BT.709 conversion every SDR player does to show it, nothing else (no WB, contrast,
+# saturation or vibrance changes).
+NATIVE = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+          "tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 
 
 class Reel:
@@ -188,7 +193,7 @@ class Reel:
             media[f"sting{r}"] = f"../2026-12-16_etiquette/work/sting{r}.mp4"
         edit = {
             "title": self.slug, "fps": FPS, "width": 1080, "height": 1920, "media": media,
-            "plates": {"grade": "auto", "sharpen": "cas=strength=0.25"}, "clips": self.clips, "overlays": self.ov + [ec],
+            "plates": {"grade": NATIVE, "sharpen": "cas=strength=0.25"}, "clips": self.clips, "overlays": self.ov + [ec],
             "captions": {"wordsFile": "work/words.json", "outputTime": True, "style": "plate", "plateColor": "#56A0FB",
                          "keywordColor": "#FFFFFF", "karaoke": True, "maxWords": 3, "maxChars": 22, "keywords": keywords,
                          "zones": [{"at": 0, "dur": round(T + 0.01, 3), "top": 0.815}]},
