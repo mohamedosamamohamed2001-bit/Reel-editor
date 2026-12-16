@@ -227,7 +227,7 @@ def v1(ver):
         # B: INSTANT REPLAY. Real slow motion of the member scrolling between his "sets" while Coach Osama waits.
         t0 = R.pic("one3", 5.30, 6.50, speed=0.42, zoom=1.35, fy=0.52, fx=0.62)
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.02, "impact", -16), cue(0.0, "swell", -20)]
-        R.badge(0.10, 2.70, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.16, side="left")
+        R.badge(0.10, 2.70, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.40, side="left")   # under the member's chin
         R.track(0.45, 2.30, "PHONE MODE: ON", [{"t": 0, "x": 0.58, "y": 0.62}, {"t": 2.3, "x": 0.58, "y": 0.62}], side="right")
         R.title(1.25, 1.55, ["IS THIS", "YOU?"], top=0.66, size=150, motion="smooth")
         R.pulse(1.25)
@@ -338,7 +338,7 @@ def v3(ver):
     else:
         # B: the whole set as a fast time-lapse, the drop in real slow motion, the question, then the hook line
         R.pic("three2", 1.80, 9.90, speed=3.0, zoom=1.0)
-        R.badge(0.10, 2.6, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.16, side="left")
+        R.badge(0.10, 2.6, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.70, side="left")   # no speech here: low, never above his head
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.05, "impact", -17)] + [cue(0.35 + 0.42 * k, "key", -22) for k in range(5)]
         t0 = R.pic("three2", 9.90, 11.0, speed=0.35, zoom=1.35, fy=0.70, fx=0.40, tin={"type": "zoom", "frames": 4})
         R.cues += [cue(t0, "swell", -18), cue(t0 + 1.43, "clank", -9), cue(t0 + 1.43, "thump", -12)]
