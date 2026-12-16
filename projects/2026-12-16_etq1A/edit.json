@@ -207,21 +207,20 @@
    "type": "trackedLabel",
    "at": 9.7333,
    "dur": 2.1,
-   "text": "2 SETS...",
+   "text": "2 MORE SETS",
    "keys": [
     {
      "t": 0,
      "x": 0.62,
-     "y": 0.6
+     "y": 0.62
     },
     {
      "t": 2.1,
      "x": 0.62,
-     "y": 0.6
+     "y": 0.62
     }
    ],
-   "side": "left",
-   "sub": "+ SCROLLING"
+   "side": "left"
   },
   {
    "type": "kineticTitle",

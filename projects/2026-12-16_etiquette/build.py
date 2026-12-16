@@ -228,7 +228,7 @@ def v1(ver):
         t0 = R.pic("one3", 5.30, 6.50, speed=0.42, zoom=1.35, fy=0.52, fx=0.62)
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.02, "impact", -16), cue(0.0, "swell", -20)]
         R.badge(0.10, 2.70, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.40, side="left")   # under the member's chin
-        R.track(0.45, 2.30, "PHONE MODE: ON", [{"t": 0, "x": 0.58, "y": 0.62}, {"t": 2.3, "x": 0.58, "y": 0.62}], side="right")
+        R.track(0.45, 2.30, "STILL RESTING", [{"t": 0, "x": 0.56, "y": 0.64}, {"t": 2.3, "x": 0.56, "y": 0.64}], side="left")
         R.title(1.25, 1.55, ["IS THIS", "YOU?"], top=0.66, size=150, motion="smooth")
         R.pulse(1.25)
         R.cues.append(cue(R.t, "rewind", -14))
@@ -245,7 +245,7 @@ def v1(ver):
     ])
     ot = lambda x: s + (x - 1.90)
     R.cues += [cue(ot(4.05), "whoosh_out", -20), cue(ot(5.85), "thump", -17), cue(ot(8.25), "whip", -18), cue(ot(9.30), "thump", -17)]
-    R.track(ot(6.0), 2.1, "2 SETS...", [{"t": 0, "x": 0.62, "y": 0.60}, {"t": 2.1, "x": 0.62, "y": 0.60}], sub="+ SCROLLING", side="left")
+    R.track(ot(6.0), 2.1, "2 MORE SETS", [{"t": 0, "x": 0.62, "y": 0.62}, {"t": 2.1, "x": 0.62, "y": 0.62}], side="left")
     R.title(ot(8.75), 1.25, ["2 SETS?"], top=0.6, size=150, motion="slam")
     R.shake(ot(8.75), 0.35)
     # lesson (one2): him on the machine; punch-ins on the key phrases, the skit as cutaways under his words
@@ -283,8 +283,8 @@ def v2(ver):
         R.pic("two3", 1.00, 2.20, speed=0.42, zoom=1.45, fy=0.62, fx=0.62)
         R.cues += [cue(0.0, "rewind", -15, dur=0.5), cue(0.02, "impact", -16), cue(0.0, "swell", -20)]
         R.badge(0.10, 2.70, "▶", "REPLAY", sub="GYM FLOOR CAM", top=0.16, side="left")
-        R.track(0.45, 2.30, "SCROLL TIME", [{"t": 0, "x": 0.62, "y": 0.70}, {"t": 2.3, "x": 0.62, "y": 0.70}], side="left")
-        R.title(1.25, 1.55, ["SET OR", "SCROLL?"], top=0.40, size=150, motion="smooth")
+        R.track(0.45, 2.15, "SCROLL TIME", [{"t": 0, "x": 0.62, "y": 0.70}, {"t": 2.15, "x": 0.62, "y": 0.70}], side="left")
+        R.title(1.25, 1.40, ["SET OR", "SCROLL?"], top=0.40, size=150, motion="smooth")
         R.pulse(1.25)
         R.cues.append(cue(R.t, "rewind", -14))
         R.sting(2)

@@ -172,7 +172,7 @@
   {
    "type": "trackedLabel",
    "at": 0.4667,
-   "dur": 2.3,
+   "dur": 2.1333,
    "text": "SCROLL TIME",
    "keys": [
     {
@@ -181,7 +181,7 @@
      "y": 0.7
     },
     {
-     "t": 2.3,
+     "t": 2.15,
      "x": 0.62,
      "y": 0.7
     }
@@ -191,7 +191,7 @@
   {
    "type": "kineticTitle",
    "at": 1.2667,
-   "dur": 1.5333,
+   "dur": 1.4,
    "top": 0.4,
    "motion": "smooth",
    "depth": true,
@@ -401,13 +401,13 @@
     "gain_db": -20
    },
    {
-    "at": 2.7,
-    "sound": "whoosh_out",
+    "at": 2.55,
+    "sound": "air",
     "gain_db": -24
    },
    {
     "at": 2.7,
-    "sound": "air",
+    "sound": "whoosh_out",
     "gain_db": -24
    },
    {

@@ -180,20 +180,20 @@
    "type": "trackedLabel",
    "at": 0.4667,
    "dur": 2.3,
-   "text": "PHONE MODE: ON",
+   "text": "STILL RESTING",
    "keys": [
     {
      "t": 0,
-     "x": 0.58,
-     "y": 0.62
+     "x": 0.56,
+     "y": 0.64
     },
     {
      "t": 2.3,
-     "x": 0.58,
-     "y": 0.62
+     "x": 0.56,
+     "y": 0.64
     }
    ],
-   "side": "right"
+   "side": "left"
   },
   {
    "type": "kineticTitle",
@@ -217,21 +217,20 @@
    "type": "trackedLabel",
    "at": 11.5667,
    "dur": 2.1,
-   "text": "2 SETS...",
+   "text": "2 MORE SETS",
    "keys": [
     {
      "t": 0,
      "x": 0.62,
-     "y": 0.6
+     "y": 0.62
     },
     {
      "t": 2.1,
      "x": 0.62,
-     "y": 0.6
+     "y": 0.62
     }
    ],
-   "side": "left",
-   "sub": "+ SCROLLING"
+   "side": "left"
   },
   {
    "type": "kineticTitle",
