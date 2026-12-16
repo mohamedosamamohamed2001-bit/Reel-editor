@@ -215,7 +215,7 @@ def v1(ver):
     if ver == "A":
         # A: FOUL CALL. His hook line with a slow push, the other member resting on the machine behind him.
         R.talk("one1", 0.0, 2.80, zoom=[1.0, 1.10], fy=0.42)
-        R.track(0.70, 1.9, "THIS GUY", [{"t": 0, "x": 0.72, "y": 0.47}, {"t": 1.9, "x": 0.74, "y": 0.47}], side="right")
+        R.track(0.70, 1.9, "THIS GUY", [{"t": 0, "x": 0.74, "y": 0.56}, {"t": 1.9, "x": 0.76, "y": 0.56}], side="left")
         R.foul("one3", 6.30, 1.05, zoom=1.45, fy=0.50, fx=0.66, eyebrow="RESTING ON THE MACHINE")
         R.sting(1)
     else:
