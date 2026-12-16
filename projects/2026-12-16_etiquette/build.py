@@ -356,7 +356,7 @@ def v3(ver):
         (5.15, dict(zoom=1.22, fy=0.58)),                                      # "عشان انت نفسك لما تيجي تمرّن التمرينة اللي بعدها"
         (7.05, dict(zoom=1.0)),                                                # "تلاقي الأوزان مترتبة في مكانها"
         # (Coach Osama 2026-12-16: no floor cutaways here, his face stays in frame; the drop is shown once, in the opening)
-        (9.80, dict(zoom=1.32, fy=0.42, tin={"type": "whip", "dir": "left"})),  # "أوزان كتير على الأرض"
+        (9.80, dict(zoom=1.22, fy=0.58, tin={"type": "whip", "dir": "left"})),  # "أوزان كتير على الأرض"
         (11.50, dict(zoom=1.0)),                                               # "عينك مش هتبقى مرتاحة في المكان"
         (15.20, dict(zoom=1.22, fy=0.58, settle=1.04)),                        # "أي حد معدّي يخبط في الوزن يقع"
         (17.60, dict(zoom=1.0, tin={"type": "whip", "dir": "right"})),        # "وغير كل ده مش دور أي حد في الجيم"
