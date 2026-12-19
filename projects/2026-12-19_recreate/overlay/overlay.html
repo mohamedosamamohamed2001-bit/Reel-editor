@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Inter";src:url("../../../brand/fonts/Inter[opsz,wght].ttf");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Inter";src:url("../../../brand/fonts/Inter-Italic[opsz,wght].ttf");font-weight:100 900;font-style:italic}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:"Inter";color:#E5EBF1;-webkit-font-smoothing:antialiased}
+.abs{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+#t1{font-weight:500;letter-spacing:-0.035em;font-optical-sizing:auto}
+#t2{font-weight:400;letter-spacing:-0.01em;line-height:1.22}
+#t2 .k{color:#56A0FB;font-weight:600}
+#lab{font-style:italic;font-weight:700;font-size:54px;letter-spacing:-0.01em}
+#c1{font-weight:500;letter-spacing:-0.025em}
+#c2{font-weight:500;font-size:40px;letter-spacing:0.005em}
+.h{visibility:hidden}
+</style></head><body>
+<div id="t1" class="abs"></div>
+<div id="t2" class="abs"></div>
+<div id="lab" class="abs"></div>
+<div id="c1" class="abs"></div>
+<div id="c2" class="abs"></div>
+<script>
+let S=null;
+const $=id=>document.getElementById(id);
+function spans(el,parts){ // parts: [[text, cls]] -> one span per character, layout fixed at the final text
+  el.innerHTML="";const out=[];
+  for(const [txt,cls] of parts){for(const ch of txt){if(ch==="\n"){el.appendChild(document.createElement("br"));continue}
+    const s=document.createElement("span");s.textContent=ch;if(cls)s.className=cls;el.appendChild(s);out.push(s)}}
+  return out;
+}
+function fit(el,width,base){el.style.fontSize=base+"px";const w=el.scrollWidth;el.style.fontSize=(base*width/w)+"px"}
+function place(el,centerY){const r=el.getBoundingClientRect();el.style.top=(centerY-r.height/2)+"px"}
+let L1,L2;
+window.setup=(spec)=>{
+  S=spec;const T=S.text;
+  const t1=$("t1"),t2=$("t2");
+  t1.style.display="inline-block";L1=spans(t1,[[T.title1,""]]);t1.style.width="auto";
+  // width of the reference title line (78% of the frame)
+  const tmp=document.createElement("span");tmp.style.cssText="position:absolute;white-space:nowrap;font-weight:500;letter-spacing:-0.035em;font-size:100px;font-family:Inter";tmp.textContent=T.title1;document.body.appendChild(tmp);
+  const fs=100*846/tmp.getBoundingClientRect().width;tmp.remove();
+  t1.style.cssText="";t1.className="abs";t1.style.fontSize=fs+"px";
+  place(t1,342);
+  t2.style.fontSize="60px";
+  L2=spans(t2,[[T.title2a,""],["STRONG &","k"],["\n",""],["FAST","k"]]);
+  place(t2,490);
+  const c1=$("c1"),c2=$("c2");c1.textContent=T.cta1;c2.textContent=T.cta2;
+  const tmp2=document.createElement("span");tmp2.style.cssText="position:absolute;white-space:nowrap;font-weight:500;letter-spacing:-0.025em;font-size:100px;font-family:Inter";tmp2.textContent=T.cta1;document.body.appendChild(tmp2);
+  c1.style.fontSize=(100*614/tmp2.getBoundingClientRect().width)+"px";tmp2.remove();
+  place(c1,928);place(c2,1006);
+  $("lab").textContent="Xg";place($("lab"),957);const labTop=$("lab").style.top;$("lab").dataset.top=labTop;
+};
+window.seek=(f)=>{
+  const n1=f<S.line1.start?0:Math.min(L1.length,Math.floor((f-S.line1.start)/S.line1.step)+1);
+  const n2=f<S.line2.start?0:Math.min(L2.length,Math.floor((f-S.line2.start)/S.line2.step)+1);
+  L1.forEach((s,i)=>s.classList.toggle("h",i>=n1));L2.forEach((s,i)=>s.classList.toggle("h",i>=n2));
+  let a=1;if(f>=S.fade[1])a=0;else if(f>S.fade[0])a=1-(f-S.fade[0])/(S.fade[1]-S.fade[0]);
+  $("t1").style.opacity=a;$("t2").style.opacity=a;
+  const lab=S.labels.find(l=>f>=l.on&&f<l.off);$("lab").textContent=lab?lab.text:"";
+  const c=f>=S.cta;$("c1").style.opacity=c?1:0;$("c2").style.opacity=c?1:0;
+  return (lab?lab.text:"")+"|"+n1+"|"+n2+"|"+a.toFixed(3)+"|"+c;
+};
+</script></body></html>
