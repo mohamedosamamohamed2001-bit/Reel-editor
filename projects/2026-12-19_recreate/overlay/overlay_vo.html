@@ -1,0 +1,83 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- After-voice-over version: same layout slots and motion as the reference recreation, OSM brand styling on every element.
+     Palette: Text White #E5EBF1, Core Blue #56A0FB (one accent per screen + title bars + caption bars), nothing else.
+     Type: titles/labels Inter Black 900 Italic CAPS, tracking -2% (brand title style) + short Core Blue bar;
+     captions = the locked OSM caption bar (#56A0FB, white IBM Plex Sans Arabic 700 66 px / Inter for English). No shadows, no glows. -->
+<style>
+@font-face{font-family:"Inter";src:url("../../../brand/fonts/Inter[opsz,wght].ttf");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Inter";src:url("../../../brand/fonts/Inter-Italic[opsz,wght].ttf");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Plex";src:url("../../../brand/fonts/IBMPlexSansArabic-Bold.ttf");font-weight:700}
+:root{--white:#E5EBF1;--blue:#56A0FB}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:"Inter";color:var(--white);-webkit-font-smoothing:antialiased}
+.abs{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+.ttl{font-style:italic;font-weight:900;letter-spacing:-0.02em;text-transform:uppercase}
+.k{color:var(--blue)}
+.bar{position:absolute;height:10px;border-radius:5px;background:var(--blue);transform-origin:left center}
+#t2{font-weight:600;line-height:1.18}
+#t2 .k{font-style:italic;font-weight:900;letter-spacing:-0.02em}
+#c2{font-weight:600;font-size:40px;letter-spacing:0.005em}
+#capw{position:absolute;left:0;width:1080px;text-align:center}
+#cap{display:inline-block;max-width:80%;box-sizing:border-box;background:#56A0FB;border:1px solid #56A0FB;border-radius:20px;
+  color:var(--white);font-weight:700;white-space:nowrap}
+#cap.rtl{font-family:"Plex";font-size:66px;line-height:1.7;padding:6px 30px 10px;direction:rtl}
+#cap.ltr{font-family:"Inter";font-size:62px;line-height:1.25;padding:14px 30px}
+#cap .en{font-family:"Inter";font-size:0.92em;unicode-bidi:isolate;direction:ltr}
+.h{visibility:hidden}
+</style></head><body>
+<div id="t1" class="abs ttl"></div><div id="b1" class="bar"></div>
+<div id="t2" class="abs"></div>
+<div id="lab" class="abs ttl"></div><div id="b2" class="bar"></div>
+<div id="c1" class="abs ttl"></div>
+<div id="c2" class="abs"></div>
+<div id="capw"><span id="cap"></span></div>
+<script>
+let S=null,L1,L2;
+const $=id=>document.getElementById(id);
+function spans(el,parts){el.innerHTML="";const out=[];
+  for(const [txt,cls] of parts){for(const ch of txt){if(ch==="\n"){el.appendChild(document.createElement("br"));continue}
+    const s=document.createElement("span");s.textContent=ch;if(cls)s.className=cls;el.appendChild(s);out.push(s)}}
+  return out}
+function textW(el){const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect()}
+function fitTo(el,maxW,base){el.style.fontSize=base+"px";const w=textW(el).width;if(w>maxW)el.style.fontSize=(base*maxW/w)+"px"}
+function place(el,cy){const r=el.getBoundingClientRect();el.style.top=(cy-r.height/2)+"px"}
+function barUnder(bar,el,w,gap){const r=textW(el);bar.style.width=w+"px";bar.style.left=(540-w/2)+"px";bar.style.top=(r.bottom+gap)+"px"}
+const LAB={};
+window.setup=(spec)=>{
+  S=spec;const T=S.text;
+  const t1=$("t1");t1.textContent=T.title1;fitTo(t1,900,96);place(t1,342);
+  L1=spans(t1,[[T.title1,""]]);barUnder($("b1"),t1,120,14);
+  const t2=$("t2");t2.style.fontSize="60px";L2=spans(t2,[[T.title2a,""],[T.title2bA,"k"],["\n",""],[T.title2bB,"k"]]);place(t2,540);
+  const c1=$("c1");c1.innerHTML=T.cta1html;fitTo(c1,760,80);place(c1,928);
+  const c2=$("c2");c2.textContent=T.cta2;place(c2,1006);
+  // labels: one fitted size per label (same base size, long ones fitted to 900 px)
+  const lab=$("lab");
+  for(const t of S.labelTexts){lab.textContent=t;fitTo(lab,900,62);LAB[t]=lab.style.fontSize}
+  lab.textContent="XG";lab.style.fontSize="62px";place(lab,957);
+  $("b1").style.opacity=0;$("b2").style.opacity=0;
+};
+function caption(txt){
+  const c=$("cap");if(!txt){$("capw").style.display="none";return}
+  $("capw").style.display="block";
+  const ar=/[\u0600-\u06FF]/.test(txt);c.className=ar?"rtl":"ltr";
+  if(ar){ // English runs = one isolated LTR span each (Inter); Arabic prefix "الـ"/"للـ" stays Arabic
+    c.innerHTML="";const re=/([A-Za-z][A-Za-z\- ]*[A-Za-z]|[A-Za-z])/g;let last=0,m;
+    while((m=re.exec(txt))){if(m.index>last)c.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      const s=document.createElement("span");s.className="en";s.textContent=m[0];c.appendChild(s);last=m.index+m[0].length}
+    if(last<txt.length)c.appendChild(document.createTextNode(txt.slice(last)));
+  } else c.textContent=txt;
+  const r=$("capw").getBoundingClientRect();$("capw").style.top=(S.capY-r.height/2)+"px";
+}
+window.seek=(f)=>{
+  const s=S.states[f];
+  L1.forEach((x,i)=>x.classList.toggle("h",i>=s.n1));L2.forEach((x,i)=>x.classList.toggle("h",i>=s.n2));
+  $("t1").style.opacity=s.a;$("t2").style.opacity=s.a;
+  $("b1").style.opacity=s.bar>0?s.a:0;$("b1").style.transform=`scaleX(${s.bar})`;
+  const lab=$("lab");lab.textContent=s.lab||"";if(s.lab){lab.style.fontSize=LAB[s.lab];place(lab,957);barUnder($("b2"),lab,96,12)}
+  $("b2").style.opacity=s.lab?1:0;
+  $("c1").style.opacity=s.cta?1:0;$("c2").style.opacity=s.cta?1:0;
+  caption(s.cap);
+  return JSON.stringify(s);
+};
+</script></body></html>
