@@ -21,7 +21,8 @@ P = Path(__file__).resolve().parent
 ROOT = P.parents[1]
 W = P / "work"
 FPS = 30
-REF0 = 1.383          # the reel starts here in the screen recording (the first 1.38 s are the loop's tail)
+REF0 = 0.0            # the reel starts at 0 (Coach Osama 2026-12-19: the opening 1.38 s added; the voice-over starts at 0.72 s)
+T_OPEN_END = 1.383    # opening: "Save & Follow for more" over three quick pogo shots, then the title
 REF_END = 45.020      # end of the recording = end of the closing CTA
 NATIVE = ("zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
           "tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
@@ -40,6 +41,10 @@ def of(ref):
 # S15 55.1-58.5 single-leg pogos (front) | S16 58.5-59.40 single-leg pogos (front; after ~59.4 s the camera is picked up)
 # (ref cut a, ref cut b, his source in, zoom, focusX, focusY)
 SHOTS = [
+    # opening (reference: three quick pogo shots under "Save & Follow for more"); his pogo takes in his order
+    (0.000, 0.250, 33.150, 1.00, .5, .5),     # assisted pogos (wide)
+    (0.250, 0.717, 36.700, 1.00, .5, .5),     # assisted pogos (close)
+    (0.717, 1.383, 37.200, 1.00, .5, .5),     # double-leg pogos
     # title + intro (reference: close leg shots under the type-on title, then wider shots)
     (1.383, 1.983, 4.483, 1.00, .5, .5),
     (1.983, 2.617, 5.083, 1.30, .5, .70),   # zoomed on the legs: he bends into the top of this take
@@ -136,7 +141,7 @@ def overlay_spec(total):
         "line1": {"start": (T_LINE1 - REF0) * FPS, "step": R_LINE1 * FPS},
         "line2": {"start": (T_LINE2 - REF0) * FPS, "step": R_LINE2 * FPS},
         "fade": [(T_FADE0 - REF0) * FPS, of(T_FADE1)],
-        "cta": of(T_CTA),
+        "cta": of(T_CTA), "open": of(T_OPEN_END),
     }
 
 
@@ -170,14 +175,18 @@ def main():
 
 def compose(N):
     spec = json.loads((W / "overlay.json").read_text()); cta = spec["cta"]
-
     fc = (W/"picture.fc").read_text()
-    fc += (f";\n[pic]split[pa][pb];[pa]trim=end_frame={cta},setpts=PTS-STARTPTS[p0];"
-           f"[pb]trim=start_frame={cta},setpts=PTS-STARTPTS,scale=flags=accurate_rnd+full_chroma_int:in_color_matrix=bt709:in_range=tv,format=gbrp[pr];"
-           "[2:v]scale=300:-1:flags=lanczos,format=gbrp,pad=1080:1920:390:1052:black[lg];"
-           f"[lg]loop=loop={N-cta}:size=1:start=0,setpts=N/30/TB[lgl];"
-           "[pr][lgl]blend=all_mode=lighten:shortest=1,scale=flags=accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p[p1];"
-           "[p0][p1]concat=n=2:v=1:a=0[pic2];"
+    op = spec["open"]
+    lg = ("scale=flags=accurate_rnd+full_chroma_int:in_color_matrix=bt709:in_range=tv,format=gbrp[{r}];"
+          "[{l}]loop=loop={n}:size=1:start=0,setpts=N/30/TB[{l}l];"
+          "[{r}][{l}l]blend=all_mode=lighten:shortest=1,scale=flags=accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv420p")
+    # the wordmark goes on only where the closing message is shown (opening + CTA); the frames in between are untouched
+    fc += (f";\n[pic]split=3[pa][pb][pc];"
+           "[2:v]scale=300:-1:flags=lanczos,format=gbrp,pad=1080:1920:390:1052:black,split[lga][lgc];"
+           f"[pa]trim=end_frame={op},setpts=PTS-STARTPTS," + lg.format(r="ra", l="lga", n=op) + "[p0];"
+           f"[pb]trim=start_frame={op}:end_frame={cta},setpts=PTS-STARTPTS[p1];"
+           f"[pc]trim=start_frame={cta},setpts=PTS-STARTPTS," + lg.format(r="rc", l="lgc", n=N - cta) + "[p2];"
+           "[p0][p1][p2]concat=n=3:v=1:a=0[pic2];"
            "[1:v]format=rgba[ov];[pic2][ov]overlay=0:0:format=yuv420:shortest=1,format=yuv420p[out]")
     (W/"final.fc").write_text(fc)
     cmd = ["ffmpeg","-v","error","-y","-i",str(W / "vid2_709.mp4"),"-framerate","30","-i",str(W / "ovl/%05d.png"),"-i",str(ROOT / "brand/logo/osm-wordmark-780x264.jpg"),

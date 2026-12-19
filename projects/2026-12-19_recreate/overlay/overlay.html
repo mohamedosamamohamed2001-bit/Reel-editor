@@ -56,7 +56,7 @@ window.seek=(f)=>{
   let a=1;if(f>=S.fade[1])a=0;else if(f>S.fade[0])a=1-(f-S.fade[0])/(S.fade[1]-S.fade[0]);
   $("t1").style.opacity=a;$("t2").style.opacity=a;
   const lab=S.labels.find(l=>f>=l.on&&f<l.off);$("lab").textContent=lab?lab.text:"";
-  const c=f>=S.cta;$("c1").style.opacity=c?1:0;$("c2").style.opacity=c?1:0;
+  const c=f>=S.cta||f<S.open;$("c1").style.opacity=c?1:0;$("c2").style.opacity=c?1:0;
   return (lab?lab.text:"")+"|"+n1+"|"+n2+"|"+a.toFixed(3)+"|"+c;
 };
 </script></body></html>
