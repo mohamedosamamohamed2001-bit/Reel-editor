@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Snatch video 2: the SAME OSM teaching panel as the 2026-12-14 Snatch breakdown (cards, type, colours, motion), laid out as
+     one row on the empty floor under both people (wide two-person shot: the left column would cover his head), bottom edge at
+     1650 px (14% safe line). Slot A phase, slot B step OR set-up cues, slot C coaching-cue callout. Solid Night cards (no blur,
+     no glow), Inter + Barlow Condensed, Core Blue accent, Signal Cyan eyebrows only. Every element is a pure function of t (window.seek). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: InterI; src: url('/osm/fonts/Inter-Italic[opsz,wght].ttf'); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+@font-face { font-family: Barlow; src: url('/osm/fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+html,body { margin:0; width:1080px; height:1920px; overflow:hidden; background:transparent; }
+.layer { position:absolute; bottom:270px; display:none; }
+.card { background:#0A0F16; border:1px solid #263244; border-radius:18px; padding:20px 22px 22px; box-sizing:border-box; }
+.eb { font:700 24px Inter; letter-spacing:.22em; color:#7DD2EC; }
+.ttl { font:italic 900 38px/1.02 InterI; color:#E5EBF1; text-transform:uppercase; letter-spacing:-.01em; margin-top:8px; }
+.bar { width:60px; height:6px; border-radius:3px; background:#56A0FB; margin-top:14px; }
+.num { font:700 84px/0.9 Barlow; color:#56A0FB; display:flex; align-items:baseline; gap:8px; }
+.num small { font:700 36px Barlow; color:#8C98AA; }
+.name { font:italic 900 32px/1.04 InterI; color:#E5EBF1; text-transform:uppercase; margin-top:10px; }
+.row { display:flex; align-items:flex-start; gap:12px; font:800 26px/1.15 Inter; color:#E5EBF1; text-transform:uppercase; margin-top:14px; }
+.row:first-of-type { margin-top:6px; }
+.row i { flex:none; width:16px; height:16px; margin-top:8px; border-radius:4px; background:#56A0FB; }
+.row b { flex:none; font:700 34px/0.9 Barlow; color:#56A0FB; width:26px; }
+</style></head><body>
+<div id="phase" class="layer card" style="left:36px;width:300px"><div class="eb"></div><div class="ttl"></div><div class="bar"></div></div>
+<div id="step" class="layer card" style="left:350px;width:340px"><div class="num"><span></span><small></small></div><div class="name"></div></div>
+<div id="cues" class="layer card" style="left:350px;width:340px"><div class="eb"></div><div class="list"></div></div>
+<div id="call" class="layer card" style="left:704px;width:340px;border-color:#56A0FB"><div class="eb"></div><div class="name"></div></div>
+<script type="module">
+import { seg, expoOut, expoIn, clamp01 } from "/osm/motion-core.js";
+let S;
+const $ = (id) => document.getElementById(id);
+const IN = 0.28, OUT = 0.2;
+function show(el, t, a, b, dy = 0) {
+  if (t < a || t >= b) { el.style.display = "none"; return false; }
+  const p = expoOut(seg(t, a, a + IN)), q = expoIn(seg(t, b - OUT, b));
+  el.style.display = "block";
+  el.style.opacity = Math.min(p, 1 - q);
+  el.style.transform = `translateX(${-60 * (1 - p) - 40 * q}px)`;
+  return true;
+}
+const cur = (list, t) => list.find((e) => t >= e.at && t < e.end);
+window.seek = (t) => {
+  const ph = cur(S.phases, t);
+  if (ph && show($("phase"), t, ph.at, ph.end)) {
+    $("phase").querySelector(".eb").textContent = ph.eyebrow; $("phase").querySelector(".ttl").textContent = ph.title;
+  } else $("phase").style.display = "none";
+  const st = cur(S.steps, t);
+  if (st && show($("step"), t, st.at, st.end)) {
+    $("step").querySelector(".num span").textContent = st.n; $("step").querySelector(".num small").textContent = "/ " + st.total;
+    $("step").querySelector(".name").textContent = st.name;
+  } else $("step").style.display = "none";
+  const cu = cur(S.cues, t);
+  if (cu && show($("cues"), t, cu.at, cu.end)) {
+    $("cues").querySelector(".eb").textContent = cu.eyebrow;
+    const list = $("cues").querySelector(".list");
+    list.innerHTML = cu.items.filter((it) => t >= it.at).map((it, i) =>
+      `<div class="row" data-a="${it.at}">${cu.numbered ? `<b>${i + 1}</b>` : "<i></i>"}<span>${it.text}</span></div>`).join("");
+    for (const r of list.children) { const p = expoOut(seg(t, +r.dataset.a, +r.dataset.a + 0.25)); r.style.opacity = p; r.style.transform = `translateX(${-24 * (1 - p)}px)`; }
+  } else $("cues").style.display = "none";
+  const ca = cur(S.callouts, t);
+  if (ca && show($("call"), t, ca.at, ca.end)) {
+    $("call").querySelector(".eb").textContent = ca.eyebrow; $("call").querySelector(".name").textContent = ca.text;
+  } else $("call").style.display = "none";
+};
+window.ready = (async () => {
+  S = await (await fetch(new URLSearchParams(location.search).get("spec") || "/spec.json")).json();
+  window.meta = { dur: S.dur };
+  await Promise.all(["italic 900 38px InterI", "800 26px Inter", "700 84px Barlow"].map((f) => document.fonts.load(f, "A1")));
+  return true;
+})();
+</script></body></html>
