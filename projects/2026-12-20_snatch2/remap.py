@@ -109,7 +109,7 @@ def picture(vel, starts):
                             "-i", "-", "-i", str(W / "remap_audio.wav"), "-map", "0:v", "-map", "1:a",
                             "-c:v", "libx264", "-preset", "medium", "-crf", "8", "-pix_fmt", "yuv420p",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv",
-                            "-c:a", "pcm_s24le", str(W / "remap.mov")], stdin=subprocess.PIPE)
+                            "-c:a", "pcm_f32le", str(W / "remap.mov")], stdin=subprocess.PIPE)
     fsz = WD * HT * 3 // 2
     buf, nxt = {}, 0
 
@@ -142,7 +142,7 @@ def picture(vel, starts):
 
 
 def audio(a, segs, n):
-    out = np.zeros((int(round(n / FPS * SR)), 2), np.float32)
+    out = np.zeros((int(round(n / FPS * SR)), 2), np.float32)   # float end to end: his voice's own overs are kept
     # room tone: the quietest 3 s of the recording, looped with 0.5 s crossfades
     mono = np.abs(a.mean(1)); L = 3 * SR
     cs = np.cumsum(np.concatenate([[0], mono ** 2]))
@@ -164,10 +164,11 @@ def audio(a, segs, n):
         m = min(fade, len(seg) // 2)
         if m:
             seg[:m] *= np.linspace(0, 1, m)[:, None]; seg[-m:] *= np.linspace(1, 0, m)[:, None]
-        # overlap the 30 ms edges so the joins stay continuous
-        a0 = max(0, os_ - m // 2)
+        # every piece starts exactly on its frame time (talk = sample-exact under its own picture); the 30 ms fades
+        # sit in the pauses, so the joins are inaudible
+        a0 = os_
         out[a0:a0 + len(seg)] += seg[: len(out) - a0]
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_s24le",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le",
                     str(W / "remap_audio.wav")], input=out.astype("<f4").tobytes(), check=True)
 
 
@@ -181,6 +182,12 @@ def main():
           f"talking {talk / FPS:.1f} s at 1x, silent {fast_src / FPS:.1f} s -> {(n - talk) / FPS:.1f} s")
     (W / "remap.json").write_text(json.dumps({"frames": n, "segs": segs}, indent=0))
     if "--plan" in sys.argv:
+        return
+    if "--audio-only" in sys.argv:   # rebuild the sound and re-mux it onto the existing picture (video stream copied)
+        audio(a, segs, n)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(W / "remap.mov"), "-i", str(W / "remap_audio.wav"), "-map", "0:v",
+                        "-map", "1:a", "-c", "copy", str(W / "remap_fix.mov")], check=True)
+        (W / "remap_fix.mov").replace(W / "remap.mov")
         return
     audio(a, segs, n)
     picture(vel, starts)

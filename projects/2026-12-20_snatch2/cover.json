@@ -1,0 +1,10 @@
+{
+ "frame": {"media": "main", "from": 190.5, "to": 192.8},
+ "faceH": 92,
+ "faceTop": 560,
+ "eyebrow": "OSM · LIVE COACHING",
+ "headline": ["COACHING", "THE SNATCH"],
+ "accent": "SNATCH",
+ "chips": [{"text": "3 PHASES", "blue": true}, {"text": "STEP BY STEP"}],
+ "layout": {"fadeStart": 880, "fadeEnd": 1080, "eyebrowY": 990, "headSize": 140, "logo": "bottom"}
+}
