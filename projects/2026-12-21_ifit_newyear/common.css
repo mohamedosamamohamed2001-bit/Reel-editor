@@ -1,0 +1,9 @@
+@font-face{font-family:Inter;src:url('file:///home/user/Reel-editor/brand/fonts/Inter[opsz,wght].ttf');font-weight:100 900}
+@font-face{font-family:IBMAr;src:url('file:///home/user/Reel-editor/brand/fonts/IBMPlexSansArabic-Bold.ttf');font-weight:700}
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#fff;font-family:Inter;color:#111}
+.H{font-weight:900;text-transform:uppercase;letter-spacing:-.045em;line-height:.88}
+.foot{position:absolute;left:64px;right:64px;bottom:46px;display:flex;align-items:center;justify-content:space-between}
+.foot img{height:54px}
+.url{font-weight:800;font-size:30px;letter-spacing:-.01em}
+.url b{font-weight:900}
+.tag{font-weight:700;font-size:22px;letter-spacing:.18em;color:#8a8a8a;text-transform:uppercase}
