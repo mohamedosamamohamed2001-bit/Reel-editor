@@ -7,3 +7,5 @@ html,body{margin:0;width:1080px;height:1350px;overflow:hidden;background:#fff;fo
 .url{font-weight:800;font-size:30px;letter-spacing:-.01em}
 .url b{font-weight:900}
 .tag{font-weight:700;font-size:22px;letter-spacing:.18em;color:#8a8a8a;text-transform:uppercase}
+.code{border:3px dashed #111;border-radius:14px;padding:8px 18px 10px;font-weight:900;font-size:30px;letter-spacing:.02em;color:#111;white-space:nowrap}
+.code small{font-size:18px;letter-spacing:.16em;font-weight:800;color:#666;margin-right:10px;vertical-align:3px}
