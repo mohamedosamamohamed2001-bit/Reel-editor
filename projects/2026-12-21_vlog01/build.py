@@ -3,7 +3,8 @@ Master template for the series: projects/_vlog (vlog.py + overlay.html), docs/VL
 
 Source: source/main.mov (Drive "Flog 1", iPhone HLG 1080x1920 30 fps, 75.5 s, sha256 in sha256.txt). It is his own
 assembly with a music bed under it, so his voice is separated (tools/separate.py -> work/sep/main.vocals.wav) and gated
-to his speech; the bed is replaced by the series track.
+to his speech for the 8-bit studio render. v2 (his correction): the DELIVERY uses his original sound (voice + his music,
+unchanged) and his original HLG picture; no OSM music.
 
 COMPETITION RULE (his brief): the competition in two weeks is AlphaX, NOT HYROX. On screen it is only ever "ALPHAX".
 "HYROX" appears only where he names his HYROX training session (plan row, chapter, his own words in the captions).
@@ -11,9 +12,13 @@ COMPETITION RULE (his brief): the competition in two weeks is AlphaX, NOT HYROX.
     .venv/bin/python -I projects/2026-12-21_vlog01/build.py edit      # edit.json, work/voice.wav, work/music, work/overlay.json
     .venv/bin/python tools/render_edit.py projects/2026-12-21_vlog01 [--preview]
     .venv/bin/python -I projects/2026-12-21_vlog01/build.py stills    # overlay review stills
-    .venv/bin/python -I projects/2026-12-21_vlog01/build.py final     # renders/vlog01_final.mp4
+    .venv/bin/python -I projects/2026-12-21_vlog01/build.py overlay   # work/ov graphics layer
+    .venv/bin/python -I projects/2026-12-21_vlog01/build.py original  # DELIVERY (v2): renders/vlog01_v2.mp4 = his HLG picture +
+                                                                      # his original audio + graphics + SFX (render_edit output
+                                                                      # is only used for its end-card frames)
 """
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -144,18 +149,17 @@ def edit():
             "caps": caps}
     (W / "overlay.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1))
     V.voice_track(P / "work/sep/main.vocals.wav", tl, SPANS, W / "voice.wav")
-    mus, d = V.music(P, drop_t, T)
     cues += V.end_card_sfx(T)
     ec = V.end_card(T)
     ec.update(image="brand/end/osm-end-photo.jpg")
     V.write_edit(P, {
         "title": f"OSM Vlog {EP}", "fps": V.FPS, "width": 1080, "height": 1920, "media": {"main": "source/main.mov"},
         "plates": {"grade": V.NATIVE, "sharpen": "cas=strength=0.2"}, "clips": clips, "overlays": [ec],
-        "voiceTrack": "work/voice.wav", "music": mus,
+        "voiceTrack": "work/voice.wav",
         "sfx": {"cues": sorted(cues, key=lambda c: c["at"])}, "tail": V.END_DUR,
         "dialogueFx": "highpass=f=80,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5", "dialogueLufs": -16.0,
     })
-    print(f"T={T:.2f}s ({tl.total_frames()} frames) + end {V.END_DUR}s; sting {sting_at:.2f}; drop {drop_t:.2f} (music {d}); "
+    print(f"T={T:.2f}s ({tl.total_frames()} frames) + end {V.END_DUR}s; sting {sting_at:.2f}; montage {drop_t:.2f}; "
           f"{len(caps)} captions, {len(chapters)} chapters, {len(cues)} sfx")
 
 
@@ -175,5 +179,26 @@ def final():
     V.composite(P / f"renders/{P.name}.mp4", P / "work/ov", P / "renders/vlog01_final.mp4")
 
 
+def original():
+    """v2 (his correction): his original picture (HLG 10-bit, untouched colours) + his original audio + graphics + SFX.
+    Needs: build.py edit + overlay, and renders/<p>.mp4 (only its end card frames are used)."""
+    sys.path.insert(0, str(P.parents[1] / "tools"))
+    import render_edit as RE
+    tl = timeline()
+    settle = {i for i, (_, _, _, o) in enumerate(CLIPS) if "chapter" in o}
+    R = P / "renders"
+    pic = R / "vlog01_v2_picture.mp4"
+    V.render_original(P, SRC, tl, settle, P / "work/ov", R / f"{P.name}.mp4", pic)
+    total = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pic)],
+                                 capture_output=True, text=True).stdout)
+    snd = P / "work/original_audio.wav"
+    V.original_audio(SRC, tl, total, snd)
+    cues = json.loads((P / "edit.json").read_text())["sfx"]["cues"]
+    mixed = P / "work/v2_mix.wav"
+    RE.build_mix(snd, cues, total, V.FPS, mixed)
+    RE.master_audio(mixed, R / "vlog01_v2.mp4", -14.0, -1.0, video=pic)
+    print(R / "vlog01_v2.mp4")
+
+
 if __name__ == "__main__":
-    {"edit": edit, "stills": stills, "overlay": overlay, "final": final}[sys.argv[1] if len(sys.argv) > 1 else "edit"]()
+    {"edit": edit, "stills": stills, "overlay": overlay, "final": final, "original": original}[sys.argv[1] if len(sys.argv) > 1 else "edit"]()

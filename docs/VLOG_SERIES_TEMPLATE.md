@@ -10,15 +10,17 @@ system so the series reads as one show. Code: `projects/_vlog/vlog.py` (layout, 
 | Hook (0 to ~1.7 s) | his first line, on camera, from frame 1 | the strongest stake of the day (VLOG 01: "2 weeks to the competition"); hook title on his chest |
 | Signature sting (1.5 s) | Night card: `OSM · COACH OSAMA` eyebrow, **VLOG** letters rise, Core Blue bar draws, the episode number rolls (odometer: one full turn, lands on the number), wordmark | placed on the jump cut after the hook, over his own words (captions stay on top) |
 | Day plan | `TODAY · N SESSIONS` + numbered rows on the words that name them | only when he states the plan |
-| Chapters | `CHAPTER 0N` + title + bar, left aligned, 2.2 s, with a **whip** transition | one per time/place change: MORNING, SESSION 1 · …, EVENING, SESSION 2 · …, END OF DAY |
+| Chapters | `CHAPTER 0N` + title + bar, left aligned, 2.2 s, with a **zoom-settle** transition (1.10 -> 1.0, 0.25 s) + whoosh | one per time/place change: MORNING, SESSION 1 · …, EVENING, SESSION 2 · …, END OF DAY |
 | Story | his narration at 1x, untouched; pauses cut; silent stretches ramped (2–2.5x, "air"); a punch-in (1.12–1.15x) on a jump cut in a selfie | every effect has a reason; straight cuts everywhere else |
-| Training montage | hard cuts on the beat, the music DROP on the first cut, thumps on cuts | no voice over it |
+| Training montage | hard cuts, thumps on cuts | under his own music |
 | Sign-off | his closing words; `COMING SOON · VLOG 0N+1` on "the next vlogs" | then the OSM end card (end photo + "OSM Coach Osama") |
 Target length: 60–75 s for a full day.
 
 ## 2. Look
-- **Colours: his real colours** (Coach Osama, during VLOG 01: "متلعبش في الوان الفيديو، عايز الألوان الأصلية"). Plates carry only the
-  iPhone HLG -> BT.709 conversion (`vlog.NATIVE`), no grade, no WB, no saturation; light CAS 0.2 sharpen. Ask him before changing.
+- **Colours: EXACTLY his file** (Coach Osama, VLOG 01: "الالوان نفس الوان الفيديو اللي انا بعته"). Delivery = his iPhone HLG /
+  BT.2020 10-bit HEVC, cut/ramped/zoomed in 10 bit and written back in the same format (`vlog.render_original`): no conversion,
+  no grade, no sharpen. Graphics are converted INTO HLG at the BT.2408 graphics white (75 %). The 8-bit studio render (HLG ->
+  BT.709) is only a working preview.
 - Palette: Night #0A0F16, Core Blue #56A0FB (one accent per screen + bars), Text White #E5EBF1, Signal Cyan #7DD2EC (eyebrows only).
 - Type: titles Inter Black 900 Italic CAPS −2 % + short Core Blue bar drawn after the title lands; numbers Barlow Condensed Bold.
 - Motion: rise + fade 10 frames (expo-out), bar draws after landing, fade-out 6 frames. No blur, glow, shadow or haze. Deterministic.
@@ -27,10 +29,9 @@ Target length: 60–75 s for a full day.
 - Layout (1080x1920): all text between y 1170 and 1590 (chest / lower body band) on solid Night cards (radius 24, no blur), never in the top/bottom 14 %, never on/above his head.
 
 ## 3. Sound
-- His voice: separated from his own assembly (`tools/separate.py`; his files carry a music bed), gated to his speech, placed sample
-  for sample, −16 LUFS before the mix, master −14 LUFS / −1 dBTP.
-- Music: original OSM track (`tools/music.py`), 120 bpm "drive", E minor: intro under hook + sting, groove under the day, a one-bar
-  build that stops dead, DROP on the montage's first cut, break under the closing, fade into the end card. Ducked 4:1 by the voice.
+- **His original sound** (voice + the music he put in his file), never replaced (Coach Osama, VLOG 01: "شيل الموسيقى بتاعتك ...
+  عايز الموسيقى بتاعت الفيديو زي ما هي"): cut with the clips (15 ms fades), ramped clips keep normal-speed sound, master to −14 LUFS.
+  NO OSM music track in the vlogs.
 - SFX vocabulary (`vlog.py`): sting = whoosh + key tick + impact/thump on the number; chapter = whoosh + click; hook title = thump;
   plan row = blip; ramp = air; montage cut = thump; next-episode = click; end card = reverse hit + boom + click.
 
@@ -44,5 +45,5 @@ Target length: 60–75 s for a full day.
 1. `projects/YYYY-MM-DD_vlogNN/`: copy VLOG 01's `build.py`, set `EP`, source sha256.
 2. Separate the voice, transcribe (medium + large-v3), map the story and his speech spans.
 3. Fill `CLIPS` (chapters, ramps, punch-ins, montage + drop), `SPANS`, `CAPS`, `PLAN`, `HOOK`, `NEXT`.
-4. `build.py edit` -> `build.py stills` (look) -> `render_edit --preview` -> `build.py overlay` -> composite, look, head check.
-5. Full render, `build.py final`, QA, cover (`tools/make_cover.py`), deliver video + cover.
+4. `build.py edit` -> `build.py stills` (look) -> `render_edit` (working preview + end card) -> `build.py overlay`.
+5. `build.py original` (delivery: HLG picture + his sound), QA, head check, cover (`tools/make_cover.py`), deliver video + cover.

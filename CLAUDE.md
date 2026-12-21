@@ -286,3 +286,10 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
   Lessons: his own files can arrive with a music bed already mixed in (separate the voice); synth kicks need a 15 kHz low-pass or AAC
   makes +3.5 dB overs; an FFmpeg overlay composite must convert RGB->YUV with the BT.709 matrix (BT.601 default shifted #56A0FB to
   (77,156,254)); setup() measurements of hidden (display:none) elements are 0, so show them before measuring.
+- 2026-12-21 (VLOG 01 v2, Coach Osama): "شيل الموسيقى بتاعتك ... عايز الموسيقى بتاعت الفيديو زي ما هي ... والألوان زي ما هي أصلية".
+  Vlog default now = `projects/_vlog/vlog.py` ORIGINAL-MASTER (`build.py original`): his HLG 10-bit HEVC cut/zoomed in 10 bit and written
+  back as HLG/BT.2020 HEVC hvc1 (x265), graphics converted INTO HLG at BT.2408 white (zscale npl 325, alpha split and kept full range),
+  his original audio cut per clip + SFX, -14 LUFS. No OSM music. Lessons: input `-ss` on iPhone HEVC landed 2 frames early (select
+  by `trim=start_frame`); one big graph drifted 1 frame; the concat DEMUXER + `-r 30` dropped 23 frames: use separate FFV1/NUT steps
+  joined with the concat FILTER and `setpts=N/30/TB`; verify by matching 27x48 frames against the source. The mobius HLG->709 tonemap
+  changes his colours (that is why v1 looked different to him).

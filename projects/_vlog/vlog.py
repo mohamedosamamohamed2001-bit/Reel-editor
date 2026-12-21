@@ -6,6 +6,7 @@ vocabulary, music recipe, voice handling, final composite. Change it here only w
 """
 import json
 import math
+import os
 import subprocess
 import sys
 import wave
@@ -153,3 +154,101 @@ def composite(base, ov_dir, dst):
                     "[b][o]overlay=eof_action=pass:format=yuv444,format=yuv420p[v]", "-map", "[v]", "-map", "0:a",
                     "-c:v", "libx264", "-preset", "slow", "-crf", "16", "-profile:v", "high", "-color_primaries", "bt709",
                     "-color_trc", "bt709", "-colorspace", "bt709", "-movflags", "+faststart", "-c:a", "copy", str(dst)], check=True)
+
+
+# ================= ORIGINAL-MASTER PIPELINE (Coach Osama 2026-12-21, after VLOG 01 v1) =================
+# "شيل الموسيقى بتاعتك، عايز الموسيقى بتاعت الفيديو زي ما هي ... والألوان نفس ألوان الفيديو اللي بعته":
+#  - picture: HIS pixels, never converted: the iPhone HLG / BT.2020 10-bit HEVC is cut, ramped and zoomed in 10 bit and
+#    written back as HLG / BT.2020 10-bit HEVC (hvc1), exactly the format he sent. Only the graphics are converted INTO his
+#    format, at the BT.2408 graphics white (HLG 75 %: zscale npl GFX_NPL), so they show as normal white on his phone.
+#  - sound: HIS original audio (voice + his own music) cut with the clips, nothing replaced; our SFX on top; level to -14 LUFS.
+#  - chapter transition: zoom-settle (1.10 -> 1.0 expo-out in 0.25 s) + whoosh (the studio whip needs the 8-bit compositor).
+GFX_NPL = 325
+# colour converted by zscale; ALPHA kept apart and full range (zscale's r=tv squeezed alpha to 940/1023 = see-through cards)
+TO_HLG_RGB = f"format=gbrpf32le,zscale=tin=iec61966-2-1:pin=bt709:rin=full:t=arib-std-b67:p=bt2020:m=bt2020nc:r=tv:npl={GFX_NPL},format=yuv444p10le"
+SDR_TO_HLG = (f"zscale=tin=bt709:min=bt709:pin=bt709:rin=tv:t=arib-std-b67:p=bt2020:m=bt2020nc:r=tv:npl={GFX_NPL},format=yuv420p10le")
+X265 = ["-c:v", "libx265", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p10le", "-tag:v", "hvc1",
+        "-x265-params", "log-level=error:colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited",
+        "-color_primaries", "bt2020", "-color_trc", "arib-std-b67", "-colorspace", "bt2020nc", "-color_range", "tv"]
+
+
+def clip_filter(i, c, n, settle, first=None):
+    """10-bit picture of one clip: exact frame count n, speed ramp (frame blend), static or pushed zoom, zoom-settle in."""
+    f = [f"trim=start_frame={first}"] if first is not None else []
+    sp = c.get("speed", 1)
+    if sp != 1:
+        k = max(2, min(6, round(sp)))
+        f += [f"tmix=frames={k}", f"setpts=(PTS-STARTPTS)/{sp}", f"fps={FPS}"]
+    else:
+        f += ["setpts=PTS-STARTPTS"]
+    z = c.get("zoom", 1)
+    z0, z1 = (z if isinstance(z, list) else [z, z])
+    D = n / FPS
+    zexpr = f"({z0}+({z1}-{z0})*min(t/{D:.4f},1))"
+    if settle:
+        zexpr += "*(1+0.10*pow(2,-10*t/0.25))"
+    fx, fy = c.get("focusX", 0.5), c.get("focusY", 0.5)
+    if z0 != 1 or z1 != 1 or settle:
+        f += [f"scale=w='2*trunc(540*{zexpr})':h='2*trunc(960*{zexpr})':eval=frame:flags=lanczos",
+              f"crop=1080:1920:x='(iw-1080)*{fx}':y='(ih-1920)*{fy}'"]
+    f += [f"trim=end_frame={n}", "setpts=PTS-STARTPTS", "format=yuv420p10le", "setsar=1", f"settb=1/{FPS * 20}"]
+    return f"[{i}:v]" + ",".join(f) + f"[c{i}]"
+
+
+def render_original(proj, src, tl, settle_idx, ov_dir, sdr_render, dst):
+    """Separate steps, each measured frame-exact (one big graph drifted 1 frame; the concat demuxer dropped frames):
+    1) the cut picture, 10-bit lossless FFV1; 2) + graphics; 3) end card from the studio render; 4) joined -> HLG HEVC."""
+    inputs, chains = [], []
+    for i, c in enumerate(tl.clips):
+        first = math.floor(c["in"] * FPS + 0.5)
+        n = Timeline.frames(c)
+        dur = n * c.get("speed", 1) / FPS + 0.5
+        # frame-exact by NUMBER (trim=start_frame): an input -ss landed 2 frames early on his iPhone HEVC (measured
+        # against the source frame by frame), so each clip decodes from the start of the file up to its end
+        inputs += ["-t", f"{first / FPS + dur:.3f}", "-i", str(src)]
+        chains.append(clip_filter(i, c, n, i in settle_idx, first))
+    k = len(tl.clips)
+    N = tl.total_frames()
+    chains.append("".join(f"[c{i}]" for i in range(k)) + f"concat=n={k}:v=1:a=0,setpts=N/{FPS}/TB,settb=1/{FPS}[pic]")
+    W = Path(proj) / "work"
+    cut, lay, end = W / "v2_cut.nut", W / "v2_layered.nut", W / "v2_end.nut"
+    ffv1 = ["-c:v", "ffv1", "-level", "3", "-pix_fmt", "yuv420p10le"]
+    run = lambda *a: subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
+    run(*inputs, "-filter_complex", ";".join(chains), "-map", "[pic]", "-an", "-fps_mode", "passthrough", *ffv1, cut)
+    # graphics over the cut (both streams renumbered from frame 0 at 1/30 s)
+    run("-i", cut, "-framerate", FPS, "-i", Path(ov_dir) / "f_%05d.png", "-filter_complex",
+        f"[0:v]setpts=N/{FPS}/TB[p];[1:v]format=rgba,setpts=N/{FPS}/TB,split[ovc][ova];[ova]alphaextract[al];[ovc]{TO_HLG_RGB}[ovy];"
+        f"[al]format=gray10le[al10];[ovy][al10]alphamerge,format=yuva444p10le[ov];"
+        "[p][ov]overlay=eof_action=pass:format=yuv444p10,format=yuv420p10le[v]",
+        "-map", "[v]", "-an", "-fps_mode", "passthrough", "-frames:v", N, *ffv1, lay)
+    E = round(END_DUR * FPS)   # end card = the studio render's frames N .. N+E, taken by NUMBER
+    run("-i", sdr_render, "-vf", f"trim=start_frame={N}:end_frame={N + E},setpts=N/{FPS}/TB,{SDR_TO_HLG},setsar=1",
+        "-an", "-fps_mode", "passthrough", *ffv1, end)
+    # concat FILTER with every frame renumbered (the concat demuxer + -r 30 dropped 23 frames, measured 1995 of 2090)
+    run("-i", lay, "-i", end, "-filter_complex",
+        f"[0:v]setpts=N/{FPS}/TB[a];[1:v]setpts=N/{FPS}/TB[b];[a][b]concat=n=2:v=1:a=0,setpts=N/{FPS}/TB,settb=1/{FPS}[v]",
+        "-map", "[v]", "-an", "-fps_mode", "passthrough", "-frames:v", N + E, *X265, dst)
+    if not os.environ.get("VLOG_KEEP"):
+        for f in (cut, lay, end):
+            f.unlink()
+
+
+def original_audio(src, tl, total, dst):
+    """His own sound (voice + his music), clip by clip on the output timeline; a ramped clip keeps its sound at normal
+    speed from the clip's first frame (no pitch change); 15 ms fades at every cut."""
+    x = read_wav(src)
+    out = np.zeros((round(total * SR) + SR, 2), np.float32)
+    fade = int(0.015 * SR)
+    for c, s in zip(tl.clips, tl.starts):
+        a = math.floor(c["in"] * FPS + 0.5) / FPS
+        n = round(Timeline.frames(c) / FPS * SR)
+        seg = x[int(a * SR):int(a * SR) + n].copy()
+        w = np.ones(len(seg), np.float32)
+        w[:fade] = np.linspace(0, 1, fade)
+        w[-fade:] = np.linspace(1, 0, fade)
+        seg *= w[:, None]
+        o = round(s / FPS * SR)
+        out[o:o + len(seg)] += seg
+    out = out[:round(total * SR)]
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-c:a", "pcm_f32le", str(dst)],
+                   input=out.astype("<f4").tobytes(), check=True)
