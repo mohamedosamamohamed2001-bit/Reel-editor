@@ -278,3 +278,11 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
 - 2026-12-16 (Coach Osama, Gym Floor Etiquette series `projects/2026-12-16_etiquette`): "don't touch the video colours, I want
   the real colours". For this series the plates carry ONLY the HLG -> BT.709 conversion (no WB/contrast/saturation/vibrance);
   ask him before applying `grade: "auto"` on his next videos. New SFX in tools/sfx.py: whistle, clank, rewind, shutter.
+- 2026-12-21 (Coach Osama, VLOG series `projects/2026-12-21_vlog01`): **master template for all vlog episodes** = `projects/_vlog`
+  (vlog.py + overlay.html) + `docs/VLOG_SERIES_TEMPLATE.md`: hook line, 1.5 s VLOG + rolling episode-number sting, chapter labels with
+  whips, solid Night cards behind every title (his blue jacket swallowed Core Blue/white text), locked caption bar at y 1530, original
+  120 bpm track with the drop on the montage's first cut. Colours: he said mid-edit "متلعبش في الوان الفيديو، عايز الألوان الأصلية":
+  plates carry only the HLG -> BT.709 conversion. The competition two weeks out is **AlphaX, never "HYROX"** on screen.
+  Lessons: his own files can arrive with a music bed already mixed in (separate the voice); synth kicks need a 15 kHz low-pass or AAC
+  makes +3.5 dB overs; an FFmpeg overlay composite must convert RGB->YUV with the BT.709 matrix (BT.601 default shifted #56A0FB to
+  (77,156,254)); setup() measurements of hidden (display:none) elements are 0, so show them before measuring.

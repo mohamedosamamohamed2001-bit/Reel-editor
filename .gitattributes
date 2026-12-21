@@ -87,3 +87,4 @@ deliveries/presenter_v4_2026-12-15/** filter=lfs diff=lfs merge=lfs -text
 deliveries/etiquette_2026-12-16/** filter=lfs diff=lfs merge=lfs -text
 deliveries/recreate_2026-12-19/** filter=lfs diff=lfs merge=lfs -text
 deliveries/snatch2_2026-12-20/** filter=lfs diff=lfs merge=lfs -text
+deliveries/vlog01_2026-12-21/** filter=lfs diff=lfs merge=lfs -text

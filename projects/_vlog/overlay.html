@@ -1,0 +1,157 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- OSM VLOG SERIES graphics layer (master template, Vlog 01, 2026-12-21). Rendered to transparent PNGs by render_overlay.js
+     and composited over the graded picture. One file for every episode: the episode's build only writes the spec.
+     Elements: signature sting (VLOG + rolling episode number), hook title, day-plan rows, chapter labels, next-episode label,
+     and the LOCKED caption bar (#56A0FB, white IBM Plex Sans Arabic 700 66 px / Inter 62 px, padding 6/30/10, radius 20).
+     Palette: Night #0A0F16, Core Blue #56A0FB, Text White #E5EBF1, Signal Cyan #7DD2EC (eyebrows only).
+     Type: Inter Black 900 Italic CAPS -2% + short Core Blue bar (titles), Barlow Condensed Bold (numbers).
+     No shadows, no glows, no blur. Every pixel is a function of the frame number (deterministic). -->
+<style>
+@font-face{font-family:"Inter";src:url("../../brand/fonts/Inter[opsz,wght].ttf");font-weight:100 900;font-style:normal}
+@font-face{font-family:"Inter";src:url("../../brand/fonts/Inter-Italic[opsz,wght].ttf");font-weight:100 900;font-style:italic}
+@font-face{font-family:"Plex";src:url("../../brand/fonts/IBMPlexSansArabic-Bold.ttf");font-weight:700}
+@font-face{font-family:"Barlow";src:url("../../brand/fonts/BarlowCondensed-Bold.ttf");font-weight:700}
+:root{--night:#0A0F16;--white:#E5EBF1;--blue:#56A0FB;--cyan:#7DD2EC;--muted:#8C98AA}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{font-family:"Inter";color:var(--white);-webkit-font-smoothing:antialiased}
+.a{position:absolute;white-space:nowrap}
+.ttl{font-style:italic;font-weight:900;letter-spacing:-0.02em;text-transform:uppercase;line-height:1}
+.eb{font-weight:700;color:var(--cyan);letter-spacing:0.16em;text-transform:uppercase;font-size:32px;line-height:1}
+.k{color:var(--blue)}
+.bar{position:absolute;height:12px;border-radius:6px;background:var(--blue);transform-origin:left center}
+.num{font-family:"Barlow";font-weight:700;line-height:1}
+.card{position:absolute;background:var(--night);border-radius:24px;display:none}
+#sting{position:absolute;inset:0;background:var(--night);display:none}
+#sv span{display:inline-block}
+#odo{position:absolute;overflow:hidden;height:300px}
+#odo .col{display:inline-block;vertical-align:top;height:300px;overflow:hidden}
+#odo .strip{display:flex;flex-direction:column}
+#odo .strip div{height:300px;font-size:330px;line-height:300px;text-align:center}
+#logo{position:absolute;width:260px;left:410px;mix-blend-mode:lighten}
+#capw{position:absolute;left:0;width:1080px;text-align:center}
+#cap{display:inline-block;max-width:88%;box-sizing:border-box;background:#56A0FB;border:1px solid #56A0FB;border-radius:20px;
+  color:var(--white);font-weight:700;white-space:nowrap;transform-origin:center center}
+#cap.rtl{font-family:"Plex";font-size:66px;line-height:1.7;padding:6px 30px 10px;direction:rtl}
+#cap.ltr{font-family:"Inter";font-size:62px;line-height:1.25;padding:14px 30px}
+#cap .en{font-family:"Inter";font-size:0.92em;unicode-bidi:isolate;direction:ltr}
+.row{position:absolute;left:0;display:flex;align-items:baseline;gap:26px}
+.row .num{font-size:84px;color:var(--blue)}
+.row .ttl{font-size:76px}
+.row .sub{font-weight:700;font-size:34px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+</style></head><body>
+<div id="kH" class="card"></div><div id="kP" class="card"></div><div id="kC" class="card"></div><div id="kN" class="card"></div>
+<div id="hook"><div id="hEb" class="a eb"></div><div id="hT" class="a ttl"></div><div id="hB" class="bar"></div></div>
+<div id="plan"><div id="pEb" class="a eb"></div></div>
+<div id="chap"><div id="cEb" class="a eb"></div><div id="cT" class="a ttl"></div><div id="cB" class="bar"></div></div>
+<div id="next"><div id="nEb" class="a eb"></div><div id="nT" class="a ttl"></div><div id="nB" class="bar"></div></div>
+<div id="sting">
+  <div id="sEb" class="a eb"></div><div id="sv" class="a ttl"></div><div id="sB" class="bar"></div>
+  <div id="odo"></div><img id="logo" src="../../brand/logo/osm-wordmark-780x264.jpg">
+</div>
+<div id="capw"><span id="cap"></span></div>
+<script>
+let S=null;const $=id=>document.getElementById(id);
+const clamp=x=>Math.max(0,Math.min(1,x));
+const expoOut=x=>x>=1?1:1-Math.pow(2,-10*clamp(x));
+const prog=(t,a,d)=>expoOut((t-a)/d);
+function W(el){const r=document.createRange();r.selectNodeContents(el);return r.getBoundingClientRect().width}
+function H(el){return el.getBoundingClientRect().height}
+function fit(el,maxW,base){el.style.fontSize=base+"px";const w=W(el);if(w>maxW)el.style.fontSize=(base*maxW/w)+"px"}
+function show(el){let e=el;while(e&&e!==document.body){if(getComputedStyle(e).display==="none")e.style.display=e.classList.contains("row")?"flex":"block";e=e.parentElement}}
+function center(el,cy){show(el);el.style.left=(540-W(el)/2)+"px";el.style.top=(cy-H(el)/2)+"px"}
+function leftAt(el,x,cy){show(el);el.style.left=x+"px";el.style.top=(cy-H(el)/2)+"px"}
+function html(el,txt){ // "*word*" = Core Blue accent (one per screen)
+  el.innerHTML=txt.replace(/\*([^*]+)\*/g,'<span class="k">$1</span>')}
+const L=S=>S; let ROWS=[], SV=[], ODO=[];
+window.setup=(spec)=>{
+  S=spec;const Y=S.layout;ROWS.forEach(d=>d.remove());ROWS=[];SV=[];ODO=[];
+  // hook
+  if(S.hook){$("hEb").textContent=S.hook.eyebrow;center($("hEb"),Y.hookEb);html($("hT"),S.hook.title);$("hT").style.fontSize="128px";
+    fit($("hT"),940,128);center($("hT"),Y.hookT)}
+  // plan rows
+  if(S.plan){$("pEb").textContent=S.plan.eyebrow;center($("pEb"),Y.planEb);
+    let maxw=0;S.plan.rows.forEach((r,i)=>{const d=document.createElement("div");d.className="row";
+      d.innerHTML=`<span class="num">${r.n}</span><span class="ttl">${r.text}</span>`+(r.sub?`<span class="sub">${r.sub}</span>`:"");
+      $("plan").appendChild(d);ROWS.push(d);show(d);maxw=Math.max(maxw,d.getBoundingClientRect().width)});
+    ROWS.forEach((d,i)=>{d.dataset.x=540-maxw/2;d.style.top=(Y.planRow0+i*Y.planRowGap-H(d)/2)+"px"})}
+  // sting
+  $("sEb").textContent=S.sting.eyebrow;center($("sEb"),Y.stEb);
+  const sv=$("sv");sv.style.fontSize="250px";sv.innerHTML="";for(const ch of S.sting.word){const s=document.createElement("span");s.textContent=ch;sv.appendChild(s);SV.push(s)}
+  center(sv,Y.stWord);
+  const odo=$("odo");odo.innerHTML="";
+  for(const d of S.sting.ep){const col=document.createElement("div");col.className="col num";const st=document.createElement("div");st.className="strip";
+    const n=+d, seq=[];for(let k=0;k<=10+n;k++)seq.push(k%10); // one full turn then land on the digit
+    seq.forEach(k=>{const x=document.createElement("div");x.textContent=k;x.style.color="var(--blue)";st.appendChild(x)});
+    col.appendChild(st);odo.appendChild(col);ODO.push({st,steps:seq.length-1,still:d===S.sting.ep[0]&&S.sting.ep.length>1&&d==="0"})}
+  show(odo);odo.style.left=(540-odo.getBoundingClientRect().width/2)+"px";odo.style.top=(Y.stNum-150)+"px";
+  $("logo").style.top=(Y.stLogo-44)+"px";
+};
+function caption(c,t){
+  const el=$("cap");if(!c){$("capw").style.display="none";return ""}
+  $("capw").style.display="block";const txt=c.text;
+  const ar=/[\u0600-\u06FF]/.test(txt);el.className=ar?"rtl":"ltr";
+  if(ar){el.innerHTML="";const re=/([A-Za-z0-9][A-Za-z0-9\- ]*[A-Za-z0-9]|[A-Za-z0-9])/g;let last=0,m;
+    while((m=re.exec(txt))){if(m.index>last)el.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      const s=document.createElement("span");s.className="en";s.textContent=m[0];el.appendChild(s);last=m.index+m[0].length}
+    if(last<txt.length)el.appendChild(document.createTextNode(txt.slice(last)));
+  } else el.textContent=txt;
+  const p=prog(t,c.at,0.14), sc=(0.94+0.06*p).toFixed(3);
+  el.style.transform=`scale(${sc})`;
+  const r=$("capw").getBoundingClientRect();$("capw").style.top=(S.layout.cap-r.height/2)+"px";
+  return txt+sc}
+const PAD=[22,34,26,34]; // top right bottom left
+function card(id,rects,o){const k=$(id);if(!rects.length||o<=0){k.style.display="none";return ""}
+  const l=Math.min(...rects.map(r=>r.left)),r=Math.max(...rects.map(r=>r.right)),t=Math.min(...rects.map(r=>r.top)),b=Math.max(...rects.map(r=>r.bottom));
+  k.style.display="block";k.style.left=(l-PAD[3]).toFixed(1)+"px";k.style.top=(t-PAD[0]).toFixed(1)+"px";
+  k.style.width=(r-l+PAD[1]+PAD[3]).toFixed(1)+"px";k.style.height=(b-t+PAD[0]+PAD[2]).toFixed(1)+"px";k.style.opacity=o.toFixed(3);
+  return [l,r,t,b].map(Math.round).join()}
+function box(el,dy=0){const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top-dy,bottom:r.bottom-dy}}
+function titleBlock(ids,item,t,opts){ // eyebrow + title + bar; enter: rise + fade (10f), bar draws after the title lands; exit: fade
+  const [eb,tt,bar]=ids.map($);const on=item&&t>=item.at&&t<item.end;
+  [eb,tt,bar].forEach(e=>e.style.display=on?"block":"none");if(!on){$(opts.card).style.display="none";return ""}
+  const p=prog(t,item.at,0.34),out=clamp((item.end-t)/0.2),o=Math.min(p*1.6,1)*out;
+  const dy=(1-p)*36;tt.style.transform=`translateY(${dy.toFixed(1)}px)`;tt.style.opacity=o.toFixed(3);
+  eb.style.opacity=(prog(t,item.at+0.05,0.3)*out).toFixed(3);
+  const b=prog(t,item.at+0.22,0.3),r=tt.getBoundingClientRect(),bw=opts.barW;
+  bar.style.width=bw+"px";bar.style.left=(opts.align==="left"?parseFloat(tt.style.left):540-bw/2)+"px";
+  bar.style.top=(parseFloat(tt.style.top)+H(tt)+opts.gap)+"px";bar.style.transform=`scaleX(${b.toFixed(3)})`;bar.style.opacity=out.toFixed(3);
+  const bl=parseFloat(bar.style.left),bt=parseFloat(bar.style.top);
+  const ck=card(opts.card,[box(eb),box(tt,dy),{left:bl,right:bl+bw,top:bt,bottom:bt+12}],Math.min(1,prog(t,item.at,0.2)*1.4)*out);
+  return [dy.toFixed(1),o.toFixed(3),b.toFixed(3),ck].join()}
+window.seek=(f)=>{
+  const t=f/S.fps, Y=S.layout;let key=[];
+  // sting (opaque Night card; captions stay on top)
+  const st=S.sting, sOn=t>=st.at&&t<st.at+st.dur, u=t-st.at;$("sting").style.display=sOn?"block":"none";
+  if(sOn){$("sEb").style.opacity=prog(u,0.10,0.3).toFixed(3);
+    SV.forEach((s,i)=>{const p=prog(u,0.03+0.035*i,0.32);s.style.transform=`translateY(${(70*(1-p)).toFixed(1)}px)`;s.style.opacity=Math.min(1,p*1.5).toFixed(3)});
+    const b=prog(u,0.30,0.32);const bw=560;$("sB").style.width=bw+"px";$("sB").style.left=(540-bw/2)+"px";$("sB").style.top=(Y.stBar-6)+"px";
+    $("sB").style.transform=`scaleX(${b.toFixed(3)})`;
+    const r=prog(u,0.22,0.70);ODO.forEach(o=>{const k=o.still?0:r*o.steps;o.st.style.transform=`translateY(${(-300*k).toFixed(1)}px)`});
+    $("odo").style.opacity=Math.min(1,prog(u,0.18,0.2)*1.4).toFixed(3);
+    $("logo").style.opacity=prog(u,0.55,0.35).toFixed(3);
+    // slow continuous drift (no hold > 0.5 s): the whole card content glides up 14 px over the sting
+    const dr=`translateY(${(-14*u/st.dur).toFixed(2)}px)`;["sEb","sv","sB","odo","logo"].forEach(id=>{const e=$(id);
+      e.style.translate=dr.replace("translateY(","0 ").replace(")","")});
+    key.push("s"+f)}
+  // hook / chapter / next
+  if(S.hook)key.push(titleBlock(["hEb","hT","hB"],S.hook,t,{barW:150,gap:22,card:"kH"}));
+  const ch=S.chapters.find(c=>t>=c.at&&t<c.end);
+  if(ch){$("cEb").textContent=ch.eyebrow;$("cT").textContent=ch.title;$("cT").style.fontSize="88px";fit($("cT"),900,88);
+    leftAt($("cEb"),Y.chapX+4,Y.chapEb);leftAt($("cT"),Y.chapX,Y.chapT)}
+  key.push(titleBlock(["cEb","cT","cB"],ch,t,{barW:110,gap:18,align:"left",card:"kC"})+(ch?ch.title:""));
+  if(S.next){html($("nT"),S.next.title);$("nT").style.fontSize="120px";center($("nT"),Y.nextT);$("nEb").textContent=S.next.eyebrow;center($("nEb"),Y.nextEb)}
+  key.push(titleBlock(["nEb","nT","nB"],S.next,t,{barW:150,gap:22,card:"kN"}));
+  // plan rows
+  const pl=S.plan,pOn=pl&&t>=pl.at&&t<pl.end;$("plan").style.display=pOn?"block":"none";
+  if(pOn){const out=clamp((pl.end-t)/0.2);$("pEb").style.opacity=(prog(t,pl.at,0.3)*out).toFixed(3);
+    ROWS.forEach((d,i)=>{const p=prog(t,pl.rows[i].at,0.3),vis=t>=pl.rows[i].at;d.style.display=vis?"flex":"none";
+      d.style.left=(+d.dataset.x-30*(1-p)).toFixed(1)+"px";d.style.opacity=(Math.min(1,p*1.6)*out).toFixed(3);key.push(vis?p.toFixed(3):"-")});
+    const rs=[box($("pEb"))];ROWS.forEach(d=>{const v=d.style.display;d.style.display="flex";const x=d.style.left;d.style.left=d.dataset.x+"px";rs.push(box(d));d.style.left=x;d.style.display=v});
+    key.push(out.toFixed(3),card("kP",rs,Math.min(1,prog(t,pl.at,0.2)*1.4)*out))}
+  else $("kP").style.display="none";
+  // caption
+  const c=S.caps.find(c=>t>=c.at&&t<c.end);key.push(caption(c,t));
+  return key.join("|");
+};
+</script></body></html>
