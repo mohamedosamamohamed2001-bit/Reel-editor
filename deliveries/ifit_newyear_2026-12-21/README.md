@@ -2,7 +2,7 @@
 
 Two slides, 1080 x 1350 (4:5 feed post), JPG + PNG each.
 
-1. **Slide 1:** your photo with the beard (FullSizeRender, grey tee at the gym; original colours, only the iPhone P3 -> sRGB conversion), "NEW YEAR, NEW YOU.",
+1. **Slide 1:** your photo IMG_6158 (red hoodie at the gym, sent by you; original colours, only the iPhone P3 -> sRGB conversion), "NEW YEAR, NEW YOU.",
    "Your 2027 goals are now cheaper", "DISCOUNTS UP TO 50%", iFit logo (iFit's own file, original grey), discount code OSAMA10, ifit-eg.com.
 2. **Slide 2:** every offer from iFit's brief: 50% Optimum Serious Mass, 50% Solaray Vitamin D3, 30% Wellness Nutrition Creatine,
    up to 20% vitamins (Nature's Way Alive!), 17% Limitless Creatine, 12% Scitec Whey, 10% Scitec x Limitless bundle, then "USE MY CODE OSAMA10".
