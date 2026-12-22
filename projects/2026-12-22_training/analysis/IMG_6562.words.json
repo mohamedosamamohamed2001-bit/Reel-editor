@@ -1,0 +1,98 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 1.55,
+   "end": 5.63,
+   "text": "لو انت بتعمل كده في الجيم انت لازم تبقى عارف داب الفلور",
+   "words": [
+    {
+     "w": "لو",
+     "start": 1.55,
+     "end": 1.97,
+     "p": 0.387,
+     "check": true
+    },
+    {
+     "w": "انت",
+     "start": 1.97,
+     "end": 2.19,
+     "p": 0.771,
+     "check": false
+    },
+    {
+     "w": "بتعمل",
+     "start": 2.19,
+     "end": 2.57,
+     "p": 0.961,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 2.57,
+     "end": 2.73,
+     "p": 0.939,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 2.73,
+     "end": 2.85,
+     "p": 0.993,
+     "check": false
+    },
+    {
+     "w": "الجيم",
+     "start": 2.85,
+     "end": 3.23,
+     "p": 0.864,
+     "check": false
+    },
+    {
+     "w": "انت",
+     "start": 3.23,
+     "end": 3.63,
+     "p": 0.864,
+     "check": false
+    },
+    {
+     "w": "لازم",
+     "start": 3.63,
+     "end": 3.95,
+     "p": 0.999,
+     "check": false
+    },
+    {
+     "w": "تبقى",
+     "start": 3.95,
+     "end": 4.27,
+     "p": 0.992,
+     "check": false
+    },
+    {
+     "w": "عارف",
+     "start": 4.27,
+     "end": 4.69,
+     "p": 0.998,
+     "check": false
+    },
+    {
+     "w": "داب",
+     "start": 4.69,
+     "end": 5.21,
+     "p": 0.285,
+     "check": true
+    },
+    {
+     "w": "الفلور",
+     "start": 5.21,
+     "end": 5.63,
+     "p": 0.956,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

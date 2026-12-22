@@ -1,0 +1,23 @@
+{
+ "frame": {
+  "media": "lesson5",
+  "from": 21.9,
+  "to": 23.4,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "headline": [
+  "هنرش",
+  "نمسح مكاننا"
+ ],
+ "accent": "نمسح",
+ "chips": [
+  {
+   "text": "05",
+   "blue": true
+  }
+ ],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "GYM FLOOR × ETIQUETTE",
+ "sub": "آداب الفلور"
+}

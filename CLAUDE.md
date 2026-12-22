@@ -11,7 +11,7 @@ The goal is publication-ready edits that follow the OSM brand, built by a reprod
    premium 3D type, kinetic hierarchy; section 7: NO text on/above his head, NO haze behind text). Additions only; never applied to delivered videos unless asked.
 5. `docs/motion/MOTION_SYSTEM.md`: the permanent motion-design standard (Spec 1 3D gallery + Spec 2 showreel, kept verbatim in
    `docs/motion/`). Applies to every new video automatically, with judgment; skill `.claude/skills/osm-motion-design`.
-6. `docs/COLOR_GRADING.md`: the permanent colour standard (Coach Osama 2026-10-31). Every new reel: `plates.grade: "auto"`
+6. `docs/COLOR_GRADING.md` (SUPERSEDED for his footage by the LOCKED COLOUR RULE below: never change his colours): the colour standard (Coach Osama 2026-10-31). Every new reel: `plates.grade: "auto"`
    (measured shot-by-shot grade; iPhone HLG decoded properly), before/after + scopes checked before the full render. Skill `.claude/skills/osm-color-grading`.
 7. `docs/COVER_SYSTEM.md`: **every finished video ships with its Instagram Reel cover** (Coach Osama 2026-11-01), made with
    `tools/make_cover.py` from the fixed template `motion/cover/cover.html`, delivered together with the video without being asked.
@@ -44,6 +44,15 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
 - **The approved editing system is locked.** Do not redesign or rebuild it. Change only what he asks for.
 - Before rendering, sample a Remotion still (PNG) and confirm the bar pixels are `#56A0FB`.
   This supersedes the white bars of the 2026-10-16 entry in the decisions log.
+
+## LOCKED COLOUR RULE (Coach Osama 2026-12-22, ALL videos, permanent): "متغيرش الوان الفيديو اللي أنا بعتهولك نهائي"
+- **Never change the colours of the footage he sends.** No grade, no `grade: "auto"`, no WB/contrast/saturation, no LUT, no
+  sharpening, and no HDR -> SDR tone-map (the mobius HLG->709 conversion visibly changes his colours on his phone).
+- His iPhone HLG/BT.2020 footage is delivered in ITS OWN format: `tools/hdr_master.py projects/<p>` after the normal render
+  (plates carry his HLG values untouched, graphics converted INTO HLG at npl 325, HEVC 10-bit hvc1, master audio copied).
+  Vlogs: `projects/_vlog/vlog.py` original master (same principle). The SDR render is only the working/QA copy.
+- This supersedes `docs/COLOR_GRADING.md` / the `plates.grade: "auto"` default and the NATIVE conversion for deliveries.
+  Only graphics, covers and brand cards are ours to colour.
 
 ## Studio rules
 - **Never modify source footage.** Copy it into `projects/<name>/source/`, record its sha256, and work on copies.
@@ -293,3 +302,9 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
   by `trim=start_frame`); one big graph drifted 1 frame; the concat DEMUXER + `-r 30` dropped 23 frames: use separate FFV1/NUT steps
   joined with the concat FILTER and `setpts=N/30/TB`; verify by matching 27x48 frames against the source. The mobius HLG->709 tonemap
   changes his colours (that is why v1 looked different to him).
+- 2026-12-22 (Etiquette RULE 04 + 05, `projects/2026-12-22_training/build.py`, `projects/2026-12-22_etq4|5`): same series system, one
+  edit per episode joining the A/B openings (real 120 fps slow-mo replay -> FOUL freeze -> sting -> hook line -> lesson). New SFX:
+  spray, wipe, stack. Coach Osama: "متغيرش الوان الفيديو اللي أنا بعتهولك نهائي" -> LOCKED COLOUR RULE + `tools/hdr_master.py` (plates carry his
+  HLG values, ReelEdit `debugLayer: "alpha"` = graphics on transparent, composited INTO HLG). Verified: source vs master luma mean
+  298.1 vs 295.9 /1023, U/V equal; caption bar = HLG code of #56A0FB (615,595,468). Lesson: sample a caption bar on a frame where the
+  SDR render is exactly #56A0FB (karaoke/fade frames read lighter).

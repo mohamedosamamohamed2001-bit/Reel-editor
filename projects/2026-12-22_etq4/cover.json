@@ -1,0 +1,23 @@
+{
+ "frame": {
+  "media": "hook4",
+  "from": 6.9,
+  "to": 8.1,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "headline": [
+  "تعالى على نفسك",
+  "ورجّعه للآخر"
+ ],
+ "accent": "للآخر",
+ "chips": [
+  {
+   "text": "04",
+   "blue": true
+  }
+ ],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "GYM FLOOR × ETIQUETTE",
+ "sub": "آداب الفلور"
+}

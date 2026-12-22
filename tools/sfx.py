@@ -381,7 +381,55 @@ def shutter(dur=0.25):
     return _norm(_stereo(y, width_ms=0.3)), 0
 
 
+def spray(dur=0.45, bursts=1):
+    """Trigger spray bottle: a plastic pump click, then a bright fine-mist hiss (6-12 kHz) that blooms and dies.
+    bursts = number of pumps 0.18 s apart. Hit at 0 (the click)."""
+    gap = 0.18
+    n = int((dur + gap * (bursts - 1)) * SR)
+    y = np.zeros(n)
+    for k in range(bursts):
+        s = int(k * gap * SR)
+        m = int(dur * SR)
+        tt = _t(m)
+        hiss = _stft_filter(RNG.standard_normal(m), lambda ft, fr: _band(fr, 8500 - 2500 * ft / dur, 1.4) * _highpass(fr, 4500, order=4))
+        hiss *= np.minimum(tt / 0.012, 1) * np.exp(-tt / 0.16)
+        clk = np.zeros(m); c = int(0.006 * SR)
+        clk[:c] = _stft_filter(RNG.standard_normal(c), lambda ft, fr: _band(fr, 2200, 1.0), n_fft=128, hop=32) * np.exp(-_t(c) / 0.0015)
+        y[s:s + m] += hiss * 0.8 + clk * 1.2
+    return _norm(_fade_end(_stereo(y, width_ms=0.5))), 0
+
+
+def wipe(dur=0.6, strokes=2):
+    """Paper towel wiping a vinyl pad: band-limited rub noise swelling with each stroke + a light squeak. Hit at 0."""
+    n = int(dur * SR)
+    t = _t(n)
+    u = t / dur
+    rub = _stft_filter(RNG.standard_normal(n), lambda ft, fr: _band(fr, 1800 + 900 * np.sin(np.pi * strokes * ft / dur), 1.6))
+    envl = np.sin(np.pi * strokes * u) ** 2 * (1 - u) ** 0.4
+    sq = np.sin(2 * np.pi * np.cumsum(2400 + 500 * np.sin(2 * np.pi * 7 * t)) / SR) * np.exp(-((u - 0.3) / 0.05) ** 2) * 0.12
+    y = rub * envl + sq
+    return _norm(_fade_end(_stereo(y, width_ms=0.4, pan=-0.1))), 0
+
+
+def stack(dur=1.2):
+    """Weight-stack slam on a cable machine: heavy plates crashing onto each other (low clank partials), a hard
+    transient, a sub thud and the cable rattling after. Hit at 0."""
+    n = int(dur * SR)
+    t = _t(n)
+    parts = [(260, 1.0, 0.22), (690, 0.8, 0.12), (1180, 0.5, 0.07), (1870, 0.35, 0.05), (2950, 0.25, 0.03)]
+    y = sum(a * np.sin(2 * np.pi * f * t + k) * np.exp(-t / d) for k, (f, a, d) in enumerate(parts)) * 0.6
+    y += np.sin(2 * np.pi * (70 - 25 * np.minimum(t / 0.2, 1)) * t) * np.exp(-t / 0.12) * 1.1
+    y += _stft_filter(RNG.standard_normal(n), lambda ft, fr: _highpass(fr, 1800)) * np.exp(-t / 0.006) * 0.9
+    second = int(0.07 * SR)   # the stack bounces once
+    y[second:] += y[:n - second] * 0.35
+    rattle = _stft_filter(RNG.standard_normal(n), lambda ft, fr: _band(fr, 3200, 1.0)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 23 * t))) * np.exp(-t / 0.25) * 0.15
+    dry = y + rattle
+    dry[:12] *= np.linspace(0, 1, 12)
+    return _norm(_reverb(dry, seconds=0.9, damp=4500, wet=0.22)), 0
+
+
 SOUNDS = {
+    "spray": spray, "wipe": wipe, "stack": stack,
     "air": air, "whoosh_in": whoosh_in, "whoosh_out": whoosh_out, "swell": swell, "thump": thump, "impact": impact,
     "click": click, "key": key_tick, "blip": blip, "chime": chime, "accent": accent,
     "whip": whip, "boom": boom, "riser": riser, "slam": slam, "mech": mech, "bass_drop": bass_drop, "reverse_hit": reverse_hit,

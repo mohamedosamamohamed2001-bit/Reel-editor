@@ -5,7 +5,13 @@ description: Premium cinematic colour grading standard for every OSM reel (Coach
 
 # OSM colour grading
 
-Every new reel is graded before its final export. Never deliver dull, yellow, flat or washed-out footage.
+> **LOCKED, Coach Osama 2026-12-22, overrides everything below for HIS footage:** "متغيرش الوان الفيديو اللي أنا بعتهولك نهائي".
+> Never change the colours of footage he sends: no grade, no `grade: "auto"`, no LUT, no saturation/contrast/WB change, no
+> sharpening, no HDR -> SDR tone-map. Deliver his HLG footage in its own format with `tools/hdr_master.py projects/<p>`
+> (graphics converted INTO HLG, his pixels untouched). The rest of this file applies only to stock/third-party clips, and only
+> if he asks for a grade.
+
+Historical standard (2026-10-31), superseded for his footage:
 
 1. **Read `docs/COLOR_GRADING.md`.** It covers the root cause, the 5-pass pipeline, the checks and the limits.
 2. **Probe each source** (`ffprobe` colour_transfer). His iPhone footage is HLG/BT.2020. It must go through the HDR → BT.709 conversion, never plain `format=yuv420p`.

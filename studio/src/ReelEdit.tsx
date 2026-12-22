@@ -164,12 +164,13 @@ export const ReelEdit: React.FC<{ edit: Edit }> = ({ edit }) => {
   // QA split (tools/head_check.py): text layers alone on black vs. the picture without them
   const TEXT_TYPES = ["kineticTitle", "iconPop", "stepBadge", "lowerLabel", "checklist", "trackedLabel", "callout", "exerciseTitle"];
   const isText = (o: Overlay) => TEXT_TYPES.includes(o.type) && !(o.type === "kineticTitle" && o.backdrop);
-  const dbg = edit.debugLayer;
+  // "alpha" = the text layer on a TRANSPARENT background (tools/hdr_master.py lays it over his untouched HDR picture)
+  const dbg = edit.debugLayer === "alpha" ? "text" : edit.debugLayer;
   const keep = (o: Overlay) => (!dbg ? true : dbg === "text" ? isText(o) : !isText(o));
   const byLayer = (n: number) => edit.overlays.map((o, i) => (layerOf(o) === n && keep(o) ? seq(o, i) : null));
 
   return (
-    <AbsoluteFill style={{ background: dbg === "text" ? "#000" : color.night }}>
+    <AbsoluteFill style={{ background: edit.debugLayer === "alpha" ? "transparent" : dbg === "text" ? "#000" : color.night }}>
       <AbsoluteFill style={{ transform: [shake, pulse !== 1 ? `scale(${pulse})` : ""].filter(Boolean).join(" ") || undefined }}>
         {dbg === "text" ? null : clipSeqs}
         {byLayer(1)}
