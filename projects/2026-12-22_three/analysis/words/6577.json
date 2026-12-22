@@ -1,0 +1,136 @@
+{
+ "source": "analysis/l3/IMG_6577.words.json",
+ "reference": "ref/6577.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.8,
+   "words": [
+    {
+     "w": "يعني",
+     "start": 0.0,
+     "end": 0.26,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 0.26,
+     "end": 0.4,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.4,
+     "end": 0.78,
+     "matched": true
+    },
+    {
+     "w": "تكون",
+     "start": 0.78,
+     "end": 1.04,
+     "matched": true
+    },
+    {
+     "w": "أقوى",
+     "start": 1.04,
+     "end": 1.34,
+     "matched": true
+    },
+    {
+     "w": "واحد",
+     "start": 1.34,
+     "end": 1.54,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 1.54,
+     "end": 1.68,
+     "matched": true
+    },
+    {
+     "w": "الجيم،",
+     "start": 1.68,
+     "end": 2.04,
+     "matched": true
+    },
+    {
+     "w": "المهم",
+     "start": 2.04,
+     "end": 2.58,
+     "matched": true
+    },
+    {
+     "w": "إن",
+     "start": 2.58,
+     "end": 2.7,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 2.7,
+     "end": 2.82,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 2.82,
+     "end": 3.06,
+     "matched": true
+    },
+    {
+     "w": "تشتغل",
+     "start": 3.06,
+     "end": 3.48,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 3.48,
+     "end": 3.56,
+     "matched": true
+    },
+    {
+     "w": "كل",
+     "start": 3.56,
+     "end": 3.82,
+     "matched": true
+    },
+    {
+     "w": "الفاكتورز",
+     "start": 3.82,
+     "end": 4.24,
+     "matched": false
+    },
+    {
+     "w": "اللي",
+     "start": 4.24,
+     "end": 4.78,
+     "matched": true
+    },
+    {
+     "w": "جسمك",
+     "start": 4.78,
+     "end": 5.12,
+     "matched": true
+    },
+    {
+     "w": "يكون",
+     "start": 5.12,
+     "end": 5.34,
+     "matched": true
+    },
+    {
+     "w": "محتاجها.",
+     "start": 5.34,
+     "end": 5.8,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  3.82  factors  ->  (dropped)",
+  "   ---  (missing)  ->  الفاكتورز"
+ ]
+}

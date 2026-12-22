@@ -1,0 +1,1193 @@
+{
+ "title": "2026-12-22_v2coach",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "6577": "../2026-12-22_three/source/IMG_6577.MOV",
+  "6578": "../2026-12-22_three/source/IMG_6578.MOV",
+  "6579": "../2026-12-22_three/source/IMG_6579.MOV",
+  "6580": "../2026-12-22_three/source/IMG_6580.MOV",
+  "6586": "../2026-12-22_three/source/IMG_6586.MOV",
+  "6587": "../2026-12-22_three/source/IMG_6587.MOV",
+  "6592": "../2026-12-22_three/source/IMG_6592.MOV",
+  "6593": "../2026-12-22_three/source/IMG_6593.MOV",
+  "6594": "../2026-12-22_three/source/IMG_6594.MOV",
+  "6595": "../2026-12-22_three/source/IMG_6595.MOV",
+  "6596": "../2026-12-22_three/source/IMG_6596.MOV",
+  "6599": "../2026-12-22_three/source/IMG_6599.MOV",
+  "6601": "../2026-12-22_three/source/IMG_6601.MOV",
+  "6602": "../2026-12-22_three/source/IMG_6602.MOV",
+  "6603": "../2026-12-22_three/source/IMG_6603.MOV",
+  "sting1": "../2026-12-22_three/work/sting1.mp4",
+  "sting2": "../2026-12-22_three/work/sting2.mp4",
+  "sting3": "../2026-12-22_three/work/sting3.mp4"
+ },
+ "plates": {
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "clips": [
+  {
+   "src": "6586",
+   "in": 0.0,
+   "out": 1.9333,
+   "zoom": [
+    1.1,
+    1.18
+   ],
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6586",
+   "in": 1.9333,
+   "out": 4.9,
+   "zoom": 1.34,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6586",
+   "in": 4.9,
+   "out": 7.7,
+   "zoom": 1.2,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "sting2",
+   "in": 0,
+   "out": 1.8,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "6586",
+   "in": 7.9,
+   "out": 8.6,
+   "zoom": 1.42,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 3
+   }
+  },
+  {
+   "src": "6587",
+   "in": 0.0,
+   "out": 2.9333,
+   "zoom": 1.3,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "left"
+   }
+  },
+  {
+   "src": "6587",
+   "in": 2.9333,
+   "out": 5.9667,
+   "zoom": 1.18,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6587",
+   "in": 5.9667,
+   "out": 7.9333,
+   "zoom": 1.4,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6595",
+   "in": 0.0,
+   "out": 2.9,
+   "zoom": 1.3,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "right"
+   }
+  },
+  {
+   "src": "6595",
+   "in": 2.9,
+   "out": 6.7,
+   "zoom": 1.18,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6595",
+   "in": 6.7,
+   "out": 8.4,
+   "zoom": 1.42,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.05
+  },
+  {
+   "src": "6596",
+   "in": 0.0,
+   "out": 3.5333,
+   "zoom": [
+    1.18,
+    1.26
+   ],
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6593",
+   "in": 0.0,
+   "out": 2.9667,
+   "zoom": 1.3,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "left"
+   }
+  },
+  {
+   "src": "6593",
+   "in": 2.9667,
+   "out": 5.9333,
+   "zoom": 1.18,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6593",
+   "in": 5.9333,
+   "out": 7.8667,
+   "zoom": 1.4,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6593",
+   "in": 7.8667,
+   "out": 10.5667,
+   "zoom": 1.2,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6593",
+   "in": 10.5667,
+   "out": 12.9,
+   "zoom": 1.45,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6593",
+   "in": 12.9,
+   "out": 16.7667,
+   "zoom": 1.22,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6593",
+   "in": 16.7667,
+   "out": 17.9333,
+   "zoom": 1.38,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6594",
+   "in": 0.0,
+   "out": 1.1,
+   "zoom": 1.3,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "right"
+   }
+  },
+  {
+   "src": "6594",
+   "in": 1.1,
+   "out": 3.5667,
+   "zoom": 1.42,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6594",
+   "in": 3.5667,
+   "out": 7.5667,
+   "zoom": 1.18,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6594",
+   "in": 7.5667,
+   "out": 10.6667,
+   "zoom": 1.32,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6592",
+   "in": 0.0,
+   "out": 1.4667,
+   "zoom": 1.18,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 5
+   }
+  },
+  {
+   "src": "6592",
+   "in": 1.4667,
+   "out": 4.8667,
+   "zoom": 1.38,
+   "focusY": 0.6,
+   "focusX": 0.5,
+   "volume": 0,
+   "settle": 1.05
+  }
+ ],
+ "overlays": [
+  {
+   "type": "kineticTitle",
+   "at": 0.2,
+   "dur": 4.6333,
+   "top": 0.57,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "PERSONAL",
+     "size": 130
+    },
+    {
+     "text": "TRAINER?",
+     "size": 130,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 5.9333,
+   "dur": 1.6667,
+   "items": [
+    {
+     "icon": "Flame",
+     "label": "UNPOPULAR OPINION"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 9.6333,
+   "dur": 0.6333,
+   "top": 0.58,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "NOT ALWAYS.",
+     "size": 150
+    }
+   ]
+  },
+  {
+   "type": "stepBadge",
+   "at": 10.2667,
+   "dur": 2.8,
+   "mark": "01",
+   "label": "EXPERIENCED",
+   "top": 0.62,
+   "side": "left",
+   "plate": true,
+   "sub": "CASE"
+  },
+  {
+   "type": "checklist",
+   "at": 13.1,
+   "dur": 3.2,
+   "top": 0.56,
+   "items": [
+    {
+     "at": 0.0333,
+     "text": "RIGHT FORM"
+    },
+    {
+     "at": 1.7667,
+     "text": "A PLAN FOR YOUR GOAL"
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 16.7,
+   "dur": 1.4,
+   "top": 0.58,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "SOLO ✓",
+     "size": 170,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "stepBadge",
+   "at": 18.2,
+   "dur": 2.8,
+   "mark": "02",
+   "label": "BEGINNER",
+   "top": 0.62,
+   "side": "left",
+   "plate": true,
+   "sub": "CASE"
+  },
+  {
+   "type": "iconPop",
+   "at": 21.0333,
+   "dur": 2.9,
+   "items": [
+    {
+     "icon": "Dumbbell",
+     "label": "NEW TO THE MACHINES"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 24.8667,
+   "dur": 1.6,
+   "top": 0.58,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "COACH ✓",
+     "size": 170,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 26.5333,
+   "dur": 1.4667,
+   "top": 0.58,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "AT THE START",
+     "size": 120
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 28.4667,
+   "dur": 1.5333,
+   "items": [
+    {
+     "icon": "UserCheck",
+     "label": "THEN SOLO"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "stepBadge",
+   "at": 30.1333,
+   "dur": 2.8667,
+   "mark": "03",
+   "label": "ADVANCED",
+   "top": 0.62,
+   "side": "left",
+   "plate": true,
+   "sub": "CASE"
+  },
+  {
+   "type": "iconPop",
+   "at": 33.5,
+   "dur": 2.4,
+   "items": [
+    {
+     "icon": "TrendingDown",
+     "label": "STUCK. NO RESULTS",
+     "mark": "x"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 36.8333,
+   "dur": 1.7,
+   "top": 0.58,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "COACH ✓",
+     "size": 170,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 39.2,
+   "dur": 1.4,
+   "items": [
+    {
+     "icon": "GraduationCap",
+     "label": "OUR SPECIALTY"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 41.3,
+   "dur": 1.7,
+   "top": 0.56,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 41.8667,
+   "dur": 1.1333,
+   "top": 0.56,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    },
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "type": "kineticTitle",
+   "at": 42.2667,
+   "dur": 0.7333,
+   "top": 0.56,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    },
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    },
+    {
+     "text": "KNOWLEDGE",
+     "size": 96
+    }
+   ]
+  },
+  {
+   "type": "iconPop",
+   "at": 45.0667,
+   "dur": 1.7333,
+   "items": [
+    {
+     "icon": "Target",
+     "label": "SMALL TWEAKS"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 47.0,
+   "dur": 1.0,
+   "top": 0.58,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "BIG DIFFERENCE",
+     "size": 128,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "stepBadge",
+   "at": 48.0667,
+   "dur": 1.1,
+   "mark": "+",
+   "label": "POINT TWO",
+   "top": 0.62,
+   "side": "left",
+   "plate": true
+  },
+  {
+   "type": "iconPop",
+   "at": 50.7667,
+   "dur": 1.7,
+   "items": [
+    {
+     "icon": "Repeat",
+     "label": "NOT JUST 3 × 10",
+     "mark": "x"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "iconPop",
+   "at": 53.8,
+   "dur": 1.7333,
+   "items": [
+    {
+     "icon": "Layers",
+     "label": "NEVER ONE FIXED THING"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "iconPop",
+   "at": 56.4333,
+   "dur": 2.1,
+   "items": [
+    {
+     "icon": "Compass",
+     "label": "THE COACH GUIDES YOU"
+    }
+   ],
+   "top": 0.57,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 60.1333,
+   "dur": 1.7,
+   "top": 0.56,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "YOUR GOAL",
+     "size": 130
+    },
+    {
+     "text": "FIRST",
+     "size": 130,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "at": 61.8667,
+   "dur": 1.6667,
+   "top": 0.58,
+   "items": [
+    {
+     "at": 0.2667,
+     "text": "SOLO"
+    },
+    {
+     "at": 0.9333,
+     "text": "WITH A COACH"
+    }
+   ]
+  },
+  {
+   "type": "endCard",
+   "at": 63.5333,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg",
+   "sub": "OSM · ASK THE COACH"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "Personal",
+   "Trainer",
+   "خبرة",
+   "مبتدئ",
+   "كوتش",
+   "Knowledge",
+   "لهدفك،"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 63.543,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.0,
+    "sound": "impact",
+    "gain_db": -17
+   },
+   {
+    "at": 0.0,
+    "sound": "swell",
+    "gain_db": -22
+   },
+   {
+    "at": 0.2,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 0.32,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 4.74,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 6.1367,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 6.5867,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 7.7,
+    "sound": "rewind",
+    "gain_db": -15,
+    "dur": 0.5
+   },
+   {
+    "at": 7.7,
+    "sound": "whip",
+    "gain_db": -14
+   },
+   {
+    "at": 7.76,
+    "sound": "air",
+    "gain_db": -18
+   },
+   {
+    "at": 7.94,
+    "sound": "slam",
+    "gain_db": -11
+   },
+   {
+    "at": 7.94,
+    "sound": "thump",
+    "gain_db": -12
+   },
+   {
+    "at": 8.2,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 8.32,
+    "sound": "blip",
+    "gain_db": -20
+   },
+   {
+    "at": 8.42,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 9.5,
+    "sound": "whoosh_in",
+    "gain_db": -13
+   },
+   {
+    "at": 9.62,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 9.62,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 9.62,
+    "sound": "boom",
+    "gain_db": -15
+   },
+   {
+    "at": 10.14,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 10.2,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 10.25,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 12.95,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 13.14,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 13.19,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 14.88,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 14.93,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 16.7,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 16.7,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 18.0,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 18.1333,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 18.1833,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 20.8833,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 21.25,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 21.7,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 24.8733,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 24.8733,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 26.3733,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 26.5333,
+    "sound": "whoosh_in",
+    "gain_db": -18
+   },
+   {
+    "at": 26.5333,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 26.6533,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 27.8833,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 28.69,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 29.14,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 30.0667,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 30.1167,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 32.8667,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 33.7033,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 34.1533,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 34.3033,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 36.8467,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 36.8467,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 38.4467,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 39.4033,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 39.8533,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 41.3067,
+    "sound": "slam",
+    "gain_db": -14
+   },
+   {
+    "at": 41.3067,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 41.8667,
+    "sound": "slam",
+    "gain_db": -13
+   },
+   {
+    "at": 41.8667,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 42.2667,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 42.2667,
+    "sound": "thump",
+    "gain_db": -16
+   },
+   {
+    "at": 45.2833,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 45.7333,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 46.9867,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 46.9867,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 47.8867,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 48.0,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 48.05,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 49.05,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 50.9967,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 51.4467,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 51.5967,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 54.0167,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 54.4667,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 56.6367,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 57.0867,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 58.6667,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 60.1267,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 60.1267,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 61.7267,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 62.1467,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 62.1967,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 62.8067,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 62.8567,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 63.5333,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 63.5333,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 64.0333,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -16
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=80,afftdn=nf=-30,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "shakes": [
+  {
+   "at": 9.62,
+   "amp": 0.5
+  },
+  {
+   "at": 24.873,
+   "amp": 0.3
+  },
+  {
+   "at": 41.307,
+   "amp": 0.18
+  },
+  {
+   "at": 41.867,
+   "amp": 0.28
+  },
+  {
+   "at": 42.267,
+   "amp": 0.38
+  },
+  {
+   "at": 60.127,
+   "amp": 0.3
+  }
+ ],
+ "textPlate": "#56A0FB"
+}

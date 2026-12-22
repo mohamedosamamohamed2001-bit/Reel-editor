@@ -1,0 +1,105 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 4.2,
+   "end": 8.38,
+   "text": "لو انت بتريح ثلاثين ثانية بس ما بين كل set، اسمعني الفيديو ده",
+   "words": [
+    {
+     "w": "لو",
+     "start": 4.2,
+     "end": 4.76,
+     "p": 0.182,
+     "check": true
+    },
+    {
+     "w": "انت",
+     "start": 4.76,
+     "end": 4.98,
+     "p": 0.528,
+     "check": false
+    },
+    {
+     "w": "بتريح",
+     "start": 4.98,
+     "end": 5.38,
+     "p": 0.549,
+     "check": false
+    },
+    {
+     "w": "ثلاثين",
+     "start": 5.38,
+     "end": 5.72,
+     "p": 0.765,
+     "check": false
+    },
+    {
+     "w": "ثانية",
+     "start": 5.72,
+     "end": 6.0,
+     "p": 0.894,
+     "check": false
+    },
+    {
+     "w": "بس",
+     "start": 6.0,
+     "end": 6.24,
+     "p": 0.573,
+     "check": false
+    },
+    {
+     "w": "ما",
+     "start": 6.24,
+     "end": 6.34,
+     "p": 0.757,
+     "check": false
+    },
+    {
+     "w": "بين",
+     "start": 6.34,
+     "end": 6.46,
+     "p": 0.995,
+     "check": false
+    },
+    {
+     "w": "كل",
+     "start": 6.46,
+     "end": 6.64,
+     "p": 0.982,
+     "check": false
+    },
+    {
+     "w": "set،",
+     "start": 6.64,
+     "end": 7.1,
+     "p": 0.072,
+     "check": true
+    },
+    {
+     "w": "اسمعني",
+     "start": 7.1,
+     "end": 7.94,
+     "p": 0.943,
+     "check": false
+    },
+    {
+     "w": "الفيديو",
+     "start": 7.94,
+     "end": 8.26,
+     "p": 0.975,
+     "check": false
+    },
+    {
+     "w": "ده",
+     "start": 8.26,
+     "end": 8.38,
+     "p": 0.87,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

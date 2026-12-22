@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "media": "6593",
+  "from": 6.3,
+  "to": 7.9,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "headline": [
+  "لازم يبقى",
+  "معاك كوتش؟"
+ ],
+ "accent": "كوتش؟",
+ "chips": [],
+ "faceH": 180,
+ "faceTop": 470,
+ "eyebrow": "PERSONAL TRAINER",
+ "sub": "Personal Trainer"
+}

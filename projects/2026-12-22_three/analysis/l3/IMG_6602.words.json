@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.68,
+   "text": "اتمرن صح وما تخليش الاستعجال بتاعك يقلل من جودة التمرين",
+   "words": [
+    {
+     "w": "اتمرن",
+     "start": 0.0,
+     "end": 0.58,
+     "p": 0.951,
+     "check": false
+    },
+    {
+     "w": "صح",
+     "start": 0.58,
+     "end": 0.88,
+     "p": 0.984,
+     "check": false
+    },
+    {
+     "w": "وما",
+     "start": 0.88,
+     "end": 1.06,
+     "p": 0.644,
+     "check": false
+    },
+    {
+     "w": "تخليش",
+     "start": 1.06,
+     "end": 1.44,
+     "p": 0.989,
+     "check": false
+    },
+    {
+     "w": "الاستعجال",
+     "start": 1.44,
+     "end": 1.94,
+     "p": 0.987,
+     "check": false
+    },
+    {
+     "w": "بتاعك",
+     "start": 1.94,
+     "end": 2.3,
+     "p": 0.957,
+     "check": false
+    },
+    {
+     "w": "يقلل",
+     "start": 2.3,
+     "end": 2.66,
+     "p": 0.986,
+     "check": false
+    },
+    {
+     "w": "من",
+     "start": 2.66,
+     "end": 2.78,
+     "p": 0.997,
+     "check": false
+    },
+    {
+     "w": "جودة",
+     "start": 2.78,
+     "end": 3.14,
+     "p": 0.992,
+     "check": false
+    },
+    {
+     "w": "التمرين",
+     "start": 3.14,
+     "end": 3.68,
+     "p": 0.937,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

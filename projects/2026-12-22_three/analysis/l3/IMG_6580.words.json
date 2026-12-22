@@ -1,0 +1,112 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.34,
+   "text": "هو أنت لازم تبقى قوي جدا عشان تقدر تلعب هايروكس؟",
+   "words": [
+    {
+     "w": "هو",
+     "start": 0.0,
+     "end": 0.22,
+     "p": 0.183,
+     "check": true
+    },
+    {
+     "w": "أنت",
+     "start": 0.22,
+     "end": 0.6,
+     "p": 0.734,
+     "check": false
+    },
+    {
+     "w": "لازم",
+     "start": 0.6,
+     "end": 0.86,
+     "p": 0.957,
+     "check": false
+    },
+    {
+     "w": "تبقى",
+     "start": 0.86,
+     "end": 1.14,
+     "p": 0.982,
+     "check": false
+    },
+    {
+     "w": "قوي",
+     "start": 1.14,
+     "end": 1.38,
+     "p": 0.974,
+     "check": false
+    },
+    {
+     "w": "جدا",
+     "start": 1.38,
+     "end": 1.68,
+     "p": 0.992,
+     "check": false
+    },
+    {
+     "w": "عشان",
+     "start": 1.68,
+     "end": 2.12,
+     "p": 0.877,
+     "check": false
+    },
+    {
+     "w": "تقدر",
+     "start": 2.12,
+     "end": 2.46,
+     "p": 0.994,
+     "check": false
+    },
+    {
+     "w": "تلعب",
+     "start": 2.46,
+     "end": 2.78,
+     "p": 0.985,
+     "check": false
+    },
+    {
+     "w": "هايروكس؟",
+     "start": 2.78,
+     "end": 3.34,
+     "p": 0.859,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 3.34,
+   "end": 5.16,
+   "text": "لحقيقة هنا لا",
+   "words": [
+    {
+     "w": "لحقيقة",
+     "start": 3.34,
+     "end": 4.24,
+     "p": 0.931,
+     "check": false
+    },
+    {
+     "w": "هنا",
+     "start": 4.24,
+     "end": 4.4,
+     "p": 0.988,
+     "check": false
+    },
+    {
+     "w": "لا",
+     "start": 4.4,
+     "end": 5.16,
+     "p": 0.598,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

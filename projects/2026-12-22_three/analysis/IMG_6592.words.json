@@ -1,0 +1,112 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.82,
+   "text": "فكرة ما تتمرنش معكوشو خلاص المهم ان انت توصل لهدفك سواء لوحدك او معكوش",
+   "words": [
+    {
+     "w": "فكرة",
+     "start": 0.0,
+     "end": 0.28,
+     "p": 0.721,
+     "check": false
+    },
+    {
+     "w": "ما",
+     "start": 0.28,
+     "end": 0.34,
+     "p": 0.85,
+     "check": false
+    },
+    {
+     "w": "تتمرنش",
+     "start": 0.34,
+     "end": 0.8,
+     "p": 0.746,
+     "check": false
+    },
+    {
+     "w": "معكوشو",
+     "start": 0.8,
+     "end": 1.22,
+     "p": 0.568,
+     "check": false
+    },
+    {
+     "w": "خلاص",
+     "start": 1.22,
+     "end": 1.58,
+     "p": 0.907,
+     "check": false
+    },
+    {
+     "w": "المهم",
+     "start": 1.58,
+     "end": 2.06,
+     "p": 0.881,
+     "check": false
+    },
+    {
+     "w": "ان",
+     "start": 2.06,
+     "end": 2.28,
+     "p": 0.673,
+     "check": false
+    },
+    {
+     "w": "انت",
+     "start": 2.28,
+     "end": 2.48,
+     "p": 0.841,
+     "check": false
+    },
+    {
+     "w": "توصل",
+     "start": 2.48,
+     "end": 2.8,
+     "p": 0.889,
+     "check": false
+    },
+    {
+     "w": "لهدفك",
+     "start": 2.8,
+     "end": 3.3,
+     "p": 0.914,
+     "check": false
+    },
+    {
+     "w": "سواء",
+     "start": 3.3,
+     "end": 3.66,
+     "p": 0.951,
+     "check": false
+    },
+    {
+     "w": "لوحدك",
+     "start": 3.66,
+     "end": 4.1,
+     "p": 0.912,
+     "check": false
+    },
+    {
+     "w": "او",
+     "start": 4.1,
+     "end": 4.28,
+     "p": 0.851,
+     "check": false
+    },
+    {
+     "w": "معكوش",
+     "start": 4.28,
+     "end": 4.82,
+     "p": 0.987,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

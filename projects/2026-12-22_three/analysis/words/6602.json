@@ -1,0 +1,73 @@
+{
+ "source": "analysis/l3/IMG_6602.words.json",
+ "reference": "ref/6602.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.68,
+   "words": [
+    {
+     "w": "اتمرن",
+     "start": 0.0,
+     "end": 0.58,
+     "matched": true
+    },
+    {
+     "w": "صح،",
+     "start": 0.58,
+     "end": 0.88,
+     "matched": true
+    },
+    {
+     "w": "وما",
+     "start": 0.88,
+     "end": 1.06,
+     "matched": true
+    },
+    {
+     "w": "تخليش",
+     "start": 1.06,
+     "end": 1.44,
+     "matched": true
+    },
+    {
+     "w": "الاستعجال",
+     "start": 1.44,
+     "end": 1.94,
+     "matched": true
+    },
+    {
+     "w": "بتاعك",
+     "start": 1.94,
+     "end": 2.3,
+     "matched": true
+    },
+    {
+     "w": "يقلل",
+     "start": 2.3,
+     "end": 2.66,
+     "matched": true
+    },
+    {
+     "w": "من",
+     "start": 2.66,
+     "end": 2.78,
+     "matched": true
+    },
+    {
+     "w": "جودة",
+     "start": 2.78,
+     "end": 3.14,
+     "matched": true
+    },
+    {
+     "w": "التمرين.",
+     "start": 3.14,
+     "end": 3.68,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": []
+}

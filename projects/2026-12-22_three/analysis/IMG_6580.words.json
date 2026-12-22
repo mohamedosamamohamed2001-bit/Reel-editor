@@ -1,0 +1,105 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.82,
+   "text": "وانت لازم تبقى قوي جدا عشان تقدر تلعب هيروكس",
+   "words": [
+    {
+     "w": "وانت",
+     "start": 0.0,
+     "end": 0.66,
+     "p": 0.552,
+     "check": false
+    },
+    {
+     "w": "لازم",
+     "start": 0.66,
+     "end": 1.02,
+     "p": 0.977,
+     "check": false
+    },
+    {
+     "w": "تبقى",
+     "start": 1.02,
+     "end": 1.28,
+     "p": 0.987,
+     "check": false
+    },
+    {
+     "w": "قوي",
+     "start": 1.28,
+     "end": 1.44,
+     "p": 0.827,
+     "check": false
+    },
+    {
+     "w": "جدا",
+     "start": 1.44,
+     "end": 1.88,
+     "p": 0.974,
+     "check": false
+    },
+    {
+     "w": "عشان",
+     "start": 1.88,
+     "end": 2.22,
+     "p": 0.807,
+     "check": false
+    },
+    {
+     "w": "تقدر",
+     "start": 2.22,
+     "end": 2.58,
+     "p": 0.943,
+     "check": false
+    },
+    {
+     "w": "تلعب",
+     "start": 2.58,
+     "end": 2.88,
+     "p": 0.992,
+     "check": false
+    },
+    {
+     "w": "هيروكس",
+     "start": 2.88,
+     "end": 3.82,
+     "p": 0.897,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 3.82,
+   "end": 5.42,
+   "text": "الحقيقة هنا لا",
+   "words": [
+    {
+     "w": "الحقيقة",
+     "start": 3.82,
+     "end": 4.38,
+     "p": 0.759,
+     "check": false
+    },
+    {
+     "w": "هنا",
+     "start": 4.38,
+     "end": 4.8,
+     "p": 0.937,
+     "check": false
+    },
+    {
+     "w": "لا",
+     "start": 4.8,
+     "end": 5.42,
+     "p": 0.571,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

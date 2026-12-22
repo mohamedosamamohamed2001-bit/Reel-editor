@@ -1,0 +1,139 @@
+{
+ "source": "analysis/l3/IMG_6595.words.json",
+ "reference": "ref/6595.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.28,
+   "words": [
+    {
+     "w": "ولكن",
+     "start": 0.0,
+     "end": 0.32,
+     "matched": true
+    },
+    {
+     "w": "لو",
+     "start": 0.32,
+     "end": 0.72,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 0.72,
+     "end": 1.02,
+     "matched": true
+    },
+    {
+     "w": "مبتدئ",
+     "start": 1.02,
+     "end": 1.48,
+     "matched": true
+    },
+    {
+     "w": "وأصلاً",
+     "start": 1.48,
+     "end": 2.26,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 2.26,
+     "end": 2.48,
+     "matched": true
+    },
+    {
+     "w": "عارف",
+     "start": 2.48,
+     "end": 2.9,
+     "matched": true
+    },
+    {
+     "w": "الماشينز",
+     "start": 2.9,
+     "end": 3.36,
+     "matched": true
+    },
+    {
+     "w": "إزاي",
+     "start": 3.36,
+     "end": 3.74,
+     "matched": true
+    },
+    {
+     "w": "بتشتغل",
+     "start": 3.74,
+     "end": 4.34,
+     "matched": true
+    },
+    {
+     "w": "والأداء",
+     "start": 4.34,
+     "end": 4.68,
+     "matched": true
+    },
+    {
+     "w": "الصح",
+     "start": 4.68,
+     "end": 4.96,
+     "matched": true
+    },
+    {
+     "w": "بتاع",
+     "start": 4.96,
+     "end": 5.18,
+     "matched": true
+    },
+    {
+     "w": "كل",
+     "start": 5.18,
+     "end": 5.36,
+     "matched": true
+    },
+    {
+     "w": "جهاز،",
+     "start": 5.36,
+     "end": 5.88,
+     "matched": true
+    },
+    {
+     "w": "فانت",
+     "start": 5.88,
+     "end": 6.42,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 6.42,
+     "end": 6.68,
+     "matched": true
+    },
+    {
+     "w": "لا،",
+     "start": 6.68,
+     "end": 6.74,
+     "matched": true
+    },
+    {
+     "w": "محتاج",
+     "start": 6.74,
+     "end": 7.6,
+     "matched": true
+    },
+    {
+     "w": "كوتش",
+     "start": 7.6,
+     "end": 7.9,
+     "matched": true
+    },
+    {
+     "w": "معاك.",
+     "start": 7.9,
+     "end": 8.28,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": []
+}

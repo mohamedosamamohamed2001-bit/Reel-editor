@@ -1,0 +1,154 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.8,
+   "text": "يعني مش لازم تكون اقوى واحد في الجيم، المهم ان انت لازم تشتغل على كل factors اللي جسمك يكون محتاجها",
+   "words": [
+    {
+     "w": "يعني",
+     "start": 0.0,
+     "end": 0.26,
+     "p": 0.505,
+     "check": false
+    },
+    {
+     "w": "مش",
+     "start": 0.26,
+     "end": 0.4,
+     "p": 0.232,
+     "check": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.4,
+     "end": 0.78,
+     "p": 0.995,
+     "check": false
+    },
+    {
+     "w": "تكون",
+     "start": 0.78,
+     "end": 1.04,
+     "p": 0.987,
+     "check": false
+    },
+    {
+     "w": "اقوى",
+     "start": 1.04,
+     "end": 1.34,
+     "p": 0.792,
+     "check": false
+    },
+    {
+     "w": "واحد",
+     "start": 1.34,
+     "end": 1.54,
+     "p": 0.983,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 1.54,
+     "end": 1.68,
+     "p": 0.882,
+     "check": false
+    },
+    {
+     "w": "الجيم،",
+     "start": 1.68,
+     "end": 2.04,
+     "p": 0.641,
+     "check": false
+    },
+    {
+     "w": "المهم",
+     "start": 2.04,
+     "end": 2.58,
+     "p": 0.955,
+     "check": false
+    },
+    {
+     "w": "ان",
+     "start": 2.58,
+     "end": 2.7,
+     "p": 0.906,
+     "check": false
+    },
+    {
+     "w": "انت",
+     "start": 2.7,
+     "end": 2.82,
+     "p": 0.797,
+     "check": false
+    },
+    {
+     "w": "لازم",
+     "start": 2.82,
+     "end": 3.06,
+     "p": 0.997,
+     "check": false
+    },
+    {
+     "w": "تشتغل",
+     "start": 3.06,
+     "end": 3.48,
+     "p": 0.977,
+     "check": false
+    },
+    {
+     "w": "على",
+     "start": 3.48,
+     "end": 3.56,
+     "p": 0.774,
+     "check": false
+    },
+    {
+     "w": "كل",
+     "start": 3.56,
+     "end": 3.82,
+     "p": 0.951,
+     "check": false
+    },
+    {
+     "w": "factors",
+     "start": 3.82,
+     "end": 4.24,
+     "p": 0.018,
+     "check": true
+    },
+    {
+     "w": "اللي",
+     "start": 4.24,
+     "end": 4.78,
+     "p": 0.856,
+     "check": false
+    },
+    {
+     "w": "جسمك",
+     "start": 4.78,
+     "end": 5.12,
+     "p": 0.986,
+     "check": false
+    },
+    {
+     "w": "يكون",
+     "start": 5.12,
+     "end": 5.34,
+     "p": 0.979,
+     "check": false
+    },
+    {
+     "w": "محتاجها",
+     "start": 5.34,
+     "end": 5.8,
+     "p": 0.824,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

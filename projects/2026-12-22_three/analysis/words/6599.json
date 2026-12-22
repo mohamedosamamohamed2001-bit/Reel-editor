@@ -1,0 +1,245 @@
+{
+ "source": "analysis/l3/IMG_6599.words.json",
+ "reference": "ref/6599.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 11.72,
+   "words": [
+    {
+     "w": "الريست",
+     "start": 0.0,
+     "end": 0.38,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 0.38,
+     "end": 0.6,
+     "matched": true
+    },
+    {
+     "w": "بين",
+     "start": 0.6,
+     "end": 0.82,
+     "matched": true
+    },
+    {
+     "w": "السِت",
+     "start": 0.82,
+     "end": 1.14,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 1.14,
+     "end": 1.44,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 1.44,
+     "end": 1.52,
+     "matched": true
+    },
+    {
+     "w": "وقت",
+     "start": 1.52,
+     "end": 1.74,
+     "matched": true
+    },
+    {
+     "w": "ضايع،",
+     "start": 1.74,
+     "end": 2.1,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 2.1,
+     "end": 2.28,
+     "matched": true
+    },
+    {
+     "w": "وقت",
+     "start": 2.28,
+     "end": 2.46,
+     "matched": true
+    },
+    {
+     "w": "مهم",
+     "start": 2.46,
+     "end": 2.78,
+     "matched": true
+    },
+    {
+     "w": "جداً،",
+     "start": 2.78,
+     "end": 3.2,
+     "matched": true
+    },
+    {
+     "w": "ويمكن",
+     "start": 3.2,
+     "end": 3.56,
+     "matched": true
+    },
+    {
+     "w": "أهم",
+     "start": 3.56,
+     "end": 3.88,
+     "matched": true
+    },
+    {
+     "w": "من",
+     "start": 3.88,
+     "end": 3.98,
+     "matched": true
+    },
+    {
+     "w": "التمرين",
+     "start": 3.98,
+     "end": 4.42,
+     "matched": true
+    },
+    {
+     "w": "نفسه.",
+     "start": 4.42,
+     "end": 4.8,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 4.8,
+     "end": 5.22,
+     "matched": true
+    },
+    {
+     "w": "الوقت",
+     "start": 5.22,
+     "end": 5.5,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 5.5,
+     "end": 5.68,
+     "matched": true
+    },
+    {
+     "w": "جسمك",
+     "start": 5.68,
+     "end": 6.12,
+     "matched": true
+    },
+    {
+     "w": "بيبقى",
+     "start": 6.12,
+     "end": 6.36,
+     "matched": true
+    },
+    {
+     "w": "محتاج",
+     "start": 6.36,
+     "end": 6.82,
+     "matched": true
+    },
+    {
+     "w": "إنه",
+     "start": 6.82,
+     "end": 7.0,
+     "matched": true
+    },
+    {
+     "w": "هو",
+     "start": 7.0,
+     "end": 7.14,
+     "matched": true
+    },
+    {
+     "w": "يستعيد",
+     "start": 7.14,
+     "end": 7.9,
+     "matched": true
+    },
+    {
+     "w": "الطاقة",
+     "start": 7.9,
+     "end": 8.26,
+     "matched": true
+    },
+    {
+     "w": "بتاعته",
+     "start": 8.26,
+     "end": 8.56,
+     "matched": true
+    },
+    {
+     "w": "من",
+     "start": 8.56,
+     "end": 8.64,
+     "matched": true
+    },
+    {
+     "w": "تاني،",
+     "start": 8.64,
+     "end": 8.96,
+     "matched": true
+    },
+    {
+     "w": "عشان",
+     "start": 8.96,
+     "end": 9.38,
+     "matched": true
+    },
+    {
+     "w": "تقدر",
+     "start": 9.38,
+     "end": 9.64,
+     "matched": true
+    },
+    {
+     "w": "تأدي",
+     "start": 9.64,
+     "end": 10.02,
+     "matched": true
+    },
+    {
+     "w": "السِت",
+     "start": 10.02,
+     "end": 10.3,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 10.3,
+     "end": 10.52,
+     "matched": true
+    },
+    {
+     "w": "بعدها",
+     "start": 10.52,
+     "end": 10.8,
+     "matched": true
+    },
+    {
+     "w": "بنفس",
+     "start": 10.8,
+     "end": 11.18,
+     "matched": true
+    },
+    {
+     "w": "الكفاءة.",
+     "start": 11.18,
+     "end": 11.72,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  الrest  ->  الريست",
+  "  8.64  الثاني  ->  تاني،",
+  "  9.64  تقدي  ->  تأدي"
+ ]
+}

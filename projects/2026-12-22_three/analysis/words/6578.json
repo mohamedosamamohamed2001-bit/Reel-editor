@@ -1,0 +1,131 @@
+{
+ "source": "analysis/l3/IMG_6578.words.json",
+ "reference": "ref/6578.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.68,
+   "words": [
+    {
+     "w": "يعني",
+     "start": 0.0,
+     "end": 0.22,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.22,
+     "end": 0.52,
+     "matched": true
+    },
+    {
+     "w": "تكون",
+     "start": 0.52,
+     "end": 0.72,
+     "matched": true
+    },
+    {
+     "w": "بتقدر",
+     "start": 0.72,
+     "end": 1.14,
+     "matched": true
+    },
+    {
+     "w": "تجري",
+     "start": 1.14,
+     "end": 1.4,
+     "matched": true
+    },
+    {
+     "w": "مسافات",
+     "start": 1.4,
+     "end": 1.78,
+     "matched": true
+    },
+    {
+     "w": "طويلة،",
+     "start": 1.78,
+     "end": 2.22,
+     "matched": true
+    },
+    {
+     "w": "وفي",
+     "start": 2.22,
+     "end": 2.78,
+     "matched": true
+    },
+    {
+     "w": "نفس",
+     "start": 2.78,
+     "end": 3.1,
+     "matched": true
+    },
+    {
+     "w": "الوقت",
+     "start": 3.1,
+     "end": 3.64,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 3.64,
+     "end": 3.78,
+     "matched": true
+    },
+    {
+     "w": "بين",
+     "start": 3.78,
+     "end": 3.96,
+     "matched": true
+    },
+    {
+     "w": "الستيشنز",
+     "start": 3.96,
+     "end": 4.6,
+     "matched": true
+    },
+    {
+     "w": "بتقدر",
+     "start": 4.6,
+     "end": 5.02,
+     "matched": true
+    },
+    {
+     "w": "تعمل",
+     "start": 5.02,
+     "end": 5.36,
+     "matched": true
+    },
+    {
+     "w": "السليد",
+     "start": 5.36,
+     "end": 5.7,
+     "matched": true
+    },
+    {
+     "w": "بوش",
+     "start": 5.7,
+     "end": 5.94,
+     "matched": true
+    },
+    {
+     "w": "والسليد",
+     "start": 5.94,
+     "end": 6.5,
+     "matched": true
+    },
+    {
+     "w": "بول.",
+     "start": 6.5,
+     "end": 6.68,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  1.14  تجلي  ->  تجري",
+  "  5.36  السليب  ->  السليد",
+  "  5.94  والسليب  ->  والسليد"
+ ]
+}

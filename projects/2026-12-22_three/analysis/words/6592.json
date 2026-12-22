@@ -1,0 +1,109 @@
+{
+ "source": "analysis/l3/IMG_6592.words.json",
+ "reference": "ref/6592.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.7,
+   "words": [
+    {
+     "w": "فكرة",
+     "start": 0.0,
+     "end": 0.18,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 0.18,
+     "end": 0.28,
+     "matched": true
+    },
+    {
+     "w": "تتمرنش",
+     "start": 0.28,
+     "end": 0.66,
+     "matched": true
+    },
+    {
+     "w": "مع",
+     "start": 0.66,
+     "end": 0.76,
+     "matched": true
+    },
+    {
+     "w": "كوتش",
+     "start": 0.76,
+     "end": 1.06,
+     "matched": true
+    },
+    {
+     "w": "خلاص،",
+     "start": 1.06,
+     "end": 1.46,
+     "matched": true
+    },
+    {
+     "w": "المهم",
+     "start": 1.46,
+     "end": 1.98,
+     "matched": true
+    },
+    {
+     "w": "إن",
+     "start": 1.98,
+     "end": 2.12,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 2.12,
+     "end": 2.36,
+     "matched": true
+    },
+    {
+     "w": "توصل",
+     "start": 2.36,
+     "end": 2.7,
+     "matched": true
+    },
+    {
+     "w": "لهدفك،",
+     "start": 2.7,
+     "end": 3.16,
+     "matched": true
+    },
+    {
+     "w": "سواء",
+     "start": 3.16,
+     "end": 3.48,
+     "matched": true
+    },
+    {
+     "w": "لوحدك",
+     "start": 3.48,
+     "end": 3.96,
+     "matched": true
+    },
+    {
+     "w": "أو",
+     "start": 3.96,
+     "end": 4.14,
+     "matched": true
+    },
+    {
+     "w": "مع",
+     "start": 4.14,
+     "end": 4.28,
+     "matched": true
+    },
+    {
+     "w": "كوتش.",
+     "start": 4.28,
+     "end": 4.7,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": []
+}

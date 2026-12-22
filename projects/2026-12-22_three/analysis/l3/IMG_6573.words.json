@@ -1,0 +1,28 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 12.17,
+   "end": 13.97,
+   "text": "والبارت بتاعي",
+   "words": [
+    {
+     "w": "والبارت",
+     "start": 12.17,
+     "end": 13.57,
+     "p": 0.067,
+     "check": true
+    },
+    {
+     "w": "بتاعي",
+     "start": 13.57,
+     "end": 13.97,
+     "p": 0.426,
+     "check": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.98,
+   "end": 1.66,
+   "text": "هوووووووووووو grant",
+   "words": [
+    {
+     "w": "هوووووووووووو",
+     "start": 0.98,
+     "end": 1.66,
+     "p": 0.756,
+     "check": false
+    },
+    {
+     "w": "grant",
+     "start": 1.66,
+     "end": 1.66,
+     "p": 0.0,
+     "check": true
+    }
+   ]
+  },
+  {
+   "start": 4.48,
+   "end": 7.52,
+   "text": "لو انت بتريح 30 سنويا بس goedنا بين كل سaders",
+   "words": [
+    {
+     "w": "لو",
+     "start": 4.48,
+     "end": 4.82,
+     "p": 0.001,
+     "check": true
+    },
+    {
+     "w": "انت",
+     "start": 4.82,
+     "end": 5.06,
+     "p": 0.916,
+     "check": false
+    },
+    {
+     "w": "بتريح",
+     "start": 5.06,
+     "end": 5.48,
+     "p": 0.701,
+     "check": false
+    },
+    {
+     "w": "30",
+     "start": 5.48,
+     "end": 5.8,
+     "p": 0.719,
+     "check": false
+    },
+    {
+     "w": "سنويا",
+     "start": 5.8,
+     "end": 6.14,
+     "p": 0.467,
+     "check": true
+    },
+    {
+     "w": "بس",
+     "start": 6.14,
+     "end": 6.34,
+     "p": 0.704,
+     "check": false
+    },
+    {
+     "w": "goedنا",
+     "start": 6.34,
+     "end": 6.46,
+     "p": 0.001,
+     "check": true
+    },
+    {
+     "w": "بين",
+     "start": 6.46,
+     "end": 6.6,
+     "p": 0.076,
+     "check": true
+    },
+    {
+     "w": "كل",
+     "start": 6.6,
+     "end": 6.84,
+     "p": 0.872,
+     "check": false
+    },
+    {
+     "w": "سaders",
+     "start": 6.84,
+     "end": 7.52,
+     "p": 0.414,
+     "check": true
+    }
+   ]
+  },
+  {
+   "start": 7.52,
+   "end": 8.38,
+   "text": "اسمعني الفوديو ده",
+   "words": [
+    {
+     "w": "اسمعني",
+     "start": 7.52,
+     "end": 8.04,
+     "p": 0.796,
+     "check": false
+    },
+    {
+     "w": "الفوديو",
+     "start": 8.04,
+     "end": 8.38,
+     "p": 0.697,
+     "check": false
+    },
+    {
+     "w": "ده",
+     "start": 8.38,
+     "end": 8.38,
+     "p": 0.788,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

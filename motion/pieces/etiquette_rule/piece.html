@@ -48,6 +48,8 @@ const RULE = q.get("rule") || "01", TITLE = q.get("title") || "SHARE THE MACHINE
 const DUR = 1.8;
 window.meta = { dur: DUR, size: [1080, 1920], concept: "The gym floor marks the rule." };
 const $ = (id) => document.getElementById(id);
+// other OSM series reuse the sting: ?label=MYTH&eye=HYROX%20·%20FACT%20CHECK (defaults = the etiquette series, unchanged)
+$("rule").textContent = q.get("label") || "RULE"; $("eye").textContent = q.get("eye") || "GYM FLOOR ETIQUETTE";
 $("num").textContent = RULE; $("ar").textContent = AR;
 // "LINE ONE|LINE TWO" = a two-line rule (long rules stay big instead of shrinking); the blocks under it move down
 const TL = TITLE.split("|");

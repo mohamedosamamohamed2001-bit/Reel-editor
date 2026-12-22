@@ -1,0 +1,182 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.84,
+   "text": "هو لازم في الجيم يبقى معاك personal trainer عشان تحقق نتيجة كويسة؟",
+   "words": [
+    {
+     "w": "هو",
+     "start": 0.0,
+     "end": 0.14,
+     "p": 0.04,
+     "check": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.14,
+     "end": 0.64,
+     "p": 0.694,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.64,
+     "end": 0.72,
+     "p": 0.837,
+     "check": false
+    },
+    {
+     "w": "الجيم",
+     "start": 0.72,
+     "end": 1.2,
+     "p": 0.719,
+     "check": false
+    },
+    {
+     "w": "يبقى",
+     "start": 1.2,
+     "end": 1.66,
+     "p": 0.932,
+     "check": false
+    },
+    {
+     "w": "معاك",
+     "start": 1.66,
+     "end": 1.94,
+     "p": 0.809,
+     "check": false
+    },
+    {
+     "w": "personal",
+     "start": 1.94,
+     "end": 2.42,
+     "p": 0.133,
+     "check": true
+    },
+    {
+     "w": "trainer",
+     "start": 2.42,
+     "end": 2.96,
+     "p": 0.969,
+     "check": false
+    },
+    {
+     "w": "عشان",
+     "start": 2.96,
+     "end": 3.78,
+     "p": 0.952,
+     "check": false
+    },
+    {
+     "w": "تحقق",
+     "start": 3.78,
+     "end": 4.04,
+     "p": 0.943,
+     "check": false
+    },
+    {
+     "w": "نتيجة",
+     "start": 4.04,
+     "end": 4.34,
+     "p": 0.985,
+     "check": false
+    },
+    {
+     "w": "كويسة؟",
+     "start": 4.34,
+     "end": 4.84,
+     "p": 0.807,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 5.44,
+   "end": 7.54,
+   "text": "لحقيقة هنا مع ان الناس كتير قوي هتزعل مني؟",
+   "words": [
+    {
+     "w": "لحقيقة",
+     "start": 5.44,
+     "end": 5.78,
+     "p": 0.885,
+     "check": false
+    },
+    {
+     "w": "هنا",
+     "start": 5.78,
+     "end": 5.92,
+     "p": 0.944,
+     "check": false
+    },
+    {
+     "w": "مع",
+     "start": 5.92,
+     "end": 6.1,
+     "p": 0.971,
+     "check": false
+    },
+    {
+     "w": "ان",
+     "start": 6.1,
+     "end": 6.24,
+     "p": 0.422,
+     "check": true
+    },
+    {
+     "w": "الناس",
+     "start": 6.24,
+     "end": 6.42,
+     "p": 0.855,
+     "check": false
+    },
+    {
+     "w": "كتير",
+     "start": 6.42,
+     "end": 6.64,
+     "p": 0.946,
+     "check": false
+    },
+    {
+     "w": "قوي",
+     "start": 6.64,
+     "end": 6.82,
+     "p": 0.887,
+     "check": false
+    },
+    {
+     "w": "هتزعل",
+     "start": 6.82,
+     "end": 7.16,
+     "p": 0.98,
+     "check": false
+    },
+    {
+     "w": "مني؟",
+     "start": 7.16,
+     "end": 7.54,
+     "p": 0.729,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 8.06,
+   "end": 8.4,
+   "text": "لا",
+   "words": [
+    {
+     "w": "لا",
+     "start": 8.06,
+     "end": 8.4,
+     "p": 0.66,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

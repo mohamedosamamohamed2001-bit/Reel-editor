@@ -1,0 +1,280 @@
+{
+ "source": "analysis/IMG_6593.words.json",
+ "reference": "ref/6593.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 17.82,
+   "words": [
+    {
+     "w": "لو",
+     "start": 0.0,
+     "end": 0.16,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 0.16,
+     "end": 0.36,
+     "matched": true
+    },
+    {
+     "w": "حد",
+     "start": 0.36,
+     "end": 0.58,
+     "matched": true
+    },
+    {
+     "w": "متقدم",
+     "start": 0.58,
+     "end": 1.08,
+     "matched": true
+    },
+    {
+     "w": "شوية",
+     "start": 1.08,
+     "end": 1.78,
+     "matched": true
+    },
+    {
+     "w": "وبتعرف",
+     "start": 1.78,
+     "end": 2.18,
+     "matched": true
+    },
+    {
+     "w": "تتمرن",
+     "start": 2.18,
+     "end": 2.6,
+     "matched": true
+    },
+    {
+     "w": "صح،",
+     "start": 2.6,
+     "end": 2.98,
+     "matched": true
+    },
+    {
+     "w": "بس",
+     "start": 2.98,
+     "end": 3.42,
+     "matched": true
+    },
+    {
+     "w": "واقف",
+     "start": 3.42,
+     "end": 3.76,
+     "matched": true
+    },
+    {
+     "w": "عند",
+     "start": 3.76,
+     "end": 3.94,
+     "matched": true
+    },
+    {
+     "w": "نقطة",
+     "start": 3.94,
+     "end": 4.26,
+     "matched": true
+    },
+    {
+     "w": "معينة",
+     "start": 4.26,
+     "end": 4.68,
+     "matched": true
+    },
+    {
+     "w": "ومش",
+     "start": 4.68,
+     "end": 4.86,
+     "matched": true
+    },
+    {
+     "w": "لاقي",
+     "start": 4.86,
+     "end": 5.12,
+     "matched": true
+    },
+    {
+     "w": "أي",
+     "start": 5.12,
+     "end": 5.2,
+     "matched": true
+    },
+    {
+     "w": "نتيجة،",
+     "start": 5.2,
+     "end": 5.92,
+     "matched": true
+    },
+    {
+     "w": "فانت",
+     "start": 5.92,
+     "end": 6.18,
+     "matched": true
+    },
+    {
+     "w": "ساعتها",
+     "start": 6.18,
+     "end": 6.78,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 6.78,
+     "end": 7.1,
+     "matched": true
+    },
+    {
+     "w": "يكون",
+     "start": 7.1,
+     "end": 7.28,
+     "matched": true
+    },
+    {
+     "w": "معاك",
+     "start": 7.28,
+     "end": 7.58,
+     "matched": true
+    },
+    {
+     "w": "كوتش،",
+     "start": 7.58,
+     "end": 7.86,
+     "matched": true
+    },
+    {
+     "w": "عشان",
+     "start": 7.86,
+     "end": 8.6,
+     "matched": true
+    },
+    {
+     "w": "يعني",
+     "start": 8.6,
+     "end": 9.12,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 9.12,
+     "end": 9.34,
+     "matched": true
+    },
+    {
+     "w": "تخصصنا،",
+     "start": 9.34,
+     "end": 10.1,
+     "matched": true
+    },
+    {
+     "w": "وهو",
+     "start": 10.1,
+     "end": 10.58,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 10.58,
+     "end": 10.8,
+     "matched": true
+    },
+    {
+     "w": "فكرة",
+     "start": 10.8,
+     "end": 11.24,
+     "matched": true
+    },
+    {
+     "w": "نولدج",
+     "start": 11.24,
+     "end": 11.8,
+     "matched": true
+    },
+    {
+     "w": "نولدج",
+     "start": 11.8,
+     "end": 12.2,
+     "matched": true
+    },
+    {
+     "w": "نولدج،",
+     "start": 12.2,
+     "end": 12.9,
+     "matched": true
+    },
+    {
+     "w": "فاحنا",
+     "start": 13.48,
+     "end": 13.64,
+     "matched": true
+    },
+    {
+     "w": "نقدر",
+     "start": 13.64,
+     "end": 14.5,
+     "matched": true
+    },
+    {
+     "w": "لو",
+     "start": 14.5,
+     "end": 15.0,
+     "matched": true
+    },
+    {
+     "w": "حتة",
+     "start": 15.0,
+     "end": 15.56,
+     "matched": true
+    },
+    {
+     "w": "بسيطة",
+     "start": 15.56,
+     "end": 16.0,
+     "matched": true
+    },
+    {
+     "w": "نزودهالك",
+     "start": 16.0,
+     "end": 16.78,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 16.78,
+     "end": 16.92,
+     "matched": true
+    },
+    {
+     "w": "هيفرق",
+     "start": 16.92,
+     "end": 17.24,
+     "matched": true
+    },
+    {
+     "w": "معاك",
+     "start": 17.24,
+     "end": 17.52,
+     "matched": true
+    },
+    {
+     "w": "جداً.",
+     "start": 17.52,
+     "end": 17.82,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  4.68  و  ->  (start of next word)",
+  "  4.72  مش  ->  ومش",
+  "  4.86  لايه  ->  لاقي",
+  " 12.90  فا  ->  (dropped)",
+  " 13.48  احنا  ->  فاحنا",
+  " 16.00  نزودها  ->  نزودهالك",
+  " 16.50  لك  ->  (part of نزودهالك)",
+  " 16.92  هيفنق  ->  هيفرق"
+ ]
+}

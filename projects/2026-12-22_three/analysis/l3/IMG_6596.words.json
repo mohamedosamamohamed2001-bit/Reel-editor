@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.42,
+   "text": "حتى لو في أول فترة وبعد كده تقدر تتمرن لوحدك",
+   "words": [
+    {
+     "w": "حتى",
+     "start": 0.0,
+     "end": 0.52,
+     "p": 0.945,
+     "check": false
+    },
+    {
+     "w": "لو",
+     "start": 0.52,
+     "end": 0.66,
+     "p": 0.964,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.66,
+     "end": 0.8,
+     "p": 0.885,
+     "check": false
+    },
+    {
+     "w": "أول",
+     "start": 0.8,
+     "end": 1.04,
+     "p": 0.88,
+     "check": false
+    },
+    {
+     "w": "فترة",
+     "start": 1.04,
+     "end": 1.46,
+     "p": 0.999,
+     "check": false
+    },
+    {
+     "w": "وبعد",
+     "start": 1.46,
+     "end": 1.94,
+     "p": 0.967,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 1.94,
+     "end": 2.28,
+     "p": 0.979,
+     "check": false
+    },
+    {
+     "w": "تقدر",
+     "start": 2.28,
+     "end": 2.6,
+     "p": 0.988,
+     "check": false
+    },
+    {
+     "w": "تتمرن",
+     "start": 2.6,
+     "end": 3.02,
+     "p": 0.996,
+     "check": false
+    },
+    {
+     "w": "لوحدك",
+     "start": 3.02,
+     "end": 3.42,
+     "p": 0.983,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

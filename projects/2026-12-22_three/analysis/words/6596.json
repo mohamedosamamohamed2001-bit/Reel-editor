@@ -1,0 +1,73 @@
+{
+ "source": "analysis/l3/IMG_6596.words.json",
+ "reference": "ref/6596.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.42,
+   "words": [
+    {
+     "w": "حتى",
+     "start": 0.0,
+     "end": 0.52,
+     "matched": true
+    },
+    {
+     "w": "لو",
+     "start": 0.52,
+     "end": 0.66,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 0.66,
+     "end": 0.8,
+     "matched": true
+    },
+    {
+     "w": "أول",
+     "start": 0.8,
+     "end": 1.04,
+     "matched": true
+    },
+    {
+     "w": "فترة،",
+     "start": 1.04,
+     "end": 1.46,
+     "matched": true
+    },
+    {
+     "w": "وبعد",
+     "start": 1.46,
+     "end": 1.94,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 1.94,
+     "end": 2.28,
+     "matched": true
+    },
+    {
+     "w": "تقدر",
+     "start": 2.28,
+     "end": 2.6,
+     "matched": true
+    },
+    {
+     "w": "تتمرن",
+     "start": 2.6,
+     "end": 3.02,
+     "matched": true
+    },
+    {
+     "w": "لوحدك.",
+     "start": 3.02,
+     "end": 3.42,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": []
+}

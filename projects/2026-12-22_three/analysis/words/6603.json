@@ -1,0 +1,100 @@
+{
+ "source": "analysis/IMG_6603.words.json",
+ "reference": "ref/6603.txt",
+ "segments": [
+  {
+   "start": 4.48,
+   "end": 8.38,
+   "words": [
+    {
+     "w": "لو",
+     "start": 4.48,
+     "end": 4.82,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 4.82,
+     "end": 5.06,
+     "matched": true
+    },
+    {
+     "w": "بتريح",
+     "start": 5.06,
+     "end": 5.8,
+     "matched": true
+    },
+    {
+     "w": "ثلاثين",
+     "start": 5.74,
+     "end": 5.86,
+     "matched": false
+    },
+    {
+     "w": "ثانية",
+     "start": 5.8,
+     "end": 6.14,
+     "matched": true
+    },
+    {
+     "w": "بس",
+     "start": 6.14,
+     "end": 6.34,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 6.34,
+     "end": 6.46,
+     "matched": true
+    },
+    {
+     "w": "بين",
+     "start": 6.46,
+     "end": 6.6,
+     "matched": true
+    },
+    {
+     "w": "كل",
+     "start": 6.6,
+     "end": 6.84,
+     "matched": true
+    },
+    {
+     "w": "سِت،",
+     "start": 6.84,
+     "end": 7.52,
+     "matched": true
+    },
+    {
+     "w": "اسمعني",
+     "start": 7.52,
+     "end": 8.04,
+     "matched": true
+    },
+    {
+     "w": "الفيديو",
+     "start": 8.04,
+     "end": 8.38,
+     "matched": true
+    },
+    {
+     "w": "ده.",
+     "start": 8.38,
+     "end": 8.38,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.98  هوووووووووووو  ->  (dropped)",
+  "  1.66  grant  ->  (dropped)",
+  "  5.48  30  ->  (part of بتريح)",
+  "   ---  (missing)  ->  ثلاثين",
+  "  5.80  سنويا  ->  ثانية",
+  "  6.34  goedنا  ->  ما",
+  "  6.84  سaders  ->  سِت،",
+  "  8.04  الفوديو  ->  الفيديو"
+ ]
+}

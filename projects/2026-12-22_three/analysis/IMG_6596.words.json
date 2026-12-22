@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.48,
+   "text": "حتى لو في أول فترة وبعد كده تقدر تتمرن لوحده",
+   "words": [
+    {
+     "w": "حتى",
+     "start": 0.0,
+     "end": 0.64,
+     "p": 0.968,
+     "check": false
+    },
+    {
+     "w": "لو",
+     "start": 0.64,
+     "end": 0.8,
+     "p": 0.963,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.8,
+     "end": 0.94,
+     "p": 0.752,
+     "check": false
+    },
+    {
+     "w": "أول",
+     "start": 0.94,
+     "end": 1.18,
+     "p": 0.737,
+     "check": false
+    },
+    {
+     "w": "فترة",
+     "start": 1.18,
+     "end": 1.7,
+     "p": 0.945,
+     "check": false
+    },
+    {
+     "w": "وبعد",
+     "start": 1.7,
+     "end": 2.12,
+     "p": 0.932,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 2.12,
+     "end": 2.38,
+     "p": 0.714,
+     "check": false
+    },
+    {
+     "w": "تقدر",
+     "start": 2.38,
+     "end": 2.7,
+     "p": 0.971,
+     "check": false
+    },
+    {
+     "w": "تتمرن",
+     "start": 2.7,
+     "end": 3.1,
+     "p": 0.732,
+     "check": false
+    },
+    {
+     "w": "لوحده",
+     "start": 3.1,
+     "end": 3.48,
+     "p": 0.54,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "source": "analysis/l3/IMG_6586.words.json",
+ "reference": "ref/6586.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.4,
+   "words": [
+    {
+     "w": "هو",
+     "start": 0.0,
+     "end": 0.14,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.14,
+     "end": 0.64,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 0.64,
+     "end": 0.72,
+     "matched": true
+    },
+    {
+     "w": "الجيم",
+     "start": 0.72,
+     "end": 1.2,
+     "matched": true
+    },
+    {
+     "w": "يبقى",
+     "start": 1.2,
+     "end": 1.66,
+     "matched": true
+    },
+    {
+     "w": "معاك",
+     "start": 1.66,
+     "end": 1.94,
+     "matched": true
+    },
+    {
+     "w": "بيرسونال",
+     "start": 1.94,
+     "end": 2.568,
+     "matched": false
+    },
+    {
+     "w": "ترينر",
+     "start": 2.568,
+     "end": 2.96,
+     "matched": false
+    },
+    {
+     "w": "عشان",
+     "start": 2.96,
+     "end": 3.78,
+     "matched": true
+    },
+    {
+     "w": "تحقق",
+     "start": 3.78,
+     "end": 4.04,
+     "matched": true
+    },
+    {
+     "w": "نتيجة",
+     "start": 4.04,
+     "end": 4.34,
+     "matched": true
+    },
+    {
+     "w": "كويسة؟",
+     "start": 4.34,
+     "end": 4.84,
+     "matched": true
+    },
+    {
+     "w": "الحقيقة",
+     "start": 5.44,
+     "end": 5.78,
+     "matched": true
+    },
+    {
+     "w": "هنا،",
+     "start": 5.78,
+     "end": 5.92,
+     "matched": true
+    },
+    {
+     "w": "مع",
+     "start": 5.92,
+     "end": 6.1,
+     "matched": true
+    },
+    {
+     "w": "إن",
+     "start": 6.1,
+     "end": 6.24,
+     "matched": true
+    },
+    {
+     "w": "ناس",
+     "start": 6.24,
+     "end": 6.42,
+     "matched": true
+    },
+    {
+     "w": "كتير",
+     "start": 6.42,
+     "end": 6.64,
+     "matched": true
+    },
+    {
+     "w": "قوي",
+     "start": 6.64,
+     "end": 6.82,
+     "matched": true
+    },
+    {
+     "w": "هتزعل",
+     "start": 6.82,
+     "end": 7.16,
+     "matched": true
+    },
+    {
+     "w": "مني،",
+     "start": 7.16,
+     "end": 7.54,
+     "matched": true
+    },
+    {
+     "w": "لا.",
+     "start": 8.06,
+     "end": 8.4,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  1.94  personal  ->  (dropped)",
+  "  2.42  trainer  ->  (dropped)",
+  "   ---  (missing)  ->  بيرسونال",
+  "   ---  (missing)  ->  ترينر",
+  "  5.44  لحقيقة  ->  الحقيقة",
+  "  6.24  الناس  ->  ناس"
+ ]
+}

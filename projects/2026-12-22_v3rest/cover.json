@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "media": "6599",
+  "from": 2.2,
+  "to": 3.3,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "headline": [
+  "بتريح 30",
+  "ثانية بس؟"
+ ],
+ "accent": "30",
+ "chips": [],
+ "faceH": 280,
+ "faceTop": 400,
+ "eyebrow": "REST BETWEEN SETS",
+ "sub": "الراحة بين الستات"
+}

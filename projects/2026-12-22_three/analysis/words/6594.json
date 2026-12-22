@@ -1,0 +1,202 @@
+{
+ "source": "analysis/IMG_6594.words.json",
+ "reference": "ref/6594.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 10.5,
+   "words": [
+    {
+     "w": "ونقطة",
+     "start": 0.0,
+     "end": 0.32,
+     "matched": true
+    },
+    {
+     "w": "تانية",
+     "start": 0.32,
+     "end": 0.58,
+     "matched": true
+    },
+    {
+     "w": "كمان،",
+     "start": 0.58,
+     "end": 1.1,
+     "matched": true
+    },
+    {
+     "w": "التمرين",
+     "start": 1.1,
+     "end": 1.56,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 1.56,
+     "end": 1.72,
+     "matched": true
+    },
+    {
+     "w": "عبارة",
+     "start": 1.72,
+     "end": 2.44,
+     "matched": true
+    },
+    {
+     "w": "إن",
+     "start": 2.44,
+     "end": 2.64,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 2.64,
+     "end": 2.78,
+     "matched": true
+    },
+    {
+     "w": "تمرن",
+     "start": 2.78,
+     "end": 3.04,
+     "matched": true
+    },
+    {
+     "w": "3",
+     "start": 3.04,
+     "end": 3.2,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 3.2,
+     "end": 3.38,
+     "matched": true
+    },
+    {
+     "w": "10،",
+     "start": 3.38,
+     "end": 3.58,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 3.58,
+     "end": 3.76,
+     "matched": true
+    },
+    {
+     "w": "حاجات",
+     "start": 3.76,
+     "end": 4.04,
+     "matched": true
+    },
+    {
+     "w": "تانية",
+     "start": 4.04,
+     "end": 4.32,
+     "matched": true
+    },
+    {
+     "w": "كتير",
+     "start": 4.32,
+     "end": 4.56,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 4.56,
+     "end": 4.7,
+     "matched": true
+    },
+    {
+     "w": "محتاج",
+     "start": 4.7,
+     "end": 4.98,
+     "matched": true
+    },
+    {
+     "w": "تمرنها،",
+     "start": 4.98,
+     "end": 5.8,
+     "matched": true
+    },
+    {
+     "w": "فهي",
+     "start": 5.8,
+     "end": 6.3,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 6.3,
+     "end": 6.48,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 6.48,
+     "end": 6.78,
+     "matched": true
+    },
+    {
+     "w": "واحدة",
+     "start": 6.78,
+     "end": 7.06,
+     "matched": true
+    },
+    {
+     "w": "ثابتة،",
+     "start": 7.06,
+     "end": 7.58,
+     "matched": true
+    },
+    {
+     "w": "الكوتش",
+     "start": 7.58,
+     "end": 8.08,
+     "matched": true
+    },
+    {
+     "w": "ساعتها",
+     "start": 8.08,
+     "end": 8.42,
+     "matched": true
+    },
+    {
+     "w": "يقدر",
+     "start": 8.42,
+     "end": 8.7,
+     "matched": true
+    },
+    {
+     "w": "يوجهك",
+     "start": 8.7,
+     "end": 9.3,
+     "matched": true
+    },
+    {
+     "w": "ويزودلك",
+     "start": 9.3,
+     "end": 9.92,
+     "matched": true
+    },
+    {
+     "w": "حاجات",
+     "start": 9.92,
+     "end": 10.18,
+     "matched": true
+    },
+    {
+     "w": "تانية.",
+     "start": 10.18,
+     "end": 10.5,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  7.06  سبتة  ->  ثابتة،",
+  "  9.30  ويزاودلك  ->  ويزودلك"
+ ]
+}

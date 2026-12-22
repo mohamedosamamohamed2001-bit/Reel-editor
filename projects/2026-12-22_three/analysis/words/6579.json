@@ -1,0 +1,103 @@
+{
+ "source": "analysis/IMG_6579.words.json",
+ "reference": "ref/6579.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.8,
+   "words": [
+    {
+     "w": "الهايروكس",
+     "start": 0.0,
+     "end": 0.58,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 0.58,
+     "end": 0.7,
+     "matched": true
+    },
+    {
+     "w": "معتمد",
+     "start": 0.7,
+     "end": 1.14,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 1.14,
+     "end": 1.28,
+     "matched": true
+    },
+    {
+     "w": "القوة",
+     "start": 1.28,
+     "end": 1.62,
+     "matched": true
+    },
+    {
+     "w": "بس،",
+     "start": 1.62,
+     "end": 1.9,
+     "matched": true
+    },
+    {
+     "w": "هو",
+     "start": 1.9,
+     "end": 2.08,
+     "matched": true
+    },
+    {
+     "w": "مزيج",
+     "start": 2.08,
+     "end": 2.48,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 2.48,
+     "end": 2.66,
+     "matched": true
+    },
+    {
+     "w": "بين",
+     "start": 2.66,
+     "end": 2.96,
+     "matched": true
+    },
+    {
+     "w": "الاسترنث",
+     "start": 2.96,
+     "end": 4.04,
+     "matched": true
+    },
+    {
+     "w": "والاندورانس",
+     "start": 4.04,
+     "end": 5.1,
+     "matched": true
+    },
+    {
+     "w": "والباور",
+     "start": 5.1,
+     "end": 5.6,
+     "matched": true
+    },
+    {
+     "w": "بتاعك.",
+     "start": 5.6,
+     "end": 5.8,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  الهيروكس  ->  الهايروكس",
+  "  2.96  الالترنس  ->  الاسترنث",
+  "  4.04  والالندورنس  ->  والاندورانس",
+  "  5.10  والباورد  ->  والباور",
+  "  5.60  بتاعه  ->  بتاعك."
+ ]
+}
