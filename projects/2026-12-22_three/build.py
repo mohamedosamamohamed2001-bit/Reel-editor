@@ -249,10 +249,11 @@ def v1():
     R.sting(1)
     # what HYROX really is (6579: he walks in talking and sits on the ball)
     L = R.talk("6579", 0.0, 5.95, shots=[
-        (1.62, dict(zoom=1.18, fy=0.6, tin={"type": "zoom", "frames": 5})),
-        (2.96, dict(zoom=1.30, fy=0.6)),                                                  # "هو مزيج ما بين"
+        (1.62, dict(zoom=1.0, fy=0.3, tin={"type": "zoom", "frames": 5})),
+        (2.96, dict(zoom=1.06, fy=0.0)),                                                  # "هو مزيج ما بين" (he bends to sit: head kept)
         (5.95, dict(zoom=1.40, fy=0.6, settle=1.04)),                                     # Strength / Endurance / Power
     ])
+    R.title(L + 0.0, 1.55, ["NOT JUST", "STRENGTH"], top=0.40, size=150, motion="slam", backdrop=True, accent_last=True)  # he walks in: head above the frame
     R.checklist(L + 2.90, 3.10, [(L + 2.96, "STRENGTH"), (L + 4.04, "ENDURANCE"), (L + 5.10, "POWER")], top=0.55)
     R.cues += [cue(L + 2.96, "thump", -17), cue(L + 4.04, "thump", -17), cue(L + 5.10, "slam", -15)]
     R.pulse(L + 5.10)
@@ -260,7 +261,7 @@ def v1():
     L = R.talk("6578", 0.0, 6.85, shots=[
         (2.22, dict(zoom=1.30, fy=0.6, tin={"type": "whip", "dir": "left"})),          # "تجري مسافات طويلة"
         (3.96, dict(zoom=1.18, fy=0.6)),                                                  # "وفي نفس الوقت"
-        (6.85, dict(zoom=1.38, fy=0.6, settle=1.04)),                                     # Sled Push / Sled Pull
+        (6.85, dict(zoom=1.08, fy=0.0, settle=1.02)),                                     # Sled Push / Sled Pull (standing: head in frame)
     ])
     R.cues.append(cue(L, "whip", -15))
     R.icons(L + 1.14, 1.10, [{"icon": "Footprints", "label": "LONG RUNS"}], top=0.56)
@@ -270,12 +271,12 @@ def v1():
     R.cues += [cue(L + 5.40, "stack", -18), cue(L + 6.02, "stack", -18)]
     # 6577: the takeaway
     L = R.talk("6577", 0.0, 6.00, shots=[
-        (2.04, dict(zoom=1.30, fy=0.6, tin={"type": "whip", "dir": "right"})),         # "مش لازم تكون أقوى واحد في الجيم"
-        (3.56, dict(zoom=1.18, fy=0.6)),                                                  # "المهم إن انت لازم تشتغل على"
+        (2.04, dict(zoom=1.0, fy=0.3, tin={"type": "whip", "dir": "right"})),         # "مش لازم تكون أقوى واحد في الجيم"
+        (3.56, dict(zoom=1.06, fy=0.0)),                                                  # "المهم إن انت لازم تشتغل على"
         (6.00, dict(zoom=1.40, fy=0.6, settle=1.05)),                                     # "كل الـFactors"
     ])
     R.cues.append(cue(L, "whip", -15))
-    R.icons(L + 0.40, 1.60, [{"icon": "Dumbbell", "label": "NOT THE STRONGEST", "mark": "x"}], top=0.56)
+    R.title(L + 0.0, 1.45, ["NOT THE", "STRONGEST"], top=0.40, size=150, motion="slam", backdrop=True, accent_last=True)   # covers the empty ball before he walks in
     R.title(L + 3.56, 2.40, ["TRAIN", "EVERY FACTOR"], top=0.66, size=124, motion="slam", accent_last=True)
     R.shake(L + 3.56, 0.3)
     sec = [{"type": "intro", "until": 5.30}, {"type": "build", "until": 5.30 + STING_DUR, "stop": True},
