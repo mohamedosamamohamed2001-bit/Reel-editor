@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "media": "6625",
+  "from": 36.0,
+  "to": 37.0,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "headline": [
+  "الأداء الصح",
+  "Sled Pull"
+ ],
+ "accent": "Sled Pull",
+ "chips": [],
+ "faceH": 125,
+ "faceTop": 430,
+ "eyebrow": "HYROX STATION 03",
+ "sub": "OSM · HYROX STANDARDS"
+}

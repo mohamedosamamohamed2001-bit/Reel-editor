@@ -28,7 +28,7 @@ const runs = (words: string[]) =>
 /** an Arabic prefix glued to an English term ("الـApp", "والـPoints"): Arabic part in RTL, the English part as its own
  *  isolated LTR span in Inter, so the browser can't reorder it into "AppJ" */
 const mixed = (w: string): React.ReactNode => {
-  const m = /^([\u0600-\u06FF]+\u0640?)([A-Za-z][A-Za-z0-9'’-]*)(.*)$/.exec(w);
+  const m = /^([\u0600-\u06FF]+\u0640?)([A-Za-z](?:[A-Za-z0-9'’ -]*[A-Za-z0-9])?)(.*)$/.exec(w); // "الـBroad Jump": whole English part isolated
   if (!m) return w;
   return (
     <>

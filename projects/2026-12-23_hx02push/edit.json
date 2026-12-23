@@ -1,0 +1,524 @@
+{
+ "title": "2026-12-23_hx02push",
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "media": {
+  "6623": "../2026-12-23_hyrox/source/IMG_6623.MOV",
+  "6624": "../2026-12-23_hyrox/source/IMG_6624.MOV",
+  "6625": "../2026-12-23_hyrox/source/IMG_6625.MOV",
+  "6627": "../2026-12-23_hyrox/source/IMG_6627.MOV",
+  "sting2": "../2026-12-23_hyrox/work/sting2.mp4",
+  "sting3": "../2026-12-23_hyrox/work/sting3.mp4",
+  "sting4": "../2026-12-23_hyrox/work/sting4.mp4",
+  "sting7": "../2026-12-23_hyrox/work/sting7.mp4"
+ },
+ "plates": {
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+ },
+ "clips": [
+  {
+   "src": "6624",
+   "in": 8.4,
+   "out": 11.1,
+   "zoom": [
+    1.1,
+    1.25
+   ],
+   "focusY": 0.479,
+   "focusX": 0.477,
+   "volume": 0
+  },
+  {
+   "src": "sting2",
+   "in": 0,
+   "out": 1.8,
+   "grade": "null",
+   "volume": 0
+  },
+  {
+   "src": "6624",
+   "in": 0.0,
+   "out": 3.9333,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0
+  },
+  {
+   "src": "6624",
+   "in": 3.9333,
+   "out": 5.3,
+   "zoom": 1.22,
+   "focusY": 0.348,
+   "focusX": 0.318,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6624",
+   "in": 5.3,
+   "out": 8.4,
+   "zoom": 1.4,
+   "focusY": 0.466,
+   "focusX": 0.468,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6624",
+   "in": 8.4,
+   "out": 11.7,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "left"
+   }
+  },
+  {
+   "src": "6624",
+   "in": 11.7,
+   "out": 15.0,
+   "zoom": 1.25,
+   "focusY": 0.482,
+   "focusX": 0.478,
+   "volume": 0
+  },
+  {
+   "src": "6624",
+   "in": 15.0,
+   "out": 19.4,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   }
+  },
+  {
+   "src": "6624",
+   "in": 19.4,
+   "out": 22.7,
+   "zoom": 1.0,
+   "focusY": 0.5,
+   "focusX": 0.5,
+   "volume": 0,
+   "tin": {
+    "type": "zoom",
+    "frames": 4
+   },
+   "speed": 1.5
+  },
+  {
+   "src": "6624",
+   "in": 22.7,
+   "out": 24.4,
+   "zoom": 1.25,
+   "focusY": 0.322,
+   "focusX": 0.377,
+   "volume": 0,
+   "settle": 1.04
+  },
+  {
+   "src": "6624",
+   "in": 30.1333,
+   "out": 34.1,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "focusY": 0.314,
+   "focusX": 0.342,
+   "volume": 0,
+   "tin": {
+    "type": "whip",
+    "dir": "right"
+   }
+  }
+ ],
+ "overlays": [
+  {
+   "type": "kineticTitle",
+   "at": 0.1,
+   "dur": 2.3,
+   "top": 0.62,
+   "motion": "smooth",
+   "depth": true,
+   "lines": [
+    {
+     "text": "STOP TAKING",
+     "size": 100
+    },
+    {
+     "text": "BIG STEPS",
+     "size": 100,
+     "accent": true
+    }
+   ],
+   "eyebrow": "SLED PUSH"
+  },
+  {
+   "type": "stepBadge",
+   "at": 9.0333,
+   "dur": 3.7,
+   "mark": "01",
+   "label": "HAND POSITION",
+   "top": 0.68,
+   "side": "left",
+   "plate": true
+  },
+  {
+   "type": "stepBadge",
+   "at": 12.9667,
+   "dur": 1.5,
+   "mark": "02",
+   "label": "STEPS",
+   "top": 0.68,
+   "side": "left",
+   "plate": true
+  },
+  {
+   "type": "iconPop",
+   "at": 14.1333,
+   "dur": 2.0,
+   "items": [
+    {
+     "icon": "Footprints",
+     "label": "BIG STEPS",
+     "mark": "x"
+    }
+   ],
+   "top": 0.62,
+   "size": 200
+  },
+  {
+   "type": "iconPop",
+   "at": 16.7333,
+   "dur": 2.6,
+   "items": [
+    {
+     "icon": "BatteryLow",
+     "label": "WASTED ENERGY"
+    }
+   ],
+   "top": 0.62,
+   "size": 200
+  },
+  {
+   "type": "iconPop",
+   "at": 20.1333,
+   "dur": 3.2,
+   "items": [
+    {
+     "icon": "Footprints",
+     "label": "SMALL, FAST STEPS",
+     "mark": "check"
+    }
+   ],
+   "top": 0.62,
+   "size": 200
+  },
+  {
+   "type": "kineticTitle",
+   "at": 26.4,
+   "dur": 1.4,
+   "top": 0.62,
+   "motion": "slam",
+   "depth": true,
+   "lines": [
+    {
+     "text": "CORRECT ✓",
+     "size": 150,
+     "accent": true
+    }
+   ]
+  },
+  {
+   "type": "checklist",
+   "at": 28.4,
+   "dur": 3.3,
+   "top": 0.55,
+   "items": [
+    {
+     "at": 0.2,
+     "text": "HAND POSITION"
+    },
+    {
+     "at": 1.0,
+     "text": "SMALL, FAST STEPS"
+    },
+    {
+     "at": 1.8,
+     "text": "SAVE YOUR ENERGY"
+    }
+   ]
+  },
+  {
+   "type": "endCard",
+   "at": 31.7667,
+   "dur": 2.4,
+   "cta": "OSM Coach Osama",
+   "reveal": "wipe",
+   "image": "brand/end/osm-end-photo.jpg",
+   "sub": "OSM · HYROX STANDARDS"
+  }
+ ],
+ "captions": {
+  "wordsFile": "work/words.json",
+  "outputTime": true,
+  "style": "plate",
+  "plateColor": "#56A0FB",
+  "keywordColor": "#FFFFFF",
+  "karaoke": true,
+  "maxWords": 3,
+  "maxChars": 22,
+  "keywords": [
+   "الـSled Push",
+   "إيدي",
+   "خطوات",
+   "كبيرة،",
+   "صغيرة",
+   "مجهودك"
+  ],
+  "zones": [
+   {
+    "at": 0,
+    "dur": 31.777,
+    "top": 0.815
+   }
+  ]
+ },
+ "voiceTrack": "work/voice.wav",
+ "sfx": {
+  "cues": [
+   {
+    "at": 0.0,
+    "sound": "impact",
+    "gain_db": -17
+   },
+   {
+    "at": 0.0,
+    "sound": "swell",
+    "gain_db": -22
+   },
+   {
+    "at": 0.1,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 0.22,
+    "sound": "accent",
+    "gain_db": -20
+   },
+   {
+    "at": 2.3,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 2.7,
+    "sound": "rewind",
+    "gain_db": -15,
+    "dur": 0.5
+   },
+   {
+    "at": 2.7,
+    "sound": "whip",
+    "gain_db": -14
+   },
+   {
+    "at": 2.76,
+    "sound": "air",
+    "gain_db": -18
+   },
+   {
+    "at": 2.94,
+    "sound": "slam",
+    "gain_db": -11
+   },
+   {
+    "at": 2.94,
+    "sound": "thump",
+    "gain_db": -12
+   },
+   {
+    "at": 3.2,
+    "sound": "whoosh_out",
+    "gain_db": -19
+   },
+   {
+    "at": 3.32,
+    "sound": "blip",
+    "gain_db": -20
+   },
+   {
+    "at": 3.42,
+    "sound": "key",
+    "gain_db": -22
+   },
+   {
+    "at": 4.5,
+    "sound": "whoosh_in",
+    "gain_db": -13
+   },
+   {
+    "at": 9.03,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 12.63,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 12.9,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 12.95,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 14.3367,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 14.35,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 14.7867,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 14.9367,
+    "sound": "click",
+    "gain_db": -18
+   },
+   {
+    "at": 16.9367,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 17.3867,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 20.3367,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 20.7867,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 20.9367,
+    "sound": "key",
+    "gain_db": -18
+   },
+   {
+    "at": 23.9,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 24.3,
+    "sound": "stack",
+    "gain_db": -18
+   },
+   {
+    "at": 26.4,
+    "sound": "slam",
+    "gain_db": -12
+   },
+   {
+    "at": 26.4,
+    "sound": "thump",
+    "gain_db": -14
+   },
+   {
+    "at": 27.7,
+    "sound": "air",
+    "gain_db": -24
+   },
+   {
+    "at": 27.8,
+    "sound": "whip",
+    "gain_db": -15
+   },
+   {
+    "at": 28.6,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 28.65,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 29.4,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 29.45,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 30.2,
+    "sound": "key",
+    "gain_db": -17
+   },
+   {
+    "at": 30.25,
+    "sound": "click",
+    "gain_db": -20
+   },
+   {
+    "at": 31.7667,
+    "sound": "reverse_hit",
+    "gain_db": -12,
+    "dur": 0.7
+   },
+   {
+    "at": 31.7667,
+    "sound": "boom",
+    "gain_db": -7
+   },
+   {
+    "at": 32.2667,
+    "sound": "click",
+    "gain_db": -17
+   }
+  ]
+ },
+ "music": {
+  "src": "work/music/music.wav",
+  "gain_db": -16
+ },
+ "tail": 2.4,
+ "dialogueFx": "highpass=f=80,afftdn=nf=-30,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.5",
+ "dialogueLufs": -16.0,
+ "textPlate": "#56A0FB"
+}
