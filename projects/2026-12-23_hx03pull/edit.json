@@ -50,20 +50,6 @@
   },
   {
    "src": "6625",
-   "in": 5.6,
-   "out": 11.2,
-   "zoom": 1.0,
-   "focusY": 0.5,
-   "focusX": 0.5,
-   "volume": 0,
-   "tin": {
-    "type": "whip",
-    "dir": "left"
-   },
-   "speed": 2.0
-  },
-  {
-   "src": "6625",
    "in": 11.2,
    "out": 13.8667,
    "zoom": 1.25,
@@ -173,7 +159,7 @@
   },
   {
    "type": "stepBadge",
-   "at": 13.2,
+   "at": 10.4,
    "dur": 2.6,
    "mark": "01",
    "label": "ROPE AWAY FROM YOU",
@@ -184,7 +170,7 @@
   },
   {
    "type": "stepBadge",
-   "at": 18.4667,
+   "at": 15.6667,
    "dur": 4.9,
    "mark": "02",
    "label": "PULL",
@@ -195,7 +181,7 @@
   },
   {
    "type": "iconPop",
-   "at": 21.4333,
+   "at": 18.6333,
    "dur": 1.9,
    "items": [
     {
@@ -208,7 +194,7 @@
   },
   {
    "type": "iconPop",
-   "at": 23.4,
+   "at": 20.6,
    "dur": 1.9,
    "items": [
     {
@@ -221,7 +207,7 @@
   },
   {
    "type": "stepBadge",
-   "at": 25.2667,
+   "at": 22.4667,
    "dur": 2.2,
    "mark": "03",
    "label": "PUSH THE ROPE AWAY",
@@ -231,7 +217,7 @@
   },
   {
    "type": "iconPop",
-   "at": 27.5,
+   "at": 24.7,
    "dur": 1.4,
    "items": [
     {
@@ -244,7 +230,7 @@
   },
   {
    "type": "kineticTitle",
-   "at": 29.3333,
+   "at": 26.5333,
    "dur": 2.6,
    "top": 0.62,
    "motion": "smooth",
@@ -258,7 +244,7 @@
   },
   {
    "type": "checklist",
-   "at": 32.7333,
+   "at": 29.9333,
    "dur": 3.1,
    "top": 0.55,
    "items": [
@@ -278,7 +264,7 @@
   },
   {
    "type": "endCard",
-   "at": 35.8333,
+   "at": 33.0333,
    "dur": 2.4,
    "cta": "OSM Coach Osama",
    "reveal": "wipe",
@@ -306,7 +292,7 @@
   "zones": [
    {
     "at": 0,
-    "dur": 35.843,
+    "dur": 33.043,
     "top": 0.815
    }
   ]
@@ -387,142 +373,137 @@
    },
    {
     "at": 10.0333,
-    "sound": "whip",
-    "gain_db": -15
-   },
-   {
-    "at": 11.2333,
-    "sound": "air",
-    "gain_db": -20
-   },
-   {
-    "at": 13.1933,
-    "sound": "mech",
-    "gain_db": -18
-   },
-   {
-    "at": 15.6933,
-    "sound": "whoosh_out",
-    "gain_db": -24
-   },
-   {
-    "at": 18.4733,
-    "sound": "mech",
-    "gain_db": -18
-   },
-   {
-    "at": 21.65,
-    "sound": "blip",
-    "gain_db": -19
-   },
-   {
-    "at": 22.1,
-    "sound": "click",
-    "gain_db": -21
-   },
-   {
-    "at": 23.2733,
-    "sound": "whoosh_out",
-    "gain_db": -24
-   },
-   {
-    "at": 23.61,
-    "sound": "blip",
-    "gain_db": -19
-   },
-   {
-    "at": 24.06,
-    "sound": "click",
-    "gain_db": -21
-   },
-   {
-    "at": 25.2533,
-    "sound": "mech",
-    "gain_db": -18
-   },
-   {
-    "at": 27.3533,
-    "sound": "whoosh_out",
-    "gain_db": -24
-   },
-   {
-    "at": 27.73,
-    "sound": "blip",
-    "gain_db": -19
-   },
-   {
-    "at": 28.18,
-    "sound": "click",
-    "gain_db": -21
-   },
-   {
-    "at": 28.9333,
     "sound": "whoosh_in",
     "gain_db": -16
    },
    {
-    "at": 29.3333,
+    "at": 10.3933,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 12.8933,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 15.6733,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 18.85,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 19.3,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 20.4733,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 20.81,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 21.26,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 22.4533,
+    "sound": "mech",
+    "gain_db": -18
+   },
+   {
+    "at": 24.5533,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 24.93,
+    "sound": "blip",
+    "gain_db": -19
+   },
+   {
+    "at": 25.38,
+    "sound": "click",
+    "gain_db": -21
+   },
+   {
+    "at": 26.1333,
+    "sound": "whoosh_in",
+    "gain_db": -16
+   },
+   {
+    "at": 26.5333,
     "sound": "whoosh_out",
     "gain_db": -19
    },
    {
-    "at": 29.4533,
+    "at": 26.6533,
     "sound": "accent",
     "gain_db": -20
    },
    {
-    "at": 31.8333,
+    "at": 29.0333,
     "sound": "air",
     "gain_db": -24
    },
    {
-    "at": 32.3333,
+    "at": 29.5333,
     "sound": "whip",
     "gain_db": -15
    },
    {
-    "at": 32.9333,
+    "at": 30.1333,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 32.9833,
+    "at": 30.1833,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 33.7333,
+    "at": 30.9333,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 33.7833,
+    "at": 30.9833,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 34.5333,
+    "at": 31.7333,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 34.5833,
+    "at": 31.7833,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 35.8333,
+    "at": 33.0333,
     "sound": "reverse_hit",
     "gain_db": -12,
     "dur": 0.7
    },
    {
-    "at": 35.8333,
+    "at": 33.0333,
     "sound": "boom",
     "gain_db": -7
    },
    {
-    "at": 36.3333,
+    "at": 33.5333,
     "sound": "click",
     "gain_db": -17
    }

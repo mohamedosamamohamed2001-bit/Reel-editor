@@ -105,38 +105,14 @@
   },
   {
    "src": "6624",
-   "in": 19.4,
-   "out": 22.7,
-   "zoom": 1.0,
-   "focusY": 0.5,
-   "focusX": 0.5,
-   "volume": 0,
-   "tin": {
-    "type": "zoom",
-    "frames": 4
-   },
-   "speed": 1.5
-  },
-  {
-   "src": "6624",
-   "in": 22.7,
-   "out": 24.4,
-   "zoom": 1.25,
-   "focusY": 0.322,
-   "focusX": 0.377,
-   "volume": 0,
-   "settle": 1.04
-  },
-  {
-   "src": "6624",
-   "in": 30.1333,
+   "in": 30.9,
    "out": 34.1,
    "zoom": [
     1.0,
     1.12
    ],
    "focusY": 0.314,
-   "focusX": 0.342,
+   "focusX": 0.34,
    "volume": 0,
    "tin": {
     "type": "whip",
@@ -227,23 +203,8 @@
    "size": 200
   },
   {
-   "type": "kineticTitle",
-   "at": 26.4,
-   "dur": 1.4,
-   "top": 0.62,
-   "motion": "slam",
-   "depth": true,
-   "lines": [
-    {
-     "text": "CORRECT ✓",
-     "size": 150,
-     "accent": true
-    }
-   ]
-  },
-  {
    "type": "checklist",
-   "at": 28.4,
+   "at": 24.5,
    "dur": 3.3,
    "top": 0.55,
    "items": [
@@ -263,7 +224,7 @@
   },
   {
    "type": "endCard",
-   "at": 31.7667,
+   "at": 27.1,
    "dur": 2.4,
    "cta": "OSM Coach Osama",
    "reveal": "wipe",
@@ -291,7 +252,7 @@
   "zones": [
    {
     "at": 0,
-    "dur": 31.777,
+    "dur": 27.11,
     "top": 0.815
    }
   ]
@@ -437,77 +398,52 @@
    },
    {
     "at": 23.9,
-    "sound": "whoosh_in",
-    "gain_db": -16
-   },
-   {
-    "at": 24.3,
-    "sound": "stack",
-    "gain_db": -18
-   },
-   {
-    "at": 26.4,
-    "sound": "slam",
-    "gain_db": -12
-   },
-   {
-    "at": 26.4,
-    "sound": "thump",
-    "gain_db": -14
-   },
-   {
-    "at": 27.7,
-    "sound": "air",
-    "gain_db": -24
-   },
-   {
-    "at": 27.8,
     "sound": "whip",
     "gain_db": -15
    },
    {
-    "at": 28.6,
+    "at": 24.7,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 28.65,
+    "at": 24.75,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 29.4,
+    "at": 25.5,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 29.45,
+    "at": 25.55,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 30.2,
+    "at": 26.3,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 30.25,
+    "at": 26.35,
     "sound": "click",
     "gain_db": -20
    },
    {
-    "at": 31.7667,
+    "at": 27.1,
     "sound": "reverse_hit",
     "gain_db": -12,
     "dur": 0.7
    },
    {
-    "at": 31.7667,
+    "at": 27.1,
     "sound": "boom",
     "gain_db": -7
    },
    {
-    "at": 32.2667,
+    "at": 27.6,
     "sound": "click",
     "gain_db": -17
    }

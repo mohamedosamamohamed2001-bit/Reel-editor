@@ -331,11 +331,9 @@ def ep02():
     R.icons(L + 1.22, 2.0, [{"icon": "Footprints", "label": "BIG STEPS", "mark": "x"}], top=G)
     R.icons(L + 3.82, 2.6, [{"icon": "BatteryLow", "label": "WASTED ENERGY"}], top=G)
     R.icons(L + 7.22, 3.2, [{"icon": "Footprints", "label": "SMALL, FAST STEPS", "mark": "check"}], top=G)
-    L = R.demo("6624", 19.40, 22.70, speed=1.5, zoom=1.0, tin={"type": "zoom", "frames": 4})
-    R.cues += [cue(L, "whoosh_in", -16), cue(L + 0.4, "stack", -18)]
-    L = R.talk("6624", 22.70, 24.40, shots=[(24.40, dict(zoom=1.25, settle=1.04))])        # "ده كده الأداء الصح"
-    R.title(L + 0.30, 1.40, ["CORRECT ✓"], top=G, size=150, motion="slam", accent_last=True)
-    L = R.talk("6624", 30.15, 34.10, shots=[(34.10, dict(zoom=[1.0, 1.12], tin={"type": "whip", "dir": "right"}))])
+    # Coach Osama 2026-12-23: the silent demo (19.40-22.70) and "ده كده الأداء الصح" (he says it again at the end) are cut,
+    # and the closing line starts on his voice (silence 30.15-30.90 cut)
+    L = R.talk("6624", 30.90, 34.10, shots=[(34.10, dict(zoom=[1.0, 1.12], tin={"type": "whip", "dir": "right"}))])
     R.cues.append(cue(L, "whip", -15))
     recap(R, L + 0.6, 3.3, [(L + 0.8, "HAND POSITION"), (L + 1.6, "SMALL, FAST STEPS"), (L + 2.4, "SAVE YOUR ENERGY")])
     return done(R, ["الـSled Push", "إيدي", "خطوات", "كبيرة،", "صغيرة", "مجهودك"], 2, cold)
@@ -351,8 +349,8 @@ def ep03():
     cold = R.t
     to_sting(R, 3)
     R.talk("6625", 1.26, 5.60, shots=[(5.60, dict(zoom=[1.10, 1.20]))])                     # (his false start before 1.26 is cut)
-    L = R.demo("6625", 5.60, 11.20, speed=2.0, zoom=1.0, tin={"type": "whip", "dir": "left"})  # he walks to the rope
-    R.cues += [cue(L, "whip", -15), cue(L + 1.2, "air", -20)]
+    # Coach Osama 2026-12-23: the silent walk to the rope (5.60-11.20) is cut
+    R.cues.append(cue(R.t, "whoosh_in", -16))
     L = R.talk("6625", 11.20, 27.30, shots=[
         (13.86, dict(zoom=1.25, tin={"type": "zoom", "frames": 4})),                     # "أهم حاجة عند الـSled Pull"
         (16.84, dict(zoom=1.0)),                                                            # rope away from you

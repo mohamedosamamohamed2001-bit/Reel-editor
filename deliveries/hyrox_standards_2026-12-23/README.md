@@ -53,3 +53,8 @@ Same original music theme in all four. **His footage colours are untouched** (HD
 - Sled Push 24.4-30.2 s ("استنى استنى زي ما انت", said off-topic to the camera) was cut.
 - Sled Pull opening false start ("لو انت بتتمرن HYROX، لا،") was cut; the video starts at "لو انت بتلعب HYROX".
 - Lunges 6.5 s: one short unclear word after "المهم" was left out.
+
+## Changes (Coach Osama, 2026-12-23)
+- Sled Push: removed the silent demo before "ده كده الأداء الصح", removed that line (he says it again at the end),
+  and the silence before "وبكده يبقى انت عرفت الأداء الصح" (31.8 s -> 27.1 s).
+- Sled Pull: removed the silent walk to the rope (35.8 s -> 33.0 s).
