@@ -8,3 +8,6 @@ html,body{width:1080px;height:1350px;background:#0A0F16;color:#fff;overflow:hidd
 .h{font-family:Barlow;font-weight:700;text-transform:uppercase;line-height:.86;letter-spacing:.5px}
 .sub{font-family:Inter;font-weight:600;letter-spacing:3px;text-transform:uppercase}
 .blue{color:#56A0FB}
+@font-face{font-family:Plex;src:url(../../../brand/fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:Plex;src:url(../../../brand/fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+.ar{font-family:Plex;direction:rtl}
