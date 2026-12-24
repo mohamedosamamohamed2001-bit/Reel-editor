@@ -70,7 +70,7 @@ S[4] = page(4, """<div class=eyebrow>Certification · Strength &amp; Conditionin
 S[9] = page(9, """<div class=eyebrow>Recognition · Gold’s Gym Heliopolis</div><div class="h title">Certificates of<br>Appreciation</div>
 <div class=ph style="left:72px;top:330px;width:500px;height:700px;background-image:url(../work/view/IMG_0591.jpg);background-position:50% 55%"></div>
 <div class=ph style="left:592px;top:330px;width:416px;height:340px;background-image:url(../work/view/IMG_0213.jpg);background-position:60% 70%"></div>
-<div class=ph style="left:592px;top:690px;width:416px;height:340px;background-image:url(../work/view/IMG_1189.jpg);background-position:50% 68%"></div>
+<div class=ph style="left:592px;top:690px;width:416px;height:340px;background-image:url(../work/view/IMG_1189.jpg);background-position:50% 36%"></div>
 <div class=cap style="left:72px;top:1060px;width:936px"><b>2023</b>Best Client Transformation in Fitness Department — 1st Quarter 2023<br>Top Seller in Fitness Department — May 2023 · July 2023</div>""")
 # 10 DFN + close
 S[10] = page(10, """<div class=eyebrow>Recognition · DFN Gym</div><div class="h title">Certificates of<br>Appreciation</div>
