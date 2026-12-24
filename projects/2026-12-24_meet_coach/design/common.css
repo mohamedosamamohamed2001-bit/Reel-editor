@@ -1,0 +1,10 @@
+@font-face{font-family:Barlow;src:url(../../../brand/fonts/BarlowCondensed-Bold.ttf);font-weight:700}
+@font-face{font-family:Barlow;src:url(../../../brand/fonts/BarlowCondensed-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url("../../../brand/fonts/Inter[opsz,wght].ttf");font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;background:#0A0F16;color:#fff;overflow:hidden}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0A0F16}
+.logo{position:absolute;width:150px;mix-blend-mode:lighten}
+.h{font-family:Barlow;font-weight:700;text-transform:uppercase;line-height:.86;letter-spacing:.5px}
+.sub{font-family:Inter;font-weight:600;letter-spacing:3px;text-transform:uppercase}
+.blue{color:#56A0FB}
