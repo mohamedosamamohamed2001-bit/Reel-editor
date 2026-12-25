@@ -13,6 +13,7 @@ I’m Osama, a Personal Trainer and Strength & Conditioning Coach, with a Bachel
 الشهادات والكورسات:
 
 * EPI – NCSC Strength & Conditioning
+* Movement Science Academy – Movement Specialist
 * ISSA Certified Personal Trainer
 * ISSA Nutritionist
 * IATD Personal Trainer
