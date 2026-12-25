@@ -4,7 +4,7 @@ D = pathlib.Path(__file__).resolve().parent
 N = 11
 LOGO = '<img class=logo src=../../../brand/logo/osm-wordmark-780x264.jpg>'
 CSS = """
-.logo{right:64px;top:64px}
+.logo{right:64px;top:64px;z-index:5}
 .eyebrow{position:absolute;left:72px;top:76px;font-family:Inter;font-weight:700;font-size:21px;letter-spacing:4px;color:#56A0FB;text-transform:uppercase}
 .title{position:absolute;left:72px;top:124px;width:936px;font-size:92px}
 .issuer{position:absolute;left:72px;width:936px;line-height:1.35;font-family:Inter;font-weight:500;font-size:26px;color:#8C98AA}
@@ -39,12 +39,14 @@ def cert_slide(i, eyebrow, title, issuer, img, w, h, meta, iss_lines=1):
 S = {}
 # 02 about
 S[2] = page(2, """
-<div class=ph style="left:0;top:0;width:1080px;height:760px;background-image:url(../work/view/IMG_8282.jpg);background-position:44% 22%"></div>
-<div style="position:absolute;left:0;top:756px;width:1080px;height:8px;background:#56A0FB"></div>
-<div class=eyebrow style="top:812px">About me</div>
-<div class=h style="position:absolute;left:72px;top:856px;font-size:110px">I'm <span class=blue>Osama</span></div>
-<div style="position:absolute;left:72px;top:972px;width:936px;font-family:Inter;font-size:29px;line-height:1.5;color:#E5EBF1">
+<div class=ph style="left:0;top:0;width:1080px;height:690px;background-image:url(../work/view/IMG_8282.jpg);background-position:44% 20%"></div>
+<div style="position:absolute;left:0;top:686px;width:1080px;height:8px;background:#56A0FB"></div>
+<div class=eyebrow style="top:738px">About me</div>
+<div class=h style="position:absolute;left:72px;top:780px;font-size:104px">I'm <span class=blue>Osama</span></div>
+<div style="position:absolute;left:72px;top:892px;width:936px;font-family:Inter;font-size:27px;line-height:1.5;color:#E5EBF1">
 A Personal Trainer and Strength &amp; Conditioning Coach, with a Bachelor’s Degree in Physical Education and practical experience in the fitness and training industry.</div>
+<div class=ar style="position:absolute;left:72px;top:1046px;width:936px;font-size:29px;font-weight:500;line-height:1.65;color:#E5EBF1;text-align:right">
+فحبيت أشارككم جزء من رحلتي، وأعرفكم بنفسي أكتر، وأوريكم أهم الشهادات والمؤهلات اللي حصلت عليها خلال السنين اللي فاتت.</div>
 """, ".logo{top:64px}")
 # 03 education
 S[3] = page(3, """
