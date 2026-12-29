@@ -6,14 +6,15 @@ so the off-white text reads on his light shirt and the bright windows.
 import sys, pathlib, numpy as np, cv2
 from PIL import Image
 P = pathlib.Path(__file__).resolve().parents[1]
-TOP = 1290; R = 4                                   # block top; outline radius px
+TOP = 1290; R = 4
+KEEP_DY = {"P2": 48, "P3": 48}   # video 1: his chin reaches y ~890 while P2/P3 are on (frame 72): moved down just enough                                   # block top; outline radius px
 style = sys.argv[sys.argv.index("--style") + 1] if "--style" in sys.argv else "box"
 # --keep: video 1 (his face stays above the reference positions: YuNet chin <= 1029 while each caption is on) -> no shift
 keep = "--keep" in sys.argv
 out = P / ("design/v1" if keep else "design/v2"); out.mkdir(exist_ok=True)
 for k in ["P1", "P2", "P3", "P4", "P5", "P6"]:
     a = np.asarray(Image.open(P / f"design/{k}.png")).copy()
-    ys = np.where(a[..., 3].max(1) > 0)[0]; dy = 0 if keep else TOP - ys.min()
+    ys = np.where(a[..., 3].max(1) > 0)[0]; dy = KEEP_DY.get(k, 0) if keep else TOP - ys.min()
     a = np.roll(a, dy, axis=0)
     al = a[..., 3]
     if style == "outline":

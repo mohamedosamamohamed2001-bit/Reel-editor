@@ -22,4 +22,8 @@ its peak of +0.2 dBFS is in the reference file itself).
   v2 (his feedback "the text doesn't show with the lighting, and keep it off my face"): same captions, fonts, sizes, line spacing
   and timings, moved below his chin (block top y 1290; checked on every 2nd frame with YuNet: no overlap, min gap 114 px) on a
   solid Night box (#0A0F16, 70 %, hard edges, no blur) so they read on his light shirt and the bright windows.
-- Video 1: waiting for the original clip without the old burned-in English captions (they could not be erased cleanly).
+- OSM_ref_video1.mp4: Video 1, first 15.03 s, SDR as delivered (no colour change). No clean original exists, so the old
+  burned-in English captions were erased with tools/erase_v1b.py (pixels taken from the nearest frame where that spot is clean,
+  drift-aligned, motion-compensated over his body; 29.5 % of text pixels inpainted). Sky/fence come out clean; small smears remain
+  near his arms/dumbbells on some frames. Same captions/box/timings/audio as video 2, at the reference positions
+  (P2/P3 moved 48 px down: his chin reaches them at frame 72); face check: no overlap, min gap 47 px.
