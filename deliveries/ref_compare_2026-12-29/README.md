@@ -19,5 +19,7 @@ Audio: the reference's own AAC stream copied bit-for-bit from the moment the ree
 its peak of +0.2 dBFS is in the reference file itself).
 
 - OSM_ref_video2.mp4: Video 2 (IMG_6756), first 15.03 s, 120 fps -> 30 fps (every 4th frame), HLG colours untouched (HEVC 10-bit).
-  Note: at the reference positions captions 1-6 cross his face (he sits in the middle of the frame).
+  v2 (his feedback "the text doesn't show with the lighting, and keep it off my face"): same captions, fonts, sizes, line spacing
+  and timings, moved below his chin (block top y 1290; checked on every 2nd frame with YuNet: no overlap, min gap 114 px) on a
+  solid Night box (#0A0F16, 70 %, hard edges, no blur) so they read on his light shirt and the bright windows.
 - Video 1: waiting for the original clip without the old burned-in English captions (they could not be erased cleanly).
