@@ -1,0 +1,120 @@
+{
+ "english_letter_spacing": 0.06,
+ "P1:وأنا مش عارف أنا عديت": {
+  "size": 43.48,
+  "ink_w": 355,
+  "target_w": 354.8,
+  "ink_h": 60,
+  "target_h": 57.6,
+  "x": 362,
+  "y": 1016
+ },
+ "P1:And I don't know how I got through": {
+  "size": 39.03,
+  "ink_w": 645,
+  "target_w": 632.6,
+  "ink_h": 40,
+  "target_h": 37.5,
+  "x": 216,
+  "y": 1108
+ },
+ "P2:بكل ده إزاي": {
+  "size": 43.15,
+  "ink_w": 183,
+  "target_w": 182.1,
+  "ink_h": 54,
+  "target_h": 52.9,
+  "x": 448,
+  "y": 926
+ },
+ "P2:all of this.": {
+  "size": 37.38,
+  "ink_w": 167,
+  "target_w": 166.7,
+  "ink_h": 28,
+  "target_h": 28.8,
+  "x": 456,
+  "y": 1009
+ },
+ "P3:بس اللي متأكد منه": {
+  "size": 42.97,
+  "ink_w": 261,
+  "target_w": 260.4,
+  "ink_h": 70,
+  "target_h": 67.6,
+  "x": 409,
+  "y": 917
+ },
+ "P3:But what I am certain of": {
+  "size": 38.13,
+  "ink_w": 422,
+  "target_w": 422.4,
+  "ink_h": 28,
+  "target_h": 27.4,
+  "x": 331,
+  "y": 1009
+ },
+ "P4:إن ربنا هو اللي كان بيقوّيني وقتها": {
+  "size": 43.44,
+  "ink_w": 456,
+  "target_w": 456.6,
+  "ink_h": 70,
+  "target_h": 68.3,
+  "x": 292,
+  "y": 1125
+ },
+ "P4:is that Allah was the One giving me": {
+  "size": 38.8,
+  "ink_w": 617,
+  "target_w": 616.6,
+  "ink_h": 40,
+  "target_h": 30.8,
+  "x": 210,
+  "y": 1212
+ },
+ "P5:والحمد لله على كل حاجة": {
+  "size": 43.49,
+  "ink_w": 332,
+  "target_w": 331.4,
+  "ink_h": 64,
+  "target_h": 61.6,
+  "x": 373,
+  "y": 1022
+ },
+ "P5:And praise be to Allah for everything.": {
+  "size": 39.64,
+  "ink_w": 675,
+  "target_w": 652.1,
+  "ink_h": 40,
+  "target_h": 38.2,
+  "x": 201,
+  "y": 1116
+ },
+ "P6:وأملي فيه كبير إنه هيعوضني": {
+  "size": 43.5,
+  "ink_w": 369,
+  "target_w": 368.9,
+  "ink_h": 70,
+  "target_h": 68.3,
+  "x": 354,
+  "y": 989
+ },
+ "P6:I have great hope that He will make it": {
+  "size": 40.44,
+  "ink_w": 684,
+  "target_w": 656.7,
+  "ink_h": 41,
+  "target_h": 38.2,
+  "x": 197,
+  "y": 1080
+ },
+ "P6:up to me.": {
+  "size": 38.72,
+  "ink_w": 161,
+  "target_w": 160.7,
+  "ink_h": 30,
+  "target_h": 32.1,
+  "x": 457,
+  "y": 1164
+ }
+}

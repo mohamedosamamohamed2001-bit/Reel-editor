@@ -1,0 +1,23 @@
+# Reference-template edits for comparison (2026-12-29)
+
+Reference ("References .mp4"): an Instagram "Use template" reel, ONE continuous shot (no cuts, no transitions, no effects, no SFX),
+someone else's Egyptian-Arabic voice-over on music, and six bilingual captions that switch with hard cuts at fixed positions:
+
+| # | reel time (s) | Arabic | English |
+|---|---|---|---|
+| 1 | 0.00-1.30 | وأنا مش عارف أنا عديت | And I don't know how I got through |
+| 2 | 1.67-2.47 | بكل ده إزاي | all of this. |
+| 3 | 2.47-3.77 | بس اللي متأكد منه | But what I am certain of |
+| 4 | 5.00-7.97 | إن ربنا هو اللي كان بيقوّيني وقتها | is that Allah was the One giving me |
+| 5 | 8.13-10.70 | والحمد لله على كل حاجة | And praise be to Allah for everything. |
+| 6 | 10.70-15.03 | وأملي فيه كبير إنه هيعوضني | I have great hope that He will make it / up to me. |
+
+Reel length 15.03 s (451 frames at 30 fps). Caption frames measured on every frame of the screen recording; ink boxes measured and
+mapped to 1080x1920 (the reel fills the phone screen). Fonts: Amiri (Arabic) and EB Garamond 500 (English), both OFL,
+off-white rgb(246,246,246), no shadow / box (as in the reference).
+Audio: the reference's own AAC stream copied bit-for-bit from the moment the reel starts (no re-encode, no level change;
+its peak of +0.2 dBFS is in the reference file itself).
+
+- OSM_ref_video2.mp4: Video 2 (IMG_6756), first 15.03 s, 120 fps -> 30 fps (every 4th frame), HLG colours untouched (HEVC 10-bit).
+  Note: at the reference positions captions 1-6 cross his face (he sits in the middle of the frame).
+- Video 1: waiting for the original clip without the old burned-in English captions (they could not be erased cleanly).
