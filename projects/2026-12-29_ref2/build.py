@@ -14,16 +14,16 @@ SDR = ["-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p"
        "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"]
 VIDEOS = {
     # video1: already a 1080x1920 30 fps SDR export; its old burned-in captions are erased first (tools/erase_v1.py)
-    "v1": dict(src=P / "work/video1_clean.mov", hdr=False, pick="setpts=N/30/TB", out="OSM_ref_video1.mp4"),
+    "v1": dict(src=P / "work/video1_clean.mov", hdr=False, pick="setpts=N/30/TB", out="OSM_ref_video1.mp4", caps="design/v1"),
     # video2: iPhone HLG 120 fps (real time): every 4th frame -> 30 fps, colours untouched, delivered in HLG
-    "v2": dict(src=P / "source/video2.mov", hdr=True, pick="select='not(mod(n\\,4))',setpts=N/30/TB", out="OSM_ref_video2.mp4"),
+    "v2": dict(src=P / "source/video2.mov", hdr=True, pick="select='not(mod(n\\,4))',setpts=N/30/TB", out="OSM_ref_video2.mp4", caps="design/v2"),
 }
 
 def main(key):
     v = VIDEOS[key]; ins = ["-i", str(v["src"])]; fc = [f"[0:v]{v['pick']},format={'yuv420p10le' if v['hdr'] else 'yuv420p'}[b0]"]
     last = "b0"
     for i, (k, a, b) in enumerate(CAPS):
-        ins += ["-loop", "1", "-framerate", "30", "-t", f"{N/30:.4f}", "-i", str(P / f"design/{k}.png")]
+        ins += ["-loop", "1", "-framerate", "30", "-t", f"{N/30:.4f}", "-i", str(P / v["caps"] / f"{k}.png")]
         j = i + 1
         if v["hdr"]:
             fc.append(f"[{j}:v]format=rgba,split[c{j}][a{j}];[a{j}]alphaextract,format=gray10le[al{j}];"
