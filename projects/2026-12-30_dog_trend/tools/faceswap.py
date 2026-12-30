@@ -116,7 +116,10 @@ def main():
         W = int(a[a.index("--width") + 1]) if "--width" in a else 1080
         pr = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=width,height,r_frame_rate",
                                         "-of", "json", src], capture_output=True, text=True).stdout)["streams"][0]
-        H = int(round(pr["height"] * W / pr["width"] / 2) * 2); fps = pr["r_frame_rate"]
+        sw0, sh0 = pr["width"], pr["height"]
+        if "--crop" in a:                                   # crop=w:h:x:y -> scale from the CROPPED size
+            sw0, sh0 = [int(v) for v in a[a.index("--crop") + 1].split("=")[1].split(":")[:2]]
+        H = int(round(sh0 * W / sw0 / 2) * 2); fps = pr["r_frame_rate"]
         vf = f"scale={W}:{H}:flags=lanczos"
         if "--crop" in a: vf = a[a.index("--crop") + 1] + "," + vf
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", ss, *(["-t", t] if t else []), "-i", src, "-vf", vf, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
