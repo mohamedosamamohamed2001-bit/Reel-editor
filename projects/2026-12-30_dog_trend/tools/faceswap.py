@@ -129,8 +129,12 @@ def main():
             if len(b) < W * H * 3: break
             fr = np.frombuffer(b, np.uint8).reshape(H, W, 3).copy()
             fs = [f for f in detect(fr, 0.5) if f["box"][0] + f["box"][2] / 2 > W * 0.4]   # the driver (right side), never the dog
+            fs = [f for f in fs if f["score"] >= 0.75]                                      # weak hits = jacket folds, hands
+            if fs and prev is not None:                                                    # follow the same face as the last frame
+                pc = prev.mean(0); f = min(fs, key=lambda f: np.linalg.norm(f["kps"].mean(0) - pc))
+                if np.linalg.norm(f["kps"].mean(0) - pc) > 0.6 * f["box"][3]: fs = [max(fs, key=lambda f: f["score"])]
             if fs:
-                f = max(fs, key=lambda f: f["box"][2] * f["box"][3])
+                f = min(fs, key=lambda f: np.linalg.norm(f["kps"].mean(0) - prev.mean(0))) if prev is not None else max(fs, key=lambda f: f["score"])
                 if prev is not None and np.abs(f["kps"] - prev).mean() < 0.08 * f["box"][3]:
                     f["kps"] = 0.55 * f["kps"] + 0.45 * prev          # temporal smoothing (less jitter), off on fast moves
                 prev = f["kps"]; fr = swap_face_v2(fr, f, ident, "--no-enhance" not in a); sw += 1
