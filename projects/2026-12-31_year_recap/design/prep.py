@@ -16,6 +16,7 @@ def save(im, name):
 PHOTOS = {  # name in work/view : source file
  "jan.jpg": R / "projects/2026-12-24_meet_coach/source/IMG_8282.HEIC",
  "cover.jpg": R / "projects/2026-12-24_meet_coach/source/IMG_8655.HEIC",
+ "jan2.jpg": P / "source/IMG_8585.jpeg",   # v2 (Coach Osama: change the first two photos)
  "feb_mirror.jpg": P / "source/IMG_8576.jpeg", "feb_gym.jpg": P / "source/IMG_8428.jpeg",
  "ifit.jpg": P / "source/IMG_0687.jpeg", "ifit_bag.jpg": P / "source/IMG_0684.jpeg",
  "white1.jpg": P / "source/IMG_6584.jpeg", "white2.jpg": P / "source/IMG_2399.jpeg",
@@ -47,3 +48,4 @@ frames(P/"source/alphax_original.mov", 55.4, 57.0, "ax_wall.jpg", 10)
 for i, n in ((1, "hx_finish.jpg"), (5, "hx_carry.jpg"), (7, "hx_line.jpg")):   # photos from the approved HYROX carousel (frame area only)
     Image.open(R / f"deliveries/hyrox_carousel_2026-11-19/Slide 0{i}.png").convert("RGB").crop((40, 40, 1040, 980)).save(OUT / n, quality=95)
 frames(P/"source/clip_bf37.mov", 7.0, 9.0, "lecture.jpg", 12)   # frames where he is presenting
+Image.open(OUT / "cms.jpg").rotate(90, expand=True).save(OUT / "cms_up.jpg", quality=95)   # certificate upright
