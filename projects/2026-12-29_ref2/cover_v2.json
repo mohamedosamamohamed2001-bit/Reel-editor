@@ -1,0 +1,10 @@
+{
+ "frame": {"image": "work/cover_src/v2.png"},
+ "faceH": 250,
+ "faceTop": 430,
+ "eyebrow": "FAITH × STRENGTH",
+ "headline": ["الحمد لله", "على كل حاجة"],
+ "accent": "الحمد لله",
+ "chips": [{"text": "2026", "blue": true}],
+ "sub": "ربنا هو اللي كان بيقوّيني"
+}

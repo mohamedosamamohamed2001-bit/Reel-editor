@@ -27,3 +27,10 @@ its peak of +0.2 dBFS is in the reference file itself).
   drift-aligned, motion-compensated over his body; 29.5 % of text pixels inpainted). Sky/fence come out clean; small smears remain
   near his arms/dumbbells on some frames. Same captions/box/timings/audio as video 2, at the reference positions
   (P2/P3 moved 48 px down: his chin reaches them at frame 72); face check: no overlap, min gap 47 px.
+
+## Covers (2026-12-31, tools/make_cover.py, template motion/cover/cover.html)
+Headline from the reel's own caption "والحمد لله على كل حاجة", sub-line from caption 4 ("ربنا هو اللي كان بيقوّيني"), chip 2026.
+- OSM_ref_video1_cover: frame at 12.5 s of the erased video 1 (hands on hips, facing camera); fade starts higher (760) so the
+  small eraser smears on the shorts sit under the solid fade. cover_v1.json.
+- OSM_ref_video2_cover: frame at 13.5 s of IMG_6756 (looking at camera), HLG -> SDR for the still only. cover_v2.json.
+Automatic checks: no fails on either (size, grid crop, head column, chip #56A0FB, upscale <= 1.6x); check sheets looked at.
