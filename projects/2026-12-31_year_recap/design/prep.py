@@ -49,3 +49,6 @@ for i, n in ((1, "hx_finish.jpg"), (5, "hx_carry.jpg"), (7, "hx_line.jpg")):   #
     Image.open(R / f"deliveries/hyrox_carousel_2026-11-19/Slide 0{i}.png").convert("RGB").crop((40, 40, 1040, 980)).save(OUT / n, quality=95)
 frames(P/"source/clip_bf37.mov", 7.0, 9.0, "lecture.jpg", 12)   # frames where he is presenting
 Image.open(OUT / "cms.jpg").rotate(90, expand=True).save(OUT / "cms_up.jpg", quality=95)   # certificate upright
+# v4 January (Coach Osama: Jan photo not liked) -> IMG_6034 from the Meet-the-coach set; alternatives jan_b..d for him to pick
+for n, f in {"jan_a.jpg": R / "projects/2026-12-24_meet_coach/source/IMG_6034.JPG", "jan_b.jpg": R / "projects/2026-12-24_meet_coach/source/IMG_3580.HEIC",
+             "jan_c.jpg": P / "source/IMG_8655b.jpeg", "jan_d.jpg": P / "source/IMG_1568.jpeg"}.items(): save(Image.open(f), n)

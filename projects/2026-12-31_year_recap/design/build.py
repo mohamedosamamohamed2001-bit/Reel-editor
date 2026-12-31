@@ -54,7 +54,7 @@ S[1] = page(ph("beach2.jpg", 0, 0, 1080, 840, "50% 18%") + """
 <div class=h style="font-size:58px;line-height:1;margin-top:22px">A year that challenged me,<br>changed me, and made me grow.</div>
 <div class=lab style="margin-top:24px;color:#C9D2DE">12 months. Different chapters. One journey.</div></div>""")
 # 02 January: one big portrait
-S[2] = page(ph("jan2.jpg", 48, 110, 984, 800, "50% 30%") + text(940, "January", "The beginning", "Every journey starts somewhere."), 0, "CHAPTER 01")
+S[2] = page(ph("jan_a.jpg", 48, 110, 984, 800, "50% 35%") + text(940, "January", "The beginning", "Every journey starts somewhere."), 0, "CHAPTER 01")
 # 03 February: two photos
 S[3] = page(ph("feb_mirror.jpg", 48, 110, 486, 800, "50% 40%") + ph("feb_gym.jpg", 546, 110, 486, 800, "45% 50%")
             + text(940, "February", "Consistency", "Showing up, even when nobody is watching."), 1, "CHAPTER 02")
@@ -99,7 +99,7 @@ S[13] = page(ph("epi.jpg", 48, 110, 984, 400, "50% 45%") + ph("ncsc.jpg", 48, 52
              + text(836, "December", "Education &amp; growth", "Never stop learning. Never stop improving.",
                     "<b>/</b> ISSA Certified Fitness Trainer (CFT)<br><b>/</b> EPI NCSC Strength &amp; Conditioning: Phase 1 &amp; Phase 2 journey"), 11, "CHAPTER 12")
 # 14 the message of the year: contact strip of the 12 chapters + copy
-strip = ["jan2", "feb_mirror", "dips", "lecture", "ifit", "notebook", "ad_face", "beach1", "white2", "ax_finish", "hx_carry", "ncsc"]
+strip = ["jan_a", "feb_mirror", "dips", "lecture", "ifit", "notebook", "ad_face", "beach1", "white2", "ax_finish", "hx_carry", "ncsc"]
 cells = ''.join(ph(f"{n}.jpg", 48 + i * 82, 110, 74, 120, "50% 35%") for i, n in enumerate(strip))
 S[14] = page(cells + f"""
 <div class=tx style="top:296px"><div class=h style="font-size:132px">2026, you taught<br>me <span style="color:{B}">a lot.</span></div>
