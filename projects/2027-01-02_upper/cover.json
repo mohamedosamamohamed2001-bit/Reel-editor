@@ -1,0 +1,18 @@
+{
+ "frame": {
+  "media": "6874",
+  "from": 0.1,
+  "to": 2.6,
+  "grade": "zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=arib-std-b67:p=bt709:m=bt709:r=pc"
+ },
+ "headline": [
+  "باقي 6 أيام",
+  "على الكمبتيشن"
+ ],
+ "accent": "6 أيام",
+ "chips": [],
+ "faceH": 300,
+ "faceTop": 380,
+ "eyebrow": "UPPER SESSION × TRAIN WITH ME",
+ "sub": "تمرّن معايا"
+}

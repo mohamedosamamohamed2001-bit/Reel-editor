@@ -1,0 +1,35 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 0.98,
+   "text": "اشتركوا في القناة",
+   "words": [
+    {
+     "w": "اشتركوا",
+     "start": 0.0,
+     "end": 0.7,
+     "p": 0.507,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.7,
+     "end": 0.7,
+     "p": 0.638,
+     "check": false
+    },
+    {
+     "w": "القناة",
+     "start": 0.7,
+     "end": 0.98,
+     "p": 0.947,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

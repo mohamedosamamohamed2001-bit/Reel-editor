@@ -1,0 +1,49 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.54,
+   "text": "لكي ألعب ضم بالبيس بسكر",
+   "words": [
+    {
+     "w": "لكي",
+     "start": 0.0,
+     "end": 0.24,
+     "p": 0.262,
+     "check": true
+    },
+    {
+     "w": "ألعب",
+     "start": 0.24,
+     "end": 0.54,
+     "p": 0.884,
+     "check": false
+    },
+    {
+     "w": "ضم",
+     "start": 0.54,
+     "end": 0.76,
+     "p": 0.639,
+     "check": false
+    },
+    {
+     "w": "بالبيس",
+     "start": 0.76,
+     "end": 1.2,
+     "p": 0.63,
+     "check": false
+    },
+    {
+     "w": "بسكر",
+     "start": 1.2,
+     "end": 1.54,
+     "p": 0.533,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

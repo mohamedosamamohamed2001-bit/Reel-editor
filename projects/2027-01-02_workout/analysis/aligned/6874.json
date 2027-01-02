@@ -1,0 +1,120 @@
+{
+ "source": "analysis/lg/6874.words.json",
+ "reference": "ref/6874.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.5,
+   "words": [
+    {
+     "w": "كده",
+     "start": 0.0,
+     "end": 0.12,
+     "matched": true
+    },
+    {
+     "w": "بخلّص",
+     "start": 0.12,
+     "end": 0.44,
+     "matched": true
+    },
+    {
+     "w": "سيشن",
+     "start": 0.44,
+     "end": 0.68,
+     "matched": true
+    },
+    {
+     "w": "الـUpper",
+     "start": 0.68,
+     "end": 0.98,
+     "matched": true
+    },
+    {
+     "w": "بتاعتي،",
+     "start": 0.98,
+     "end": 1.38,
+     "matched": true
+    },
+    {
+     "w": "باقي",
+     "start": 1.38,
+     "end": 1.7,
+     "matched": true
+    },
+    {
+     "w": "6",
+     "start": 1.64,
+     "end": 1.76,
+     "matched": false
+    },
+    {
+     "w": "أيام",
+     "start": 1.7,
+     "end": 2.0,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 2.0,
+     "end": 2.1,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition،",
+     "start": 2.1,
+     "end": 2.68,
+     "matched": true
+    },
+    {
+     "w": "اعمل",
+     "start": 2.68,
+     "end": 3.2,
+     "matched": true
+    },
+    {
+     "w": "Follow",
+     "start": 3.2,
+     "end": 3.4,
+     "matched": true
+    },
+    {
+     "w": "واستنى",
+     "start": 3.4,
+     "end": 3.74,
+     "matched": true
+    },
+    {
+     "w": "التمرينات",
+     "start": 3.74,
+     "end": 4.2,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 4.2,
+     "end": 4.38,
+     "matched": true
+    },
+    {
+     "w": "جاية",
+     "start": 4.38,
+     "end": 4.5,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.12  بخلاص  ->  بخلّص",
+  "  0.44  سنوتي  ->  سيشن",
+  "  0.68  القبر  ->  الـUpper",
+  "  1.38  بقى  ->  باقي",
+  "   ---  (missing)  ->  6",
+  "  1.70  استيام  ->  أيام",
+  "  2.10  الكمبيوتشن  ->  الـCompetition،",
+  "  3.20  فولو  ->  Follow",
+  "  3.74  التنبيهات  ->  التمرينات",
+  "  4.38  جاي  ->  جاية"
+ ]
+}

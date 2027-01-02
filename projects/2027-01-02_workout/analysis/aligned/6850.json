@@ -1,0 +1,98 @@
+{
+ "source": "analysis/lg/6850.words.json",
+ "reference": "ref/6850.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 5.32,
+   "words": [
+    {
+     "w": "أهم",
+     "start": 0.0,
+     "end": 0.34,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 0.28,
+     "end": 0.4,
+     "matched": false
+    },
+    {
+     "w": "في",
+     "start": 0.34,
+     "end": 0.42,
+     "matched": true
+    },
+    {
+     "w": "التمرين",
+     "start": 0.42,
+     "end": 0.74,
+     "matched": true
+    },
+    {
+     "w": "لما",
+     "start": 0.74,
+     "end": 0.9,
+     "matched": true
+    },
+    {
+     "w": "تخلص،",
+     "start": 0.9,
+     "end": 1.42,
+     "matched": true
+    },
+    {
+     "w": "تاخدوا",
+     "start": 1.42,
+     "end": 1.96,
+     "matched": true
+    },
+    {
+     "w": "الوزن",
+     "start": 1.96,
+     "end": 2.26,
+     "matched": true
+    },
+    {
+     "w": "التقيل",
+     "start": 2.26,
+     "end": 2.54,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 2.54,
+     "end": 2.78,
+     "matched": true
+    },
+    {
+     "w": "وترجعوه",
+     "start": 2.78,
+     "end": 3.88,
+     "matched": true
+    },
+    {
+     "w": "مكانه،",
+     "start": 3.88,
+     "end": 4.3,
+     "matched": true
+    },
+    {
+     "w": "بص",
+     "start": 5.0,
+     "end": 5.32,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.10  شيء  ->  (part of أهم)",
+  "   ---  (missing)  ->  حاجة",
+  "  1.42  دخلوا  ->  تاخدوا",
+  "  2.26  الثاني  ->  التقيل",
+  "  2.78  وترجعوا  ->  وترجعوه",
+  "  3.88  مكانكم  ->  مكانه،"
+ ]
+}

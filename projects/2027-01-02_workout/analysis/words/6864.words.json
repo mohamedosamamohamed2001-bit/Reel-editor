@@ -1,0 +1,63 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.8,
+   "text": "وبعد كده بلعب تروي سيبس على الكيبل",
+   "words": [
+    {
+     "w": "وبعد",
+     "start": 0.0,
+     "end": 0.26,
+     "p": 0.678,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 0.26,
+     "end": 0.46,
+     "p": 0.631,
+     "check": false
+    },
+    {
+     "w": "بلعب",
+     "start": 0.46,
+     "end": 0.86,
+     "p": 0.645,
+     "check": false
+    },
+    {
+     "w": "تروي",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.578,
+     "check": false
+    },
+    {
+     "w": "سيبس",
+     "start": 1.08,
+     "end": 1.32,
+     "p": 0.731,
+     "check": false
+    },
+    {
+     "w": "على",
+     "start": 1.32,
+     "end": 1.46,
+     "p": 0.577,
+     "check": false
+    },
+    {
+     "w": "الكيبل",
+     "start": 1.46,
+     "end": 1.8,
+     "p": 0.808,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

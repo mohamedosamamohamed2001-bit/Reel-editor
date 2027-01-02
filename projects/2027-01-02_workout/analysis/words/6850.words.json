@@ -1,0 +1,126 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 1.72,
+   "text": "اما حاجة في التمنينا لما تخلص",
+   "words": [
+    {
+     "w": "اما",
+     "start": 0.0,
+     "end": 0.2,
+     "p": 0.657,
+     "check": false
+    },
+    {
+     "w": "حاجة",
+     "start": 0.2,
+     "end": 0.42,
+     "p": 0.639,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.42,
+     "end": 0.5,
+     "p": 0.733,
+     "check": false
+    },
+    {
+     "w": "التمنينا",
+     "start": 0.5,
+     "end": 0.86,
+     "p": 0.563,
+     "check": false
+    },
+    {
+     "w": "لما",
+     "start": 0.86,
+     "end": 1.0,
+     "p": 0.718,
+     "check": false
+    },
+    {
+     "w": "تخلص",
+     "start": 1.0,
+     "end": 1.72,
+     "p": 0.956,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 1.72,
+   "end": 3.0,
+   "text": "تخلو الوزن الثاق كده",
+   "words": [
+    {
+     "w": "تخلو",
+     "start": 1.72,
+     "end": 2.04,
+     "p": 0.582,
+     "check": false
+    },
+    {
+     "w": "الوزن",
+     "start": 2.04,
+     "end": 2.34,
+     "p": 0.924,
+     "check": false
+    },
+    {
+     "w": "الثاق",
+     "start": 2.34,
+     "end": 2.64,
+     "p": 0.473,
+     "check": true
+    },
+    {
+     "w": "كده",
+     "start": 2.64,
+     "end": 3.0,
+     "p": 0.779,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 3.52,
+   "end": 4.3,
+   "text": "تتجعو مكان",
+   "words": [
+    {
+     "w": "تتجعو",
+     "start": 3.52,
+     "end": 3.98,
+     "p": 0.517,
+     "check": false
+    },
+    {
+     "w": "مكان",
+     "start": 3.98,
+     "end": 4.3,
+     "p": 0.743,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 4.96,
+   "end": 5.6,
+   "text": "بص",
+   "words": [
+    {
+     "w": "بص",
+     "start": 4.96,
+     "end": 5.6,
+     "p": 0.515,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

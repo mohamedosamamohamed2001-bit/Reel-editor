@@ -1,0 +1,133 @@
+{
+ "source": "analysis/words/6848.words.json",
+ "reference": "ref/6848.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.06,
+   "words": [
+    {
+     "w": "هبدأ",
+     "start": 0.0,
+     "end": 0.4,
+     "matched": true
+    },
+    {
+     "w": "بالتسخين،",
+     "start": 0.4,
+     "end": 0.9,
+     "matched": true
+    },
+    {
+     "w": "أهم",
+     "start": 0.9,
+     "end": 1.14,
+     "matched": true
+    },
+    {
+     "w": "حاجة،",
+     "start": 1.14,
+     "end": 1.46,
+     "matched": true
+    },
+    {
+     "w": "وسخّن",
+     "start": 1.46,
+     "end": 1.9,
+     "matched": true
+    },
+    {
+     "w": "كويس",
+     "start": 1.9,
+     "end": 2.12,
+     "matched": true
+    },
+    {
+     "w": "جداً",
+     "start": 2.12,
+     "end": 2.38,
+     "matched": true
+    },
+    {
+     "w": "عشان",
+     "start": 2.38,
+     "end": 2.7,
+     "matched": true
+    },
+    {
+     "w": "هي",
+     "start": 2.7,
+     "end": 2.84,
+     "matched": true
+    },
+    {
+     "w": "الحاجة",
+     "start": 2.84,
+     "end": 3.18,
+     "matched": true
+    },
+    {
+     "w": "الوحيدة",
+     "start": 3.18,
+     "end": 3.5,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 3.5,
+     "end": 3.54,
+     "matched": true
+    },
+    {
+     "w": "هتمنعك",
+     "start": 3.54,
+     "end": 3.86,
+     "matched": true
+    },
+    {
+     "w": "من",
+     "start": 3.86,
+     "end": 3.98,
+     "matched": true
+    },
+    {
+     "w": "الإصابة",
+     "start": 3.98,
+     "end": 4.66,
+     "matched": true
+    },
+    {
+     "w": "وتخليك",
+     "start": 4.66,
+     "end": 5.06,
+     "matched": true
+    },
+    {
+     "w": "جاهز",
+     "start": 5.06,
+     "end": 5.36,
+     "matched": true
+    },
+    {
+     "w": "طول",
+     "start": 5.36,
+     "end": 5.62,
+     "matched": true
+    },
+    {
+     "w": "التمرين",
+     "start": 5.62,
+     "end": 6.06,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  1.46  و  ->  (start of next word)",
+  "  1.54  سحنه  ->  وسخّن",
+  "  2.70  بيه  ->  هي",
+  "  3.54  هتتمكن  ->  هتمنعك",
+  "  4.66  تخليك  ->  وتخليك"
+ ]
+}

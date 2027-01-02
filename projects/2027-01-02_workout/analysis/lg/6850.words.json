@@ -1,0 +1,119 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.78,
+   "text": "أهم شيء في التمرين لما تخلص، دخلوا الوزن الثاني كده",
+   "words": [
+    {
+     "w": "أهم",
+     "start": 0.0,
+     "end": 0.1,
+     "p": 0.663,
+     "check": false
+    },
+    {
+     "w": "شيء",
+     "start": 0.1,
+     "end": 0.34,
+     "p": 0.791,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 0.34,
+     "end": 0.42,
+     "p": 0.81,
+     "check": false
+    },
+    {
+     "w": "التمرين",
+     "start": 0.42,
+     "end": 0.74,
+     "p": 0.6,
+     "check": false
+    },
+    {
+     "w": "لما",
+     "start": 0.74,
+     "end": 0.9,
+     "p": 0.377,
+     "check": true
+    },
+    {
+     "w": "تخلص،",
+     "start": 0.9,
+     "end": 1.42,
+     "p": 0.72,
+     "check": false
+    },
+    {
+     "w": "دخلوا",
+     "start": 1.42,
+     "end": 1.96,
+     "p": 0.696,
+     "check": false
+    },
+    {
+     "w": "الوزن",
+     "start": 1.96,
+     "end": 2.26,
+     "p": 0.989,
+     "check": false
+    },
+    {
+     "w": "الثاني",
+     "start": 2.26,
+     "end": 2.54,
+     "p": 0.62,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 2.54,
+     "end": 2.78,
+     "p": 0.726,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 2.78,
+   "end": 4.3,
+   "text": "وترجعوا مكانكم",
+   "words": [
+    {
+     "w": "وترجعوا",
+     "start": 2.78,
+     "end": 3.88,
+     "p": 0.862,
+     "check": false
+    },
+    {
+     "w": "مكانكم",
+     "start": 3.88,
+     "end": 4.3,
+     "p": 0.63,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 5.0,
+   "end": 5.32,
+   "text": "بص",
+   "words": [
+    {
+     "w": "بص",
+     "start": 5.0,
+     "end": 5.32,
+     "p": 0.595,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

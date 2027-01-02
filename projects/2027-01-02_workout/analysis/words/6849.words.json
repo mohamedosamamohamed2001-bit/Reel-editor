@@ -1,0 +1,70 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.62,
+   "text": "أبدأ أول تعملين الكلان دمبل برس",
+   "words": [
+    {
+     "w": "أبدأ",
+     "start": 0.0,
+     "end": 0.44,
+     "p": 0.7,
+     "check": false
+    },
+    {
+     "w": "أول",
+     "start": 0.44,
+     "end": 0.64,
+     "p": 0.686,
+     "check": false
+    },
+    {
+     "w": "تعملين",
+     "start": 0.64,
+     "end": 1.12,
+     "p": 0.871,
+     "check": false
+    },
+    {
+     "w": "الكلان",
+     "start": 1.12,
+     "end": 1.54,
+     "p": 0.378,
+     "check": true
+    },
+    {
+     "w": "دمبل",
+     "start": 1.54,
+     "end": 1.9,
+     "p": 0.474,
+     "check": true
+    },
+    {
+     "w": "برس",
+     "start": 1.9,
+     "end": 2.62,
+     "p": 0.831,
+     "check": false
+    }
+   ]
+  },
+  {
+   "start": 2.62,
+   "end": 3.2,
+   "text": "أب",
+   "words": [
+    {
+     "w": "أب",
+     "start": 2.62,
+     "end": 3.2,
+     "p": 0.264,
+     "check": true
+    }
+   ]
+  }
+ ]
+}

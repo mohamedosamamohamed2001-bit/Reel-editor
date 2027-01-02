@@ -1,0 +1,84 @@
+{
+ "source": "analysis/lg/6844.words.json",
+ "reference": "ref/6844.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.6,
+   "words": [
+    {
+     "w": "أحلى",
+     "start": 0.0,
+     "end": 0.12,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 0.02,
+     "end": 0.26,
+     "matched": true
+    },
+    {
+     "w": "إنك",
+     "start": 0.26,
+     "end": 0.32,
+     "matched": true
+    },
+    {
+     "w": "تتمرن",
+     "start": 0.32,
+     "end": 0.88,
+     "matched": true
+    },
+    {
+     "w": "الصبح",
+     "start": 0.88,
+     "end": 1.26,
+     "matched": true
+    },
+    {
+     "w": "والجيم",
+     "start": 1.26,
+     "end": 1.62,
+     "matched": true
+    },
+    {
+     "w": "فاضي",
+     "start": 1.62,
+     "end": 2.6,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  ليس  ->  أحلى",
+  "  0.02  أفضل  ->  حاجة",
+  "  0.26  أن  ->  إنك",
+  "  0.88  الصباح  ->  الصبح",
+  "  1.98  هذا  ->  (part of فاضي)",
+  "  2.08  أول  ->  (part of فاضي)",
+  "  2.34  شيء  ->  (part of فاضي)",
+  "  2.60  بالفيديو  ->  (dropped)",
+  "  2.90  الكبير  ->  (dropped)",
+  "  3.18  من  ->  (dropped)",
+  "  3.62  iFIT  ->  (dropped)",
+  "  4.44  ويمكنك  ->  (dropped)",
+  "  4.90  أيضاً  ->  (dropped)",
+  "  5.10  تطلب  ->  (dropped)",
+  "  5.84  كل  ->  (dropped)",
+  "  6.02  ما  ->  (dropped)",
+  "  6.14  تريده  ->  (dropped)",
+  "  6.56  من  ->  (dropped)",
+  "  6.60  iFIT  ->  (dropped)",
+  "  7.06  وإستعمال  ->  (dropped)",
+  "  7.56  برومو  ->  (dropped)",
+  "  7.78  كود  ->  (dropped)",
+  "  8.02  أسامة  ->  (dropped)",
+  "  8.32  10  ->  (dropped)",
+  "  8.52  وتقود  ->  (dropped)",
+  "  9.20  خاص  ->  (dropped)",
+  "  9.40  من  ->  (dropped)",
+  "  9.50  إضافة  ->  (dropped)"
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "medium",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.38,
+   "text": "بعد كده باختم تنبرنتي باللشوك السق",
+   "words": [
+    {
+     "w": "بعد",
+     "start": 0.0,
+     "end": 0.34,
+     "p": 0.891,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 0.34,
+     "end": 0.52,
+     "p": 0.73,
+     "check": false
+    },
+    {
+     "w": "باختم",
+     "start": 0.52,
+     "end": 0.82,
+     "p": 0.758,
+     "check": false
+    },
+    {
+     "w": "تنبرنتي",
+     "start": 0.82,
+     "end": 1.52,
+     "p": 0.732,
+     "check": false
+    },
+    {
+     "w": "باللشوك",
+     "start": 1.52,
+     "end": 2.1,
+     "p": 0.708,
+     "check": false
+    },
+    {
+     "w": "السق",
+     "start": 2.1,
+     "end": 2.38,
+     "p": 0.413,
+     "check": true
+    }
+   ]
+  }
+ ]
+}

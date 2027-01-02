@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 6.06,
+   "text": "أبدأ بالتسخين أهم حاجة، وسخنك جيداً لكي تكون جاهزة للتمرين",
+   "words": [
+    {
+     "w": "أبدأ",
+     "start": 0.0,
+     "end": 0.32,
+     "p": 0.627,
+     "check": false
+    },
+    {
+     "w": "بالتسخين",
+     "start": 0.32,
+     "end": 0.78,
+     "p": 0.903,
+     "check": false
+    },
+    {
+     "w": "أهم",
+     "start": 0.78,
+     "end": 1.0,
+     "p": 0.523,
+     "check": false
+    },
+    {
+     "w": "حاجة،",
+     "start": 1.0,
+     "end": 1.4,
+     "p": 0.54,
+     "check": false
+    },
+    {
+     "w": "وسخنك",
+     "start": 1.4,
+     "end": 1.78,
+     "p": 0.409,
+     "check": true
+    },
+    {
+     "w": "جيداً",
+     "start": 1.78,
+     "end": 2.3,
+     "p": 0.699,
+     "check": false
+    },
+    {
+     "w": "لكي",
+     "start": 2.3,
+     "end": 2.56,
+     "p": 0.56,
+     "check": false
+    },
+    {
+     "w": "تكون",
+     "start": 2.56,
+     "end": 2.76,
+     "p": 0.543,
+     "check": false
+    },
+    {
+     "w": "جاهزة",
+     "start": 2.76,
+     "end": 3.44,
+     "p": 0.702,
+     "check": false
+    },
+    {
+     "w": "للتمرين",
+     "start": 3.44,
+     "end": 6.06,
+     "p": 0.646,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

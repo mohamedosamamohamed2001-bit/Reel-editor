@@ -1,0 +1,66 @@
+{
+ "source": "analysis/words/6852.words.json",
+ "reference": "ref/6852.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.78,
+   "words": [
+    {
+     "w": "بعد",
+     "start": 0.0,
+     "end": 0.2,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 0.2,
+     "end": 0.42,
+     "matched": true
+    },
+    {
+     "w": "تاني",
+     "start": 0.42,
+     "end": 0.66,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 0.66,
+     "end": 0.96,
+     "matched": true
+    },
+    {
+     "w": "بلعب",
+     "start": 0.96,
+     "end": 1.34,
+     "matched": true
+    },
+    {
+     "w": "Lat",
+     "start": 1.34,
+     "end": 1.8,
+     "matched": false
+    },
+    {
+     "w": "Pulldown",
+     "start": 1.8,
+     "end": 2.3,
+     "matched": true
+    },
+    {
+     "w": "Wide",
+     "start": 2.3,
+     "end": 2.78,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  1.34  لاتبول  ->  (dropped)",
+  "   ---  (missing)  ->  Lat",
+  "  1.80  دون  ->  Pulldown",
+  "  2.30  ويت  ->  Wide"
+ ]
+}

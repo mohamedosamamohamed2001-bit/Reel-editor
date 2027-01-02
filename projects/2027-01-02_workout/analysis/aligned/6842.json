@@ -1,0 +1,82 @@
+{
+ "source": "analysis/lg/6842.words.json",
+ "reference": "ref/6842.txt",
+ "segments": [
+  {
+   "start": 0.05,
+   "end": 3.57,
+   "words": [
+    {
+     "w": "عندي",
+     "start": 0.05,
+     "end": 0.61,
+     "matched": true
+    },
+    {
+     "w": "تمرين",
+     "start": 0.61,
+     "end": 1.27,
+     "matched": true
+    },
+    {
+     "w": "Upper،",
+     "start": 1.21,
+     "end": 1.33,
+     "matched": false
+    },
+    {
+     "w": "خلّيني",
+     "start": 1.27,
+     "end": 1.49,
+     "matched": true
+    },
+    {
+     "w": "أقولكم",
+     "start": 1.49,
+     "end": 1.65,
+     "matched": true
+    },
+    {
+     "w": "أنا",
+     "start": 1.65,
+     "end": 1.75,
+     "matched": true
+    },
+    {
+     "w": "بتمرن",
+     "start": 1.75,
+     "end": 2.21,
+     "matched": true
+    },
+    {
+     "w": "إيه،",
+     "start": 2.21,
+     "end": 2.33,
+     "matched": true
+    },
+    {
+     "w": "وأصورهالكم",
+     "start": 2.33,
+     "end": 3.03,
+     "matched": true
+    },
+    {
+     "w": "بالمرة",
+     "start": 3.03,
+     "end": 3.57,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.89  أبر،  ->  (part of تمرين)",
+  "   ---  (missing)  ->  Upper،",
+  "  1.27  خلاله  ->  خلّيني",
+  "  1.49  أقول  ->  أقولكم",
+  "  1.57  لكم  ->  (part of أقولكم)",
+  "  1.75  بأتمرن  ->  بتمرن",
+  "  2.33  وأصورها  ->  وأصورهالكم",
+  "  2.71  لكم  ->  (part of وأصورهالكم)"
+ ]
+}

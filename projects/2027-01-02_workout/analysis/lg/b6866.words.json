@@ -1,0 +1,49 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.16,
+   "text": "بعد كده بختم تمرينتي بالشوكز",
+   "words": [
+    {
+     "w": "بعد",
+     "start": 0.0,
+     "end": 0.2,
+     "p": 0.541,
+     "check": false
+    },
+    {
+     "w": "كده",
+     "start": 0.2,
+     "end": 0.48,
+     "p": 0.71,
+     "check": false
+    },
+    {
+     "w": "بختم",
+     "start": 0.48,
+     "end": 0.74,
+     "p": 0.766,
+     "check": false
+    },
+    {
+     "w": "تمرينتي",
+     "start": 0.74,
+     "end": 1.3,
+     "p": 0.611,
+     "check": false
+    },
+    {
+     "w": "بالشوكز",
+     "start": 1.3,
+     "end": 2.16,
+     "p": 0.789,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

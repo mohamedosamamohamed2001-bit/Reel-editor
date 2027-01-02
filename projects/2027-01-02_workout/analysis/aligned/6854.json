@@ -1,0 +1,181 @@
+{
+ "source": "analysis/words/6854.words.json",
+ "reference": "ref/6854.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 11.56,
+   "words": [
+    {
+     "w": "هلعب",
+     "start": 0.0,
+     "end": 0.4,
+     "matched": true
+    },
+    {
+     "w": "Lateral",
+     "start": 0.4,
+     "end": 0.76,
+     "matched": true
+    },
+    {
+     "w": "Raises",
+     "start": 0.76,
+     "end": 1.14,
+     "matched": true
+    },
+    {
+     "w": "مع",
+     "start": 1.14,
+     "end": 1.26,
+     "matched": true
+    },
+    {
+     "w": "Front",
+     "start": 1.26,
+     "end": 1.62,
+     "matched": true
+    },
+    {
+     "w": "Raises",
+     "start": 1.62,
+     "end": 1.86,
+     "matched": true
+    },
+    {
+     "w": "بالطريقة",
+     "start": 1.86,
+     "end": 2.22,
+     "matched": true
+    },
+    {
+     "w": "دي،",
+     "start": 2.22,
+     "end": 2.46,
+     "matched": true
+    },
+    {
+     "w": "فأعمل",
+     "start": 2.46,
+     "end": 2.84,
+     "matched": true
+    },
+    {
+     "w": "خمس",
+     "start": 2.84,
+     "end": 3.2,
+     "matched": true
+    },
+    {
+     "w": "عدات",
+     "start": 3.2,
+     "end": 3.54,
+     "matched": true
+    },
+    {
+     "w": "كده،",
+     "start": 3.54,
+     "end": 4.0,
+     "matched": true
+    },
+    {
+     "w": "بعد",
+     "start": 5.16,
+     "end": 5.38,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 5.38,
+     "end": 5.58,
+     "matched": true
+    },
+    {
+     "w": "خمس",
+     "start": 5.58,
+     "end": 5.88,
+     "matched": true
+    },
+    {
+     "w": "عدات",
+     "start": 5.88,
+     "end": 6.62,
+     "matched": true
+    },
+    {
+     "w": "Front،",
+     "start": 6.62,
+     "end": 7.54,
+     "matched": false
+    },
+    {
+     "w": "ببدأ",
+     "start": 7.54,
+     "end": 7.98,
+     "matched": true
+    },
+    {
+     "w": "من",
+     "start": 7.98,
+     "end": 8.14,
+     "matched": true
+    },
+    {
+     "w": "وزن",
+     "start": 8.14,
+     "end": 8.46,
+     "matched": true
+    },
+    {
+     "w": "التمانية",
+     "start": 8.46,
+     "end": 8.84,
+     "matched": true
+    },
+    {
+     "w": "وبنهي",
+     "start": 8.84,
+     "end": 9.18,
+     "matched": true
+    },
+    {
+     "w": "بالاتناشر،",
+     "start": 9.18,
+     "end": 10.06,
+     "matched": true
+    },
+    {
+     "w": "تعمل",
+     "start": 10.06,
+     "end": 10.56,
+     "matched": true
+    },
+    {
+     "w": "Pump",
+     "start": 10.56,
+     "end": 11.08,
+     "matched": false
+    },
+    {
+     "w": "حكاية",
+     "start": 11.08,
+     "end": 11.56,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  سألعب  ->  هلعب",
+  "  0.40  لاتر  ->  Lateral",
+  "  0.76  ريزز  ->  Raises",
+  "  1.26  فروند  ->  Front",
+  "  1.62  ريزز  ->  Raises",
+  "  6.62  فروند  ->  (dropped)",
+  "   ---  (missing)  ->  Front،",
+  "  8.84  وبانهي  ->  وبنهي",
+  "  9.18  بالتماشر  ->  بالاتناشر،",
+  " 10.56  بومب  ->  (dropped)",
+  "   ---  (missing)  ->  Pump"
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "source": "analysis/words/6859.words.json",
+ "reference": "ref/6859.txt",
+ "segments": [
+  {
+   "start": 0.24,
+   "end": 1.54,
+   "words": [
+    {
+     "w": "بلعب",
+     "start": 0.24,
+     "end": 0.76,
+     "matched": true
+    },
+    {
+     "w": "Dumbbell",
+     "start": 0.76,
+     "end": 1.011,
+     "matched": false
+    },
+    {
+     "w": "Biceps",
+     "start": 1.011,
+     "end": 1.2,
+     "matched": false
+    },
+    {
+     "w": "Curl",
+     "start": 1.2,
+     "end": 1.54,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  لكي  ->  (dropped)",
+  "  0.24  ألعب  ->  بلعب",
+  "  0.54  ضم  ->  (part of بلعب)",
+  "  0.76  بالبيس  ->  (dropped)",
+  "   ---  (missing)  ->  Dumbbell",
+  "   ---  (missing)  ->  Biceps",
+  "  1.20  بسكر  ->  Curl"
+ ]
+}

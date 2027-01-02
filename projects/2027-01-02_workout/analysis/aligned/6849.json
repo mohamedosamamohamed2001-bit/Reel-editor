@@ -1,0 +1,56 @@
+{
+ "source": "analysis/words/6849.words.json",
+ "reference": "ref/6849.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.62,
+   "words": [
+    {
+     "w": "أبدأ",
+     "start": 0.0,
+     "end": 0.44,
+     "matched": true
+    },
+    {
+     "w": "أول",
+     "start": 0.44,
+     "end": 0.64,
+     "matched": true
+    },
+    {
+     "w": "تمرين",
+     "start": 0.64,
+     "end": 1.12,
+     "matched": true
+    },
+    {
+     "w": "Incline",
+     "start": 1.12,
+     "end": 1.54,
+     "matched": true
+    },
+    {
+     "w": "Dumbbell",
+     "start": 1.54,
+     "end": 1.9,
+     "matched": false
+    },
+    {
+     "w": "Press",
+     "start": 1.9,
+     "end": 2.62,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.64  تعملين  ->  تمرين",
+  "  1.12  الكلان  ->  Incline",
+  "  1.54  دمبل  ->  (dropped)",
+  "   ---  (missing)  ->  Dumbbell",
+  "  1.90  برس  ->  Press",
+  "  2.62  أب  ->  (dropped)"
+ ]
+}

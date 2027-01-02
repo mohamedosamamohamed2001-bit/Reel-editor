@@ -1,0 +1,46 @@
+{
+ "source": "analysis/lg/b6866.words.json",
+ "reference": "ref/b6866.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.16,
+   "words": [
+    {
+     "w": "بعد",
+     "start": 0.0,
+     "end": 0.2,
+     "matched": true
+    },
+    {
+     "w": "كده",
+     "start": 0.2,
+     "end": 0.48,
+     "matched": true
+    },
+    {
+     "w": "بختم",
+     "start": 0.48,
+     "end": 0.74,
+     "matched": true
+    },
+    {
+     "w": "تمريني",
+     "start": 0.74,
+     "end": 1.3,
+     "matched": true
+    },
+    {
+     "w": "بالـShrugs",
+     "start": 1.3,
+     "end": 2.16,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.74  تمرينتي  ->  تمريني",
+  "  1.30  بالشوكز  ->  بالـShrugs"
+ ]
+}

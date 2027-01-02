@@ -1,0 +1,46 @@
+<!doctype html>
+<!-- OSM "session complete" recap card (Coach Osama 2027-01-02, projects/2027-01-02_workout). 1080x1920, every pixel from t.
+     The exercises tick off one by one as a training log, then the session stamp lands. Only what is in his footage.
+     ?dur=3.2  Night, white, Core Blue; Barlow / Inter. Text above y=1420 (captions/end card lower). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+@font-face { font-family: Barlow; src: url('/osm/fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0A0F16; }
+#root { position: absolute; inset: 0; } .abs { position: absolute; } svg { position: absolute; left: 0; top: 0; }
+.en { font-family: Inter; } .num { font-family: Barlow; font-weight: 700; }
+</style></head><body><div id="root"></div>
+<script type="module">
+import { seg, spring, clamp01 } from "/osm/motion-core.js";
+const BLUE = "#56A0FB", WHITE = "#FFFFFF", MUTED = "#8C98AA", LINE = "#263244", SURF = "#141B26", NIGHT = "#0A0F16";
+const DUR = Number(new URLSearchParams(location.search).get("dur") || 3.2);
+window.meta = { dur: DUR, size: [1080, 1920] };
+const root = document.getElementById("root");
+const el = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; };
+const add = (n) => (root.appendChild(n), n);
+const S = (n, st) => { for (const k in st) n.style[k] = st[k]; };
+const sp = (t, t0, f = 2.8) => spring(t - t0, { freq: f });
+const eOut = (x) => 1 - (1 - x) ** 3;
+add(el(`<div class="abs" style="inset:0"><svg width="1080" height="1920">${Array.from({ length: 13 }, (_, i) => `<line x1="${i * 90}" y1="0" x2="${i * 90}" y2="1920" stroke="${LINE}" opacity=".35"/>`).join("")}${Array.from({ length: 22 }, (_, i) => `<line x1="0" y1="${i * 90}" x2="1080" y2="${i * 90}" stroke="${LINE}" opacity=".35"/>`).join("")}</svg></div>`));
+const eb = add(el(`<div class="abs en" style="left:80px;top:200px;font-weight:800;font-size:30px;letter-spacing:.22em;color:${BLUE}">UPPER SESSION · 6 DAYS OUT</div>`));
+const bar = add(el(`<div class="abs" style="left:80px;top:256px;height:6px;width:0;background:${BLUE}"></div>`));
+const head = add(el(`<div class="abs num" style="left:76px;top:290px;font-size:150px;line-height:1;color:${WHITE}">SESSION <span style="color:${BLUE}">LOG</span></div>`));
+const ex = ["WARM-UP", "INCLINE DUMBBELL PRESS", "LAT PULLDOWN WIDE", "LATERAL + FRONT RAISES", "DUMBBELL BICEPS CURL", "TRICEPS · CABLE", "SHRUGS"];
+const rows = ex.map((s, i) => add(el(`<div class="abs" style="left:80px;top:${500 + i * 112}px;width:920px;height:92px;border-radius:20px;background:${SURF};border:2px solid ${LINE};display:flex;align-items:center">
+  <span class="num" style="width:110px;padding-left:28px;font-size:48px;color:${MUTED}">${String(i + 1).padStart(2, "0")}</span>
+  <span class="en" style="flex:1;font-weight:800;font-size:36px;letter-spacing:.04em;color:${WHITE}">${s}</span>
+  <span data-c style="width:56px;height:56px;margin-right:22px;border-radius:28px;background:${BLUE};display:flex;align-items:center;justify-content:center;transform:scale(0)">
+    <svg width="56" height="56" style="position:static"><path d="M16 29 L25 38 L41 20" stroke="${NIGHT}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>`)));
+const stamp = add(el(`<div class="abs num" style="left:0;width:1080px;top:1300px;text-align:center;font-size:120px;color:${BLUE};letter-spacing:.02em">DONE.</div>`));
+
+window.seek = (t) => {
+  const p = sp(t, 0); S(eb, { opacity: clamp01(t * 6), transform: `translateY(${(1 - p) * 40}px)` }); S(bar, { width: `${170 * seg(t, 0.05, 0.5, eOut)}px` });
+  S(head, { opacity: clamp01(t * 6), transform: `translateY(${(1 - sp(t, 0.05)) * 60}px)` });
+  rows.forEach((r, i) => { const t0 = 0.3 + i * 0.2, q = sp(t, t0, 3); S(r, { opacity: clamp01((t - t0) * 7), transform: `translateX(${(1 - q) * -80}px)` });
+    const c = r.querySelector("[data-c]"), k = sp(t, t0 + 0.22, 3.4); S(c, { transform: `scale(${t > t0 + 0.22 ? k : 0})` });
+    S(r, { borderColor: t > t0 + 0.3 ? BLUE : LINE }); });
+  const k = sp(t, 2.0, 3); S(stamp, { opacity: clamp01((t - 2.0) * 8), transform: `scale(${1.6 - 0.6 * k})` });
+  root.style.transformOrigin = "50% 40%"; root.style.transform = `scale(${1 + 0.05 * seg(t, 0, DUR, (x) => x)})`;
+};
+window.ready = document.fonts.ready;
+</script></body></html>
