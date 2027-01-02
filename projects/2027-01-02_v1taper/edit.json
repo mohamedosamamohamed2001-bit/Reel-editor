@@ -285,8 +285,8 @@
   {
    "type": "stepBadge",
    "at": 15.4,
-   "dur": 1.2,
-   "mark": "-1",
+   "dur": 0.5,
+   "mark": "◆",
    "label": "DAY BEFORE",
    "top": 0.62,
    "side": "left",
@@ -295,12 +295,12 @@
   },
   {
    "type": "checklist",
-   "at": 15.7,
-   "dur": 1.9333,
+   "at": 15.9333,
+   "dur": 1.7333,
    "top": 0.58,
    "items": [
     {
-     "at": 0.2333,
+     "at": 0.0333,
      "text": "BODY STAYS USED TO IT"
     }
    ]
@@ -617,19 +617,19 @@
     "gain_db": -18
    },
    {
-    "at": 15.92,
+    "at": 15.8,
+    "sound": "whoosh_out",
+    "gain_db": -24
+   },
+   {
+    "at": 15.96,
     "sound": "key",
     "gain_db": -17
    },
    {
-    "at": 15.97,
+    "at": 16.01,
     "sound": "click",
     "gain_db": -20
-   },
-   {
-    "at": 16.5,
-    "sound": "whoosh_out",
-    "gain_db": -24
    },
    {
     "at": 17.6333,

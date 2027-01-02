@@ -274,8 +274,8 @@ def v1():
     R.cues += [cue(L, "whip", -15), cue(L + 0.60, "whoosh_in", -15)]
     R.cues += [cue(L + 0.60 + 0.45 + i * 0.16, "blip", -21) for i in range(6)] + [cue(L + 0.60 + 1.55, "stack", -17),
                cue(L + 0.60 + 1.8, "key", -19), cue(L + 0.60 + 2.3, "click", -19), cue(L + 4.40, "whip", -15)]
-    R.badge(L + 6.10, 1.20, "-1", "DAY BEFORE", sub="STILL TRAINING", top=0.62, side="left")
-    R.checklist(L + 6.40, 1.94, [(L + 6.62, "BODY STAYS USED TO IT")], top=0.58)
+    R.badge(L + 6.10, 0.50, "◆", "DAY BEFORE", sub="STILL TRAINING", top=0.62, side="left")
+    R.checklist(L + 6.62, 1.72, [(L + 6.66, "BODY STAYS USED TO IT")], top=0.58)
     # 6822: what you built in a week won't go in the rest week; push before the race and the fatigue stays (explainer)
     L = R.talk("6822", 0.0, 8.75, shots=[
         (2.02, dict(zoom=1.22, fy=0.28, tin={"type": "whip", "dir": "left"})),         # "اللي انت بنيته في أسبوع"
@@ -336,7 +336,7 @@ def v2():
     ])
     R.cues.append(cue(L, "whoosh_in", -16))
     R.title(L + 0.30, 1.30, ["BUT ONE THING", "CHANGES"], top=0.62, size=110, motion="smooth", accent_last=True)
-    R.badge(L + 1.64, 0.76, "-1", "THE DAY BEFORE", top=0.62, side="left")
+    R.badge(L + 1.64, 0.76, "◆", "THE DAY BEFORE", top=0.62, side="left")
     # 6815: carbs up the night before (explainer), then avoid heavy / fibre / fat
     L = R.talk("6815", 0.0, 10.0, shots=[
         (0.60, dict(zoom=1.30, fy=0.30, tin={"type": "whip", "dir": "right"})),         # "ومن قبلها لازم"
@@ -347,7 +347,7 @@ def v2():
     R.cues += [cue(L, "whip", -15), cue(L + 0.60, "whoosh_in", -15), cue(L + 0.60 + 0.3, "accent", -19)]
     R.cues += [cue(L + 0.60 + x, "blip", -18) for x in (1.3, 1.76, 2.16)] + [cue(L + 0.60 + x + 0.1, "click", -21) for x in (1.3, 1.76, 2.16)]
     R.cues.append(cue(L + 4.90, "whip", -15))
-    R.badge(L + 4.90, 0.84, "✕", "AVOID", top=0.62, side="left")
+    R.badge(L + 4.90, 0.84, "!", "AVOID", top=0.62, side="left")
     R.icons(L + 5.74, 0.90, [{"icon": "Beef", "label": "HEAVY FOOD", "mark": "x"}], top=0.60)
     R.icons(L + 6.66, 0.70, [{"icon": "Salad", "label": "FIBRE", "mark": "x"}], top=0.60)
     R.icons(L + 7.40, 0.74, [{"icon": "Droplet", "label": "FAT", "mark": "x"}], top=0.60)

@@ -51,6 +51,10 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
 - His iPhone HLG/BT.2020 footage is delivered in ITS OWN format: `tools/hdr_master.py projects/<p>` after the normal render
   (plates carry his HLG values untouched, graphics converted INTO HLG at npl 325, HEVC 10-bit hvc1, master audio copied).
   Vlogs: `projects/_vlog/vlog.py` original master (same principle). The SDR render is only the working/QA copy.
+- 2027-01-02 (Coach Osama, repeated, angry that colours were changed): "عايزه ثابت كده دايما متغيرش الوان الفيديو الأصلي نهائي ولو
+  طلبت منك بعد كده اكد عليا الاول اغير اللون ولا لا". **Even if he later asks for a colour change, CONFIRM with him first
+  ("are you sure you want the colour changed?") before touching it.** Every delivery: measure source vs master pixels and report it.
+  Anything he will look at (previews, contact sheets, covers) must not show tone-mapped colours as "the video".
 - This supersedes `docs/COLOR_GRADING.md` / the `plates.grade: "auto"` default and the NATIVE conversion for deliveries.
   Only graphics, covers and brand cards are ours to colour.
 
