@@ -1,0 +1,98 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.18,
+   "text": "مكمل جديد، أكل جديد، أي حاجة جديدة ممكن تبوز معدتك اليوم ده",
+   "words": [
+    {
+     "w": "مكمل",
+     "start": 0.0,
+     "end": 0.5,
+     "p": 0.759,
+     "check": false
+    },
+    {
+     "w": "جديد،",
+     "start": 0.5,
+     "end": 0.86,
+     "p": 0.745,
+     "check": false
+    },
+    {
+     "w": "أكل",
+     "start": 0.86,
+     "end": 1.08,
+     "p": 0.885,
+     "check": false
+    },
+    {
+     "w": "جديد،",
+     "start": 1.08,
+     "end": 1.52,
+     "p": 0.881,
+     "check": false
+    },
+    {
+     "w": "أي",
+     "start": 1.52,
+     "end": 1.72,
+     "p": 0.87,
+     "check": false
+    },
+    {
+     "w": "حاجة",
+     "start": 1.72,
+     "end": 2.16,
+     "p": 0.692,
+     "check": false
+    },
+    {
+     "w": "جديدة",
+     "start": 2.16,
+     "end": 2.48,
+     "p": 0.976,
+     "check": false
+    },
+    {
+     "w": "ممكن",
+     "start": 2.48,
+     "end": 2.72,
+     "p": 0.652,
+     "check": false
+    },
+    {
+     "w": "تبوز",
+     "start": 2.72,
+     "end": 3.1,
+     "p": 0.752,
+     "check": false
+    },
+    {
+     "w": "معدتك",
+     "start": 3.1,
+     "end": 3.58,
+     "p": 0.972,
+     "check": false
+    },
+    {
+     "w": "اليوم",
+     "start": 3.58,
+     "end": 4.0,
+     "p": 0.989,
+     "check": false
+    },
+    {
+     "w": "ده",
+     "start": 4.0,
+     "end": 4.18,
+     "p": 0.884,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

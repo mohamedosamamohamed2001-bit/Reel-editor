@@ -1,0 +1,77 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 2.2,
+   "text": "ولكن هناك شيء يجب أن يتغير في اليوم القادم",
+   "words": [
+    {
+     "w": "ولكن",
+     "start": 0.0,
+     "end": 0.08,
+     "p": 0.675,
+     "check": false
+    },
+    {
+     "w": "هناك",
+     "start": 0.08,
+     "end": 0.32,
+     "p": 0.858,
+     "check": false
+    },
+    {
+     "w": "شيء",
+     "start": 0.32,
+     "end": 0.54,
+     "p": 0.784,
+     "check": false
+    },
+    {
+     "w": "يجب",
+     "start": 0.54,
+     "end": 1.16,
+     "p": 0.91,
+     "check": false
+    },
+    {
+     "w": "أن",
+     "start": 1.16,
+     "end": 1.22,
+     "p": 0.612,
+     "check": false
+    },
+    {
+     "w": "يتغير",
+     "start": 1.22,
+     "end": 1.52,
+     "p": 0.764,
+     "check": false
+    },
+    {
+     "w": "في",
+     "start": 1.52,
+     "end": 1.64,
+     "p": 0.265,
+     "check": true
+    },
+    {
+     "w": "اليوم",
+     "start": 1.64,
+     "end": 1.84,
+     "p": 0.717,
+     "check": false
+    },
+    {
+     "w": "القادم",
+     "start": 1.84,
+     "end": 2.2,
+     "p": 0.699,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

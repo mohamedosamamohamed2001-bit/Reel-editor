@@ -1,0 +1,162 @@
+{
+ "source": "analysis/words/IMG_6814.words.json",
+ "reference": "ref/6814.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 7.62,
+   "words": [
+    {
+     "w": "واليوم",
+     "start": 0.0,
+     "end": 0.3,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 0.3,
+     "end": 0.44,
+     "matched": true
+    },
+    {
+     "w": "فيه",
+     "start": 0.44,
+     "end": 0.52,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition،",
+     "start": 0.52,
+     "end": 1.06,
+     "matched": true
+    },
+    {
+     "w": "قبل",
+     "start": 1.06,
+     "end": 1.28,
+     "matched": true
+    },
+    {
+     "w": "ما",
+     "start": 1.28,
+     "end": 1.36,
+     "matched": true
+    },
+    {
+     "w": "تلعب",
+     "start": 1.36,
+     "end": 1.66,
+     "matched": true
+    },
+    {
+     "w": "بتلات",
+     "start": 1.66,
+     "end": 1.98,
+     "matched": true
+    },
+    {
+     "w": "ساعات،",
+     "start": 1.98,
+     "end": 2.28,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 2.28,
+     "end": 2.46,
+     "matched": true
+    },
+    {
+     "w": "تاكل",
+     "start": 2.46,
+     "end": 2.74,
+     "matched": true
+    },
+    {
+     "w": "وجبة",
+     "start": 2.74,
+     "end": 3.04,
+     "matched": true
+    },
+    {
+     "w": "فيها",
+     "start": 3.04,
+     "end": 3.18,
+     "matched": true
+    },
+    {
+     "w": "بروتين",
+     "start": 3.18,
+     "end": 3.58,
+     "matched": true
+    },
+    {
+     "w": "وكارب،",
+     "start": 3.58,
+     "end": 4.0,
+     "matched": true
+    },
+    {
+     "w": "طبعاً",
+     "start": 4.0,
+     "end": 4.58,
+     "matched": true
+    },
+    {
+     "w": "الكارب",
+     "start": 4.58,
+     "end": 4.88,
+     "matched": true
+    },
+    {
+     "w": "يكون",
+     "start": 4.88,
+     "end": 5.06,
+     "matched": true
+    },
+    {
+     "w": "زيادة",
+     "start": 5.06,
+     "end": 5.42,
+     "matched": true
+    },
+    {
+     "w": "شوية.",
+     "start": 5.42,
+     "end": 5.76,
+     "matched": true
+    },
+    {
+     "w": "وبالتوفيق",
+     "start": 5.76,
+     "end": 6.62,
+     "matched": true
+    },
+    {
+     "w": "للجميع",
+     "start": 6.62,
+     "end": 7.0,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 7.0,
+     "end": 7.06,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition",
+     "start": 7.06,
+     "end": 7.62,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.52  الكومبتيشن  ->  الـCompetition،",
+  "  1.66  بثلاث  ->  بتلات",
+  "  6.62  الجميع  ->  للجميع",
+  "  7.06  الكومبتيشن  ->  الـCompetition"
+ ]
+}

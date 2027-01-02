@@ -1,0 +1,155 @@
+{
+ "source": "analysis/words/IMG_6820.words.json",
+ "reference": "ref/6820.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.34,
+   "words": [
+    {
+     "w": "يعني",
+     "start": 0.0,
+     "end": 0.24,
+     "matched": true
+    },
+    {
+     "w": "مثلاً",
+     "start": 0.24,
+     "end": 0.64,
+     "matched": true
+    },
+    {
+     "w": "بقلل",
+     "start": 0.64,
+     "end": 1.02,
+     "matched": true
+    },
+    {
+     "w": "عدد",
+     "start": 1.02,
+     "end": 1.42,
+     "matched": true
+    },
+    {
+     "w": "الـSets",
+     "start": 1.42,
+     "end": 1.88,
+     "matched": true
+    },
+    {
+     "w": "والمسافة",
+     "start": 1.88,
+     "end": 2.58,
+     "matched": true
+    },
+    {
+     "w": "تقريباً",
+     "start": 2.58,
+     "end": 2.88,
+     "matched": true
+    },
+    {
+     "w": "بقللها",
+     "start": 2.88,
+     "end": 3.18,
+     "matched": true
+    },
+    {
+     "w": "للنص،",
+     "start": 3.18,
+     "end": 3.6,
+     "matched": true
+    },
+    {
+     "w": "لكن",
+     "start": 3.6,
+     "end": 3.8,
+     "matched": true
+    },
+    {
+     "w": "بفضل",
+     "start": 3.8,
+     "end": 4.2,
+     "matched": true
+    },
+    {
+     "w": "أتمرن",
+     "start": 4.2,
+     "end": 4.7,
+     "matched": true
+    },
+    {
+     "w": "لغاية",
+     "start": 4.7,
+     "end": 4.98,
+     "matched": true
+    },
+    {
+     "w": "قبل",
+     "start": 4.98,
+     "end": 5.18,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition",
+     "start": 5.18,
+     "end": 5.68,
+     "matched": true
+    },
+    {
+     "w": "تقريباً",
+     "start": 5.68,
+     "end": 6.1,
+     "matched": true
+    },
+    {
+     "w": "بيوم،",
+     "start": 6.1,
+     "end": 6.36,
+     "matched": true
+    },
+    {
+     "w": "عشان",
+     "start": 6.36,
+     "end": 6.62,
+     "matched": true
+    },
+    {
+     "w": "جسمي",
+     "start": 6.62,
+     "end": 7.0,
+     "matched": true
+    },
+    {
+     "w": "يفضل",
+     "start": 7.0,
+     "end": 7.3,
+     "matched": true
+    },
+    {
+     "w": "متعود",
+     "start": 7.3,
+     "end": 7.7,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 7.7,
+     "end": 7.84,
+     "matched": true
+    },
+    {
+     "w": "التمرين",
+     "start": 7.84,
+     "end": 8.34,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  1.42  الستس  ->  الـSets",
+  "  3.18  لنصف  ->  للنص،",
+  "  5.18  الكمبيوتشن  ->  الـCompetition"
+ ]
+}

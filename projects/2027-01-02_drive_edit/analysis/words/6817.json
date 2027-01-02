@@ -1,0 +1,87 @@
+{
+ "source": "analysis/words/IMG_6817.words.json",
+ "reference": "ref/6817.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.18,
+   "words": [
+    {
+     "w": "مكمل",
+     "start": 0.0,
+     "end": 0.5,
+     "matched": true
+    },
+    {
+     "w": "جديد،",
+     "start": 0.5,
+     "end": 0.86,
+     "matched": true
+    },
+    {
+     "w": "أكل",
+     "start": 0.86,
+     "end": 1.08,
+     "matched": true
+    },
+    {
+     "w": "جديد،",
+     "start": 1.08,
+     "end": 1.52,
+     "matched": true
+    },
+    {
+     "w": "أي",
+     "start": 1.52,
+     "end": 1.72,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 1.72,
+     "end": 2.16,
+     "matched": true
+    },
+    {
+     "w": "جديدة",
+     "start": 2.16,
+     "end": 2.48,
+     "matched": true
+    },
+    {
+     "w": "ممكن",
+     "start": 2.48,
+     "end": 2.72,
+     "matched": true
+    },
+    {
+     "w": "تبوظ",
+     "start": 2.72,
+     "end": 3.1,
+     "matched": true
+    },
+    {
+     "w": "معدتك",
+     "start": 3.1,
+     "end": 3.58,
+     "matched": true
+    },
+    {
+     "w": "اليوم",
+     "start": 3.58,
+     "end": 4.0,
+     "matched": true
+    },
+    {
+     "w": "ده",
+     "start": 4.0,
+     "end": 4.18,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  2.72  تبوز  ->  تبوظ"
+ ]
+}

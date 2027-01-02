@@ -1,0 +1,210 @@
+{
+ "source": "analysis/words/IMG_6815.words.json",
+ "reference": "ref/6815.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 9.84,
+   "words": [
+    {
+     "w": "ومن",
+     "start": 0.0,
+     "end": 0.12,
+     "matched": true
+    },
+    {
+     "w": "قبلها",
+     "start": 0.08,
+     "end": 0.66,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 0.66,
+     "end": 0.68,
+     "matched": true
+    },
+    {
+     "w": "تزود",
+     "start": 0.68,
+     "end": 0.92,
+     "matched": true
+    },
+    {
+     "w": "كربوهيدرات،",
+     "start": 0.92,
+     "end": 1.58,
+     "matched": true
+    },
+    {
+     "w": "سواء",
+     "start": 1.58,
+     "end": 1.96,
+     "matched": true
+    },
+    {
+     "w": "رز",
+     "start": 1.96,
+     "end": 2.3,
+     "matched": true
+    },
+    {
+     "w": "أو",
+     "start": 2.3,
+     "end": 2.42,
+     "matched": true
+    },
+    {
+     "w": "مكرونة",
+     "start": 2.42,
+     "end": 2.74,
+     "matched": true
+    },
+    {
+     "w": "أو",
+     "start": 2.74,
+     "end": 2.82,
+     "matched": true
+    },
+    {
+     "w": "بطاطس،",
+     "start": 2.82,
+     "end": 3.22,
+     "matched": true
+    },
+    {
+     "w": "أي",
+     "start": 3.22,
+     "end": 3.74,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 3.74,
+     "end": 3.84,
+     "matched": true
+    },
+    {
+     "w": "معدتك",
+     "start": 3.84,
+     "end": 4.06,
+     "matched": true
+    },
+    {
+     "w": "متعودة",
+     "start": 4.06,
+     "end": 4.44,
+     "matched": true
+    },
+    {
+     "w": "عليها،",
+     "start": 4.44,
+     "end": 4.86,
+     "matched": true
+    },
+    {
+     "w": "وابعد",
+     "start": 4.86,
+     "end": 5.6,
+     "matched": true
+    },
+    {
+     "w": "عن",
+     "start": 5.6,
+     "end": 5.74,
+     "matched": true
+    },
+    {
+     "w": "الأكلات",
+     "start": 5.74,
+     "end": 6.26,
+     "matched": true
+    },
+    {
+     "w": "التقيلة",
+     "start": 6.26,
+     "end": 6.66,
+     "matched": true
+    },
+    {
+     "w": "والأكلات",
+     "start": 6.66,
+     "end": 7.08,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 7.08,
+     "end": 7.3,
+     "matched": true
+    },
+    {
+     "w": "فيها",
+     "start": 7.3,
+     "end": 7.4,
+     "matched": true
+    },
+    {
+     "w": "ألياف",
+     "start": 7.4,
+     "end": 7.7,
+     "matched": true
+    },
+    {
+     "w": "ودهون،",
+     "start": 7.7,
+     "end": 8.16,
+     "matched": true
+    },
+    {
+     "w": "عشان",
+     "start": 8.16,
+     "end": 8.44,
+     "matched": true
+    },
+    {
+     "w": "معدتك",
+     "start": 8.44,
+     "end": 8.8,
+     "matched": true
+    },
+    {
+     "w": "دايماً",
+     "start": 8.8,
+     "end": 9.12,
+     "matched": true
+    },
+    {
+     "w": "تفضل",
+     "start": 9.12,
+     "end": 9.38,
+     "matched": true
+    },
+    {
+     "w": "مرتاحة",
+     "start": 9.38,
+     "end": 9.84,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.08  قبل  ->  قبلها",
+  "  0.36  يجب  ->  (part of قبلها)",
+  "  0.66  أن  ->  لازم",
+  "  0.92  كربوهايدليد  ->  كربوهيدرات،",
+  "  2.42  مكرون  ->  مكرونة",
+  "  3.38  شيء  ->  (part of أي)",
+  "  3.74  يجب  ->  حاجة",
+  "  3.84  أن  ->  (part of حاجة)",
+  "  3.84  يكون  ->  (dropped)",
+  "  3.84  معددك  ->  معدتك",
+  "  4.06  متعود  ->  متعودة",
+  "  6.26  الثقيلة  ->  التقيلة",
+  "  7.70  والدهون  ->  ودهون،",
+  "  8.44  معددك  ->  معدتك",
+  "  9.12  تبقى  ->  تفضل",
+  "  9.38  مرتاح  ->  مرتاحة"
+ ]
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<!-- OSM race-prep explainer scenes (Coach Osama 2027-01-02, projects/2027-01-02_drive_edit). 1080x1920, every pixel from t (window.seek).
+     ?scene=taper|fatigue|daybefore|minus3   Content = only what he says in the takes:
+       taper:     fewer sets, distance about half, keeps training until about a day before (6820)
+       fatigue:   what you built in a week won't go in the rest week; push before the race and the fatigue stays (6804)
+       daybefore: more carbs (rice / pasta / potatoes, food your stomach knows); avoid heavy, fibre, fat (6815)
+       minus3:    3 h before: a meal with protein + carbs, a bit more carb (6814)
+     Night, white, Core Blue only; Barlow / Inter / IBM Plex Sans Arabic. Text stays above y=1420 (his captions sit lower). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Inter; src: url('/osm/fonts/Inter[opsz,wght].ttf'); font-weight: 100 900; }
+@font-face { font-family: Plex; src: url('/osm/fonts/IBMPlexSansArabic-Bold.ttf'); font-weight: 700; }
+@font-face { font-family: Barlow; src: url('/osm/fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0A0F16; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.ar { font-family: Plex; font-weight: 700; direction: rtl; }
+.en { font-family: Inter; }
+.num { font-family: Barlow; font-weight: 700; }
+#root { position: absolute; inset: 0; }
+.abs { position: absolute; }
+</style></head>
+<body><div id="root"></div>
+<script type="module">
+import { seg, spring, clamp01 } from "/osm/motion-core.js";
+const BLUE = "#56A0FB", WHITE = "#FFFFFF", TXT = "#E5EBF1", MUTED = "#8C98AA", LINE = "#263244", SURF = "#141B26", RAISED = "#1C2634", NIGHT = "#0A0F16", DIM = "#2F5684";
+const scene = new URLSearchParams(location.search).get("scene") || "taper";
+const DUR = { taper: 3.8, fatigue: 4.7, daybefore: 4.3, minus3: 4.7 }[scene];
+window.meta = { dur: DUR, size: [1080, 1920], scene };
+const root = document.getElementById("root");
+const el = (html) => { const d = document.createElement("div"); d.innerHTML = html.trim(); return d.firstElementChild; };
+const add = (node) => (root.appendChild(node), node);
+const S = (n, st) => { for (const k in st) n.style[k] = st[k]; };
+const sp = (t, t0, f = 2.6) => spring(t - t0, { freq: f });
+const inUp = (n, t, t0, dy = 60, f = 2.6) => { const p = sp(t, t0, f); S(n, { opacity: clamp01((t - t0) * 6), transform: `translateY(${(1 - p) * dy}px)` }); return p; };
+const pop = (n, t, t0, f = 3) => { const p = sp(t, t0, f); S(n, { opacity: clamp01((t - t0) * 8), transform: `scale(${0.6 + 0.4 * p})` }); return p; };
+const eOut = (x) => 1 - (1 - x) ** 3;
+const SVG = (w, h, inner) => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+// hairline grid (the OSM cover / science-scene background)
+add(el(`<div class="abs" style="inset:0">${SVG(1080, 1920, Array.from({ length: 13 }, (_, i) => `<line x1="${i * 90}" y1="0" x2="${i * 90}" y2="1920" stroke="${LINE}" stroke-width="1" opacity=".35"/>`).join("") +
+  Array.from({ length: 22 }, (_, i) => `<line x1="0" y1="${i * 90}" x2="1080" y2="${i * 90}" stroke="${LINE}" stroke-width="1" opacity=".35"/>`).join(""))}</div>`));
+const eyebrow = (txt) => add(el(`<div class="abs en" style="left:80px;top:230px;font-weight:800;font-size:30px;letter-spacing:.22em;color:${BLUE}">${txt}</div>`));
+const hline = add(el(`<div class="abs" style="left:80px;top:286px;height:6px;width:0;background:${BLUE}"></div>`));
+const LTR = (s) => `<span dir="ltr" style="unicode-bidi:isolate">${s}</span>`;
+let seek;
+
+if (scene === "taper") {
+  const eb = eyebrow("RACE WEEK · TAPER");
+  const h = add(el(`<div class="abs num" style="left:80px;top:320px;font-size:200px;line-height:1;color:${WHITE}"><span id="n" style="color:${BLUE}">6</span> DAYS OUT</div>`));
+  // days -6..-1 + race day; volume (sets / distance) steps down to about half, training continues until the day before
+  const vol = [1.0, 0.85, 0.72, 0.62, 0.55, 0.5], X0 = 110, BW = 110, GAP = 18, BASE = 1240, HMAX = 560;
+  const bars = vol.map((v, i) => add(el(`<div class="abs" style="left:${X0 + i * (BW + GAP)}px;top:${BASE}px;width:${BW}px;height:0;background:${i === 5 ? BLUE : WHITE};border-radius:14px 14px 4px 4px"></div>`)));
+  const lab = vol.map((_, i) => add(el(`<div class="abs num" style="left:${X0 + i * (BW + GAP)}px;top:${BASE + 18}px;width:${BW}px;text-align:center;font-size:44px;color:${MUTED}">-${6 - i}</div>`)));
+  const race = add(el(`<div class="abs" style="left:${X0 + 6 * (BW + GAP)}px;top:${BASE - 150}px;width:${BW}px;height:150px;border:4px dashed ${BLUE};border-radius:14px;display:flex;align-items:center;justify-content:center"><span class="num" style="font-size:40px;color:${BLUE}">RACE</span></div>`));
+  const half = add(el(`<div class="abs" style="left:${X0}px;top:${BASE - HMAX * 0.5}px;width:${7 * (BW + GAP) - GAP}px;height:0;border-top:4px dashed ${BLUE}"></div>`));
+  const halfT = add(el(`<div class="abs en" style="left:${X0 + 5 * (BW + GAP) - 90}px;top:${BASE - HMAX * 0.5 - 60}px;font-weight:800;font-size:30px;letter-spacing:.12em;color:${BLUE}">≈ ½ VOLUME</div>`));
+  const chips = add(el(`<div class="abs" style="left:80px;top:1340px;width:920px;display:flex;gap:18px;flex-wrap:wrap">
+     <span class="en" style="padding:14px 26px;border-radius:40px;background:${RAISED};border:2px solid ${LINE};font-weight:800;font-size:30px;color:${WHITE};letter-spacing:.06em">SETS ↓</span>
+     <span class="en" style="padding:14px 26px;border-radius:40px;background:${RAISED};border:2px solid ${LINE};font-weight:800;font-size:30px;color:${WHITE};letter-spacing:.06em">DISTANCE ↓</span>
+     <span class="en" style="padding:14px 26px;border-radius:40px;background:${BLUE};font-weight:800;font-size:30px;color:${NIGHT};letter-spacing:.06em">STILL TRAINING</span></div>`));
+  const n = h.querySelector("#n");
+  seek = (t) => {
+    inUp(eb, t, 0); S(hline, { width: `${160 * seg(t, 0.05, 0.5, eOut)}px` }); inUp(h, t, 0.05, 50);
+    bars.forEach((b, i) => { const k = seg(t, 0.45 + i * 0.16, 0.95 + i * 0.16, eOut), hh = HMAX * vol[i] * k; S(b, { height: `${hh}px`, top: `${BASE - hh}px` }); inUp(lab[i], t, 0.45 + i * 0.16, 20); });
+    pop(race, t, 1.55, 3);
+    S(half, { width: `${(7 * (BW + GAP) - GAP) * seg(t, 1.8, 2.3, eOut)}px` }); inUp(halfT, t, 2.0, 20);
+    inUp(chips, t, 2.3, 30);
+  };
+}
+
+if (scene === "fatigue") {
+  const eb = eyebrow("WHAT YOU BUILT STAYS");
+  const meter = (y, name, sub) => {
+    const g = add(el(`<div class="abs" style="left:80px;top:${y}px;width:920px;height:250px;border-radius:26px;background:${SURF};border:2px solid ${LINE}">
+      <div class="abs en" style="left:40px;top:34px;font-weight:800;font-size:40px;letter-spacing:.14em;color:${WHITE}">${name}</div>
+      <div class="abs en" style="right:40px;top:40px;font-weight:700;font-size:28px;letter-spacing:.1em;color:${MUTED}" data-s>${sub}</div>
+      <div class="abs" style="left:40px;top:130px;width:840px;height:64px;border-radius:32px;background:${RAISED}"><div data-f style="position:absolute;left:0;top:0;bottom:0;width:0;border-radius:32px;background:${BLUE}"></div></div></div>`));
+    return { g, f: g.querySelector("[data-f]"), s: g.querySelector("[data-s]") };
+  };
+  const A = meter(360, "FITNESS", "BUILT IN TRAINING"), B = meter(680, "FATIGUE", "");
+  const verdict = add(el(`<div class="abs ar" style="left:0;width:1080px;top:1020px;text-align:center;font-size:62px;white-space:nowrap;color:${WHITE}">لو ضغطت على نفسك… <span style="color:${BLUE}">التعب هيفضل</span></div>`));
+  seek = (t) => {
+    inUp(eb, t, 0); S(hline, { width: `${160 * seg(t, 0.05, 0.5, eOut)}px` });
+    inUp(A.g, t, 0.0, 40); S(A.f, { width: `${86 * seg(t, 0.05, 0.6, eOut) + Math.sin(t * 2.2) * 0.8}%` });
+    inUp(B.g, t, 0.3, 40);
+    // rest week keeps fatigue low; pushing hard right before the race makes it climb and stay
+    const up = seg(t, 0.85, 2.75, (x) => x * x * (3 - 2 * x));
+    S(B.f, { width: `${16 + 64 * up + Math.sin(t * 3.1) * 0.8}%`, background: up > 0.02 ? WHITE : BLUE });
+    B.s.textContent = t < 0.85 ? "REST WEEK" : "PUSH HARD ↑"; S(B.s, { color: t < 0.85 ? BLUE : WHITE });
+    A.s.textContent = "STAYS ✓";
+    pop(verdict, t, 2.75, 3);
+  };
+}
+
+if (scene === "daybefore") {
+  const eb = eyebrow("THE DAY BEFORE");
+  const t1 = add(el(`<div class="abs en" style="left:80px;top:320px;font-weight:900;font-size:120px;line-height:1;color:${WHITE};letter-spacing:-.01em">CARBS <span style="color:${BLUE}">↑</span></div>`));
+  const foods = [["rice", "رز"], ["pasta", "مكرونة"], ["potato", "بطاطس"]];
+  const ico = {
+    rice: `<ellipse cx="60" cy="78" rx="52" ry="20" fill="none" stroke="${NIGHT}" stroke-width="8"/><path d="M8 78 Q60 150 112 78" fill="${NIGHT}"/><circle cx="40" cy="62" r="7" fill="${NIGHT}"/><circle cx="62" cy="52" r="7" fill="${NIGHT}"/><circle cx="82" cy="62" r="7" fill="${NIGHT}"/>`,
+    pasta: `<path d="M14 40 Q40 10 60 40 T106 40 M14 64 Q40 34 60 64 T106 64 M14 88 Q40 58 60 88 T106 88" fill="none" stroke="${NIGHT}" stroke-width="9" stroke-linecap="round"/>`,
+    potato: `<ellipse cx="60" cy="62" rx="48" ry="36" fill="${NIGHT}"/><circle cx="44" cy="52" r="5" fill="${BLUE}"/><circle cx="72" cy="70" r="5" fill="${BLUE}"/><circle cx="66" cy="46" r="4" fill="${BLUE}"/>`,
+  };
+  const tiles = foods.map(([k, ar], i) => add(el(`<div class="abs" style="left:${80 + i * 313}px;top:520px;width:294px;height:330px;border-radius:30px;background:${BLUE}">
+      <div class="abs" style="left:87px;top:50px">${SVG(120, 120, ico[k])}</div>
+      <div class="abs ar" style="left:0;width:294px;top:205px;text-align:center;font-size:64px;color:${NIGHT}">${ar}</div></div>`)));
+  const known = add(el(`<div class="abs ar" style="right:80px;top:900px;font-size:54px;color:${TXT}">أي حاجة معدتك متعودة عليها</div>`));
+  const avoid = add(el(`<div class="abs" style="left:80px;top:1040px;width:920px;height:300px;border-radius:26px;background:${SURF};border:2px solid ${LINE}">
+      <div class="abs en" style="left:40px;top:30px;font-weight:800;font-size:32px;letter-spacing:.16em;color:${MUTED}">AVOID</div>
+      <div class="abs" style="left:40px;right:40px;top:100px;display:flex;justify-content:space-between;direction:rtl" id="av">
+        ${["أكل تقيل", "ألياف", "دهون"].map((s) => `<span class="ar" style="font-size:60px;color:${WHITE};position:relative;padding:0 10px">${s}<i style="position:absolute;left:0;right:0;top:52%;height:8px;background:${BLUE};transform-origin:100% 50%;transform:scaleX(0)"></i></span>`).join("")}
+      </div></div>`));
+  const strikes = [...avoid.querySelectorAll("i")], words = [...avoid.querySelectorAll("#av > span")];
+  seek = (t) => {
+    inUp(eb, t, 0); S(hline, { width: `${160 * seg(t, 0.05, 0.5, eOut)}px` }); inUp(t1, t, 0.05, 50);
+    tiles.forEach((g, i) => { pop(g, t, [1.3, 1.76, 2.16][i], 3); S(g, { transform: `${g.style.transform} translateY(${Math.sin(t * 2 + i) * 4}px)` }); });
+    inUp(known, t, 2.6, 30); S(avoid, { display: "none" });
+  };
+}
+
+if (scene === "minus3") {
+  const eb = eyebrow("RACE DAY");
+  const clock = add(el(`<div class="abs" style="left:80px;top:330px">${SVG(300, 300, `<circle cx="150" cy="150" r="130" fill="none" stroke="${RAISED}" stroke-width="26"/>
+      <circle id="arc" cx="150" cy="150" r="130" fill="none" stroke="${BLUE}" stroke-width="26" stroke-linecap="round" transform="rotate(-90 150 150)"/>
+      <line id="hand" x1="150" y1="150" x2="150" y2="50" stroke="${WHITE}" stroke-width="12" stroke-linecap="round"/><circle cx="150" cy="150" r="14" fill="${WHITE}"/>`)}</div>`));
+  const big = add(el(`<div class="abs num" style="left:420px;top:330px;font-size:250px;line-height:1;color:${WHITE}">-3<span style="color:${BLUE}">H</span></div>`));
+  const sub = add(el(`<div class="abs ar" style="right:80px;top:700px;font-size:64px;color:${TXT}">قبل ما تلعب بـ${LTR("3")} ساعات</div>`));
+  // the plate: protein + carbs, the carb share a bit bigger
+  const plate = add(el(`<div class="abs" style="left:190px;top:820px">${SVG(700, 520, `<circle cx="350" cy="260" r="250" fill="${SURF}" stroke="${LINE}" stroke-width="4"/>
+      <path id="pc" fill="${BLUE}"/><path id="pp" fill="${WHITE}"/></svg>`)}</div>`));
+  const lc = add(el(`<div class="abs en" style="left:80px;top:1350px;font-weight:900;font-size:56px;color:${BLUE}">CARBS <span style="font-size:34px;color:${TXT}">a bit more</span></div>`));
+  const lp = add(el(`<div class="abs en" style="right:80px;top:1350px;font-weight:900;font-size:56px;color:${WHITE}">PROTEIN</div>`));
+  const arc = clock.querySelector("#arc"), hand = clock.querySelector("#hand"), pc = plate.querySelector("#pc"), pp = plate.querySelector("#pp");
+  const C = 2 * Math.PI * 130;
+  const wedge = (a0, a1, r = 230) => { const cx = 350, cy = 260, p = (a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1);
+    return `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1},${y1} Z`; };
+  seek = (t) => {
+    inUp(eb, t, 0); S(hline, { width: `${160 * seg(t, 0.05, 0.5, eOut)}px` });
+    inUp(clock, t, 0.05, 40); const k = seg(t, 0.2, 1.1, eOut);
+    arc.setAttribute("stroke-dasharray", `${C * 0.25 * k} ${C}`); hand.setAttribute("transform", `rotate(${90 * k} 150 150)`);
+    pop(big, t, 0.25, 3); inUp(sub, t, 0.7, 30);
+    inUp(plate, t, 1.3, 40);
+    // protein first (he says it first), then carbs; 'the carb a bit more': the carb share grows 50% -> 58%
+    const start = -Math.PI / 2, share = 0.5 + 0.08 * seg(t, 3.5, 4.2, eOut);
+    const prot = 2 * Math.PI * (1 - share) * seg(t, 2.0, 2.5, eOut), carb = 2 * Math.PI * share * seg(t, 2.45, 2.95, eOut);
+    pp.setAttribute("d", prot > 0.01 ? wedge(start, start + prot - 0.04) : "");
+    pc.setAttribute("d", carb > 0.01 ? wedge(start + 2 * Math.PI * (1 - share) + 0.04, start + 2 * Math.PI * (1 - share) + carb) : "");
+    inUp(lp, t, 2.1, 20); inUp(lc, t, 2.5, 20); const more = lc.querySelector("span"); S(more, { opacity: clamp01((t - 3.5) * 5) });
+  };
+}
+
+const push = (t) => { const p = seg(t, 0, DUR, (x) => x); root.style.transformOrigin = "50% 40%"; root.style.transform = `scale(${1 + 0.06 * p})`; };
+window.seek = (t) => { seek(t); push(t); };
+window.ready = document.fonts.ready;
+</script></body></html>

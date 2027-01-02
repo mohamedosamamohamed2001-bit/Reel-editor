@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.06,
+   "text": "أكبر غلطة أكل قبل أي سباق أنك تجرب حاجة جديدة",
+   "words": [
+    {
+     "w": "أكبر",
+     "start": 0.0,
+     "end": 0.42,
+     "p": 0.893,
+     "check": false
+    },
+    {
+     "w": "غلطة",
+     "start": 0.42,
+     "end": 0.76,
+     "p": 0.982,
+     "check": false
+    },
+    {
+     "w": "أكل",
+     "start": 0.76,
+     "end": 1.08,
+     "p": 0.963,
+     "check": false
+    },
+    {
+     "w": "قبل",
+     "start": 1.08,
+     "end": 1.32,
+     "p": 0.934,
+     "check": false
+    },
+    {
+     "w": "أي",
+     "start": 1.32,
+     "end": 1.46,
+     "p": 0.974,
+     "check": false
+    },
+    {
+     "w": "سباق",
+     "start": 1.46,
+     "end": 1.9,
+     "p": 0.791,
+     "check": false
+    },
+    {
+     "w": "أنك",
+     "start": 1.9,
+     "end": 2.12,
+     "p": 0.83,
+     "check": false
+    },
+    {
+     "w": "تجرب",
+     "start": 2.12,
+     "end": 2.44,
+     "p": 0.997,
+     "check": false
+    },
+    {
+     "w": "حاجة",
+     "start": 2.44,
+     "end": 2.76,
+     "p": 0.962,
+     "check": false
+    },
+    {
+     "w": "جديدة",
+     "start": 2.76,
+     "end": 3.06,
+     "p": 0.999,
+     "check": false
+    }
+   ]
+  }
+ ]
+}

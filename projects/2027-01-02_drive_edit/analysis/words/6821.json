@@ -1,0 +1,75 @@
+{
+ "source": "analysis/words/IMG_6821.words.json",
+ "reference": "ref/6821.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.24,
+   "words": [
+    {
+     "w": "أنا",
+     "start": 0.0,
+     "end": 0.12,
+     "matched": true
+    },
+    {
+     "w": "بقلل",
+     "start": 0.04,
+     "end": 0.42,
+     "matched": true
+    },
+    {
+     "w": "شدة",
+     "start": 0.42,
+     "end": 0.82,
+     "matched": true
+    },
+    {
+     "w": "التمرين،",
+     "start": 0.82,
+     "end": 1.4,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 1.4,
+     "end": 1.54,
+     "matched": true
+    },
+    {
+     "w": "معناه",
+     "start": 1.54,
+     "end": 2.06,
+     "matched": true
+    },
+    {
+     "w": "إن",
+     "start": 2.06,
+     "end": 2.14,
+     "matched": true
+    },
+    {
+     "w": "أنا",
+     "start": 2.14,
+     "end": 2.24,
+     "matched": true
+    },
+    {
+     "w": "برتاح",
+     "start": 2.24,
+     "end": 2.82,
+     "matched": true
+    },
+    {
+     "w": "خالص",
+     "start": 2.82,
+     "end": 3.24,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.04  بقل  ->  بقلل"
+ ]
+}

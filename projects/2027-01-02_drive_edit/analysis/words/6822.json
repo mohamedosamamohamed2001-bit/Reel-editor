@@ -1,0 +1,205 @@
+{
+ "source": "analysis/words/IMG_6822.words.json",
+ "reference": "ref/6822.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 8.64,
+   "words": [
+    {
+     "w": "اللي",
+     "start": 0.0,
+     "end": 0.22,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 0.16,
+     "end": 0.28,
+     "matched": false
+    },
+    {
+     "w": "بنيته",
+     "start": 0.22,
+     "end": 0.78,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 0.78,
+     "end": 0.88,
+     "matched": true
+    },
+    {
+     "w": "أسبوع",
+     "start": 0.88,
+     "end": 1.34,
+     "matched": true
+    },
+    {
+     "w": "مش",
+     "start": 1.34,
+     "end": 1.62,
+     "matched": true
+    },
+    {
+     "w": "هيروح",
+     "start": 1.62,
+     "end": 1.9,
+     "matched": true
+    },
+    {
+     "w": "في",
+     "start": 1.9,
+     "end": 2.02,
+     "matched": true
+    },
+    {
+     "w": "الأسبوع",
+     "start": 2.02,
+     "end": 2.48,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 2.48,
+     "end": 2.66,
+     "matched": true
+    },
+    {
+     "w": "انت",
+     "start": 2.6,
+     "end": 2.72,
+     "matched": false
+    },
+    {
+     "w": "هتريح",
+     "start": 2.66,
+     "end": 3.28,
+     "matched": true
+    },
+    {
+     "w": "فيه",
+     "start": 3.28,
+     "end": 3.44,
+     "matched": true
+    },
+    {
+     "w": "قبل",
+     "start": 3.44,
+     "end": 3.56,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition،",
+     "start": 3.56,
+     "end": 4.0,
+     "matched": true
+    },
+    {
+     "w": "لكن",
+     "start": 4.0,
+     "end": 4.68,
+     "matched": true
+    },
+    {
+     "w": "لو",
+     "start": 4.62,
+     "end": 4.74,
+     "matched": false
+    },
+    {
+     "w": "انت",
+     "start": 4.68,
+     "end": 4.86,
+     "matched": true
+    },
+    {
+     "w": "ضغطت",
+     "start": 4.86,
+     "end": 5.32,
+     "matched": true
+    },
+    {
+     "w": "على",
+     "start": 5.32,
+     "end": 5.4,
+     "matched": true
+    },
+    {
+     "w": "نفسك",
+     "start": 5.4,
+     "end": 5.86,
+     "matched": true
+    },
+    {
+     "w": "قبل",
+     "start": 5.86,
+     "end": 6.16,
+     "matched": true
+    },
+    {
+     "w": "الـCompetition،",
+     "start": 6.16,
+     "end": 6.82,
+     "matched": true
+    },
+    {
+     "w": "ساعتها",
+     "start": 6.82,
+     "end": 7.52,
+     "matched": true
+    },
+    {
+     "w": "التعب",
+     "start": 7.52,
+     "end": 7.96,
+     "matched": true
+    },
+    {
+     "w": "هو",
+     "start": 7.96,
+     "end": 8.02,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 8.02,
+     "end": 8.16,
+     "matched": true
+    },
+    {
+     "w": "هيفضل",
+     "start": 8.16,
+     "end": 8.44,
+     "matched": true
+    },
+    {
+     "w": "معاك",
+     "start": 8.44,
+     "end": 8.64,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  التي  ->  اللي",
+  "   ---  (missing)  ->  انت",
+  "  0.22  تبنيتها  ->  بنيته",
+  "  1.34  لن  ->  مش",
+  "  1.62  تذهب  ->  هيروح",
+  "  2.02  أسبوع  ->  الأسبوع",
+  "  2.48  التي  ->  اللي",
+  "   ---  (missing)  ->  انت",
+  "  2.66  ستذهب  ->  هتريح",
+  "  3.56  التمرين  ->  الـCompetition،",
+  "  4.00  ولكن  ->  لكن",
+  "   ---  (missing)  ->  لو",
+  "  4.68  إذا  ->  انت",
+  "  6.16  التمرين،  ->  الـCompetition،",
+  "  8.02  لا  ->  اللي",
+  "  8.16  يبقى  ->  هيفضل",
+  "  8.44  معك  ->  معاك"
+ ]
+}

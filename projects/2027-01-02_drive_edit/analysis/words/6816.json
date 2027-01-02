@@ -1,0 +1,79 @@
+{
+ "source": "analysis/words/IMG_6816.words.json",
+ "reference": "ref/6816.txt",
+ "segments": [
+  {
+   "start": 0.02,
+   "end": 2.5,
+   "words": [
+    {
+     "w": "بس",
+     "start": 0.02,
+     "end": 0.32,
+     "matched": false
+    },
+    {
+     "w": "في",
+     "start": 0.32,
+     "end": 0.54,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 0.54,
+     "end": 1.16,
+     "matched": true
+    },
+    {
+     "w": "فعلاً",
+     "start": 1.16,
+     "end": 1.22,
+     "matched": true
+    },
+    {
+     "w": "لازم",
+     "start": 1.16,
+     "end": 1.28,
+     "matched": false
+    },
+    {
+     "w": "تغيرها",
+     "start": 1.22,
+     "end": 1.64,
+     "matched": true
+    },
+    {
+     "w": "اليوم",
+     "start": 1.64,
+     "end": 1.84,
+     "matched": true
+    },
+    {
+     "w": "اللي",
+     "start": 1.84,
+     "end": 2.2,
+     "matched": true
+    },
+    {
+     "w": "قبله",
+     "start": 2.2,
+     "end": 2.5,
+     "matched": false
+    }
+   ]
+  }
+ ],
+ "report": [
+  "  0.00  ولكن  ->  (dropped)",
+  "  0.08  هناك  ->  (dropped)",
+  "   ---  (missing)  ->  بس",
+  "  0.32  شيء  ->  في",
+  "  0.54  يجب  ->  حاجة",
+  "  1.16  أن  ->  فعلاً",
+  "   ---  (missing)  ->  لازم",
+  "  1.22  يتغير  ->  تغيرها",
+  "  1.52  في  ->  (part of تغيرها)",
+  "  1.84  القادم  ->  اللي",
+  "   ---  (missing)  ->  قبله"
+ ]
+}

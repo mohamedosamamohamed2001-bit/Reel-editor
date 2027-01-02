@@ -1,0 +1,73 @@
+{
+ "source": "analysis/words/IMG_6818.words.json",
+ "reference": "ref/6818.txt",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.06,
+   "words": [
+    {
+     "w": "أكبر",
+     "start": 0.0,
+     "end": 0.42,
+     "matched": true
+    },
+    {
+     "w": "غلطة",
+     "start": 0.42,
+     "end": 0.76,
+     "matched": true
+    },
+    {
+     "w": "أكل",
+     "start": 0.76,
+     "end": 1.08,
+     "matched": true
+    },
+    {
+     "w": "قبل",
+     "start": 1.08,
+     "end": 1.32,
+     "matched": true
+    },
+    {
+     "w": "أي",
+     "start": 1.32,
+     "end": 1.46,
+     "matched": true
+    },
+    {
+     "w": "سباق،",
+     "start": 1.46,
+     "end": 1.9,
+     "matched": true
+    },
+    {
+     "w": "إنك",
+     "start": 1.9,
+     "end": 2.12,
+     "matched": true
+    },
+    {
+     "w": "تجرب",
+     "start": 2.12,
+     "end": 2.44,
+     "matched": true
+    },
+    {
+     "w": "حاجة",
+     "start": 2.44,
+     "end": 2.76,
+     "matched": true
+    },
+    {
+     "w": "جديدة",
+     "start": 2.76,
+     "end": 3.06,
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "report": []
+}

@@ -1,0 +1,84 @@
+{
+ "language": "ar",
+ "language_probability": 1,
+ "model": "large-v3",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 3.24,
+   "text": "أنا بقل شدة التمرين، مش معناه إن أنا برتاح خالص",
+   "words": [
+    {
+     "w": "أنا",
+     "start": 0.0,
+     "end": 0.04,
+     "p": 0.21,
+     "check": true
+    },
+    {
+     "w": "بقل",
+     "start": 0.04,
+     "end": 0.42,
+     "p": 0.709,
+     "check": false
+    },
+    {
+     "w": "شدة",
+     "start": 0.42,
+     "end": 0.82,
+     "p": 0.907,
+     "check": false
+    },
+    {
+     "w": "التمرين،",
+     "start": 0.82,
+     "end": 1.4,
+     "p": 0.672,
+     "check": false
+    },
+    {
+     "w": "مش",
+     "start": 1.4,
+     "end": 1.54,
+     "p": 0.929,
+     "check": false
+    },
+    {
+     "w": "معناه",
+     "start": 1.54,
+     "end": 2.06,
+     "p": 0.911,
+     "check": false
+    },
+    {
+     "w": "إن",
+     "start": 2.06,
+     "end": 2.14,
+     "p": 0.404,
+     "check": true
+    },
+    {
+     "w": "أنا",
+     "start": 2.14,
+     "end": 2.24,
+     "p": 0.823,
+     "check": false
+    },
+    {
+     "w": "برتاح",
+     "start": 2.24,
+     "end": 2.82,
+     "p": 0.963,
+     "check": false
+    },
+    {
+     "w": "خالص",
+     "start": 2.82,
+     "end": 3.24,
+     "p": 0.961,
+     "check": false
+    }
+   ]
+  }
+ ]
+}
