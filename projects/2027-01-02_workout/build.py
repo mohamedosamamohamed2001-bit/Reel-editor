@@ -1,7 +1,7 @@
 """OSM "Upper session, 6 days out" training reel (Coach Osama 2027-01-02, Drive folder 1di3Kf-CfJBm2uACwpMKe-nd5i7D7hcTa,
 13 iPhone HLG 120 fps clips). projects/2027-01-02_upper.
 
-His brief: premium high-end fitness edit, smart cuts, speed ramps (real 120 fps slow motion, speed-ups over set-up),
+His brief: premium high-end fitness edit, smart cuts, speed-ups over set-up only (NO slow motion on reps, his rule 2027-01-02),
 OSM graphics; NO MUSIC at all; original audio kept (his narration names every exercise); SFX allowed; footage colours
 never changed (delivery = tools/hdr_master.py). Captions = his words (ref/*.txt aligned to whisper word times, flagged
 lines listed in README). Same Reel system as 2027-01-02_drive_edit. Motion: etiquette_rule sting + session_recap card.
@@ -249,22 +249,31 @@ def fast(R, src, a, b, speed=2.5, fy=0.45, fx=0.5, zoom=1.0):
 
 def reel():
     R = Reel("2027-01-02_upper")
-    # COLD OPEN: the heaviest moment of the session, real slow motion (incline press, top of a rep)
-    t0 = slow(R, "6849", 5.80, 6.20, 0.25, fy=0.40, fx=0.55, zoom=1.35, tin={"type": "flash", "frames": 3})
-    R.title(t0 + 0.10, 1.45, ["UPPER", "DAY"], top=0.60, size=190, motion="slam", eyebrow="6 DAYS OUT", accent_last=True, sfx=False)
-    R.cues += [cue(t0 + 0.10, "slam", -12), cue(t0 + 0.10, "boom", -15)]
-    # 6842: "عندي تمرين Upper، خلّيني أقولكم أنا بتمرن إيه، وأصورهالكم بالمرة" (he sets up the tripod)
+    # OPEN directly on him talking (Coach Osama 2027-01-02): "عندي تمرين Upper، خلّيني أقولكم أنا بتمرن إيه، وأصورهالكم بالمرة"
     L = R.talk("6842", 0.0, 3.60, shots=[
-        (1.33, dict(zoom=1.0, fy=0.40, tin={"type": "whip", "dir": "left"})),
-        (3.60, dict(zoom=1.22, fy=0.35, settle=1.04)),
+        (1.33, dict(zoom=[1.0, 1.05], fy=0.40)),
+        (3.60, dict(zoom=1.22, fy=0.35, tin={"type": "zoom", "frames": 4}, settle=1.04)),
     ])
-    R.cues.append(cue(L, "whip", -15))
+    R.cues += [cue(0.0, "impact", -17), cue(0.0, "swell", -22)]
+    R.title(L + 0.61, 1.0, ["UPPER", "DAY"], top=0.60, size=170, motion="slam", eyebrow="6 DAYS OUT", accent_last=True, sfx=False)
+    R.cues += [cue(L + 0.61, "slam", -12), cue(L + 0.61, "thump", -15)]
+    R.shake(L + 0.61, 0.35)
     R.icons(L + 1.65, 1.90, [{"icon": "Video", "label": "TRAIN WITH ME"}], top=0.62)
     R.cues.append(cue(R.t, "rewind", -15, dur=0.5))
     R.sting(1)
-    # 6844: morning, empty gym
-    L = R.talk("6844", 0.0, 2.60, shots=[(2.60, dict(zoom=[1.0, 1.10], fy=0.45, tin={"type": "zoom", "frames": 5}))])
-    R.icons(L + 0.88, 1.70, [{"icon": "Sunrise", "label": "EMPTY GYM"}], top=0.66)
+    # 6844: morning, empty gym + his iFIT line (kept in full at his request 2027-01-02)
+    L = R.talk("6844", 0.0, 9.95, shots=[
+        (2.06, dict(zoom=[1.0, 1.08], fy=0.45, tin={"type": "zoom", "frames": 5})),   # "أحسن حاجة إن انت تتمرن الصبح والجيم فاضي"
+        (4.80, dict(zoom=1.55, fy=0.40)),                                                # "بدأت أول حاجة بالكوب بتاعي اللي جايبه من iFIT"
+        (7.18, dict(zoom=1.30, fy=0.42, tin={"type": "zoom", "frames": 4})),            # "وانت كمان تقدر تطلب كل اللي انت عايزه من iFIT"
+        (9.95, dict(zoom=1.60, fy=0.40, settle=1.04)),                                   # "واستعمل Promo Code OSAMA10 وتاخد خصم إضافي"
+    ])
+    R.icons(L + 0.96, 1.05, [{"icon": "Sunrise", "label": "EMPTY GYM"}], top=0.66)
+    R.icons(L + 3.06, 1.70, [{"icon": "CupSoda", "label": "FROM iFIT"}], top=0.66)
+    R.title(L + 5.56, 1.58, ["ORDER FROM", "iFIT"], top=0.64, size=120, motion="smooth", accent_last=True)
+    R.title(L + 7.66, 2.29, ["PROMO CODE", "OSAMA10"], top=0.63, size=130, motion="slam", eyebrow="iFIT", accent_last=True)
+    R.shake(L + 8.36, 0.25)
+    R.cues += [cue(L + 8.36, "stack", -15), cue(L + 9.26, "key", -18)]
     # 01 WARM-UP (6848)
     L = R.talk("6848", 0.0, 6.06, shots=[
         (1.46, dict(zoom=1.0, fy=0.45, tin={"type": "whip", "dir": "right"})),
@@ -279,9 +288,7 @@ def reel():
     R.cues.append(cue(L, "whip", -15))
     R.badge(L + 1.12, 1.50, "02", "INCLINE DB PRESS", sub="EXERCISE", top=0.70, side="left")
     fast(R, "6849", 2.62, 4.60, 2.5, fy=0.5)
-    R.talk("6849", 4.60, 5.80, zoom=1.15, fy=0.45)
-    slow(R, "6849", 5.85, 6.20, 0.25, fy=0.40, fx=0.55, zoom=1.30)
-    R.talk("6849", 6.20, 7.40, zoom=1.10, fy=0.45, tin={"type": "zoom", "frames": 3})
+    R.talk("6849", 4.60, 7.40, shots=[(5.85, dict(zoom=1.15, fy=0.45)), (7.40, dict(zoom=1.32, fy=0.40, fx=0.55, tin={"type": "zoom", "frames": 3}))])
     # 6850: "أهم حاجة في التمرين لما تخلص، تاخدوا الوزن التقيل كده وترجعوه مكانه، بص" (he re-racks, camera follows)
     L = R.talk("6850", 0.0, 5.40, shots=[
         (1.42, dict(zoom=1.0, fy=0.45, tin={"type": "whip", "dir": "right"})),
@@ -295,9 +302,7 @@ def reel():
     R.cues.append(cue(L, "whip", -15))
     R.badge(L + 0.96, 1.80, "03", "LAT PULLDOWN", sub="WIDE GRIP", top=0.70, side="left")
     fast(R, "6852", 2.80, 4.40, 2.5, fy=0.5)
-    R.talk("6852", 4.40, 6.10, zoom=1.22, fy=0.40)
-    slow(R, "6852", 6.15, 6.55, 0.25, fy=0.36, fx=0.55, zoom=1.45)
-    R.talk("6852", 6.55, 7.60, zoom=1.12, fy=0.42, tin={"type": "zoom", "frames": 3})
+    R.talk("6852", 4.40, 7.60, shots=[(6.15, dict(zoom=1.22, fy=0.40)), (7.60, dict(zoom=1.40, fy=0.36, fx=0.55, tin={"type": "zoom", "frames": 3}))])
     # 04 LATERAL + FRONT RAISES (6854): 5 + 5, from 8 to 12, the pump
     L = R.talk("6854", 0.0, 3.60, shots=[
         (1.86, dict(zoom=1.0, fy=0.35, tin={"type": "whip", "dir": "right"})),
@@ -306,7 +311,7 @@ def reel():
     R.cues.append(cue(L, "whip", -15))
     R.badge(L + 0.40, 1.60, "04", "LATERAL + FRONT", sub="EXERCISE", top=0.70, side="left")
     R.title(L + 2.84, 0.76, ["5 LATERAL"], top=0.66, size=120, motion="slam", accent_last=True)
-    fast(R, "6854", 3.60, 5.16, 2.0, fy=0.35)
+    R.talk("6854", 3.60, 5.16, zoom=1.10, fy=0.34, tin={"type": "zoom", "frames": 3})
     L2 = R.talk("6854", 5.16, 11.60, shots=[
         (7.54, dict(zoom=1.0, fy=0.35, tin={"type": "zoom", "frames": 4})),               # "خمس عدات Front"
         (10.06, dict(zoom=1.25, fy=0.32)),                                               # "ببدأ من وزن التمانية وبنهي بالاتناشر"
@@ -323,8 +328,7 @@ def reel():
     L = R.talk("6859", 0.0, 2.80, shots=[(2.80, dict(zoom=1.12, fy=0.45, tin={"type": "whip", "dir": "left"}))])
     R.cues.append(cue(L, "whip", -15))
     R.badge(L + 0.24, 2.0, "05", "BICEPS CURL", sub="EXERCISE", top=0.70, side="left")
-    slow(R, "6859", 2.90, 3.30, 0.25, fy=0.42, fx=0.5, zoom=1.50)
-    R.talk("6859", 3.30, 4.60, zoom=1.15, fy=0.45, tin={"type": "zoom", "frames": 3})
+    R.talk("6859", 2.80, 4.60, zoom=1.40, fy=0.42, tin={"type": "zoom", "frames": 3})
     # 06 TRICEPS ON THE CABLE (6864): he stands right of centre in the cable tower
     L = R.talk("6864", 0.0, 3.30, shots=[
         (1.80, dict(zoom=1.15, fy=0.45, fx=0.75, tin={"type": "whip", "dir": "right"})),
@@ -332,7 +336,7 @@ def reel():
     ])
     R.cues.append(cue(L, "whip", -15))
     R.badge(L + 0.86, 1.80, "06", "TRICEPS · CABLE", sub="EXERCISE", top=0.70, side="left")
-    slow(R, "6864", 3.30, 3.70, 0.25, fy=0.40, fx=0.78, zoom=1.45)
+    R.talk("6864", 3.30, 5.00, zoom=1.25, fy=0.42, fx=0.76, tin={"type": "zoom", "frames": 3})
     # 07 SHRUGS (b6866 line, a6866 the set in the mirror)
     L = R.talk("b6866", 0.0, 2.20, shots=[(2.20, dict(zoom=1.0, fy=0.45, tin={"type": "whip", "dir": "left"}))])
     R.cues.append(cue(L, "whip", -15))

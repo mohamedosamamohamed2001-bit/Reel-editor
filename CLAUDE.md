@@ -69,6 +69,9 @@ In his order of priority:
    No `dialogueFx` (no EQ, denoise, compression). 7. SFX are allowed.
 Also: never cover his face or important movements; text synced to the spoken words; 9:16 1080×1920 for Instagram;
 OSM colours (#56A0FB, white, Night) only on added graphics. Deliver both the videos and the created assets.
+**NO slow motion on his reps, ever** (Coach Osama 2027-01-02: "أي عدّة ما تعملش فيها slow motion"): every rep at real speed
+with its own sound; speed-ups only over set-up / walking / loading. Training vlogs open directly on him talking.
+Sponsor lines he records (e.g. iFIT + promo code) stay in the video.
 Reference build: `projects/2027-01-02_drive_edit/build.py`.
 
 ## Studio rules

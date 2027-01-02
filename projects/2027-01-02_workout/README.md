@@ -1,6 +1,6 @@
 # Upper session, 6 days out (Coach Osama 2027-01-02)
 Drive folder 1di3Kf-CfJBm2uACwpMKe-nd5i7D7hcTa, 13 iPhone HLG 120 fps clips (sha256.txt). Edit: `projects/2027-01-02_upper`
-(built by `build.py`). No music; his original audio; SFX; real 120 fps slow motion at exactly 0.25 (true frames);
+(built by `build.py`). No music; his original audio; SFX; NO slow motion on any rep (his rule); every rep at real speed;
 speed-ups over set-up; colours untouched (delivery = tools/hdr_master.py). Motion: etiquette_rule sting (DAYS OUT / 6 /
 UPPER SESSION) + `motion/pieces/session_recap` (session log card).
 
