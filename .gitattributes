@@ -111,3 +111,5 @@ deliveries/faceswap_test_2026-12-30/*.mp4 filter=lfs diff=lfs merge=lfs -text
 deliveries/year_recap_2026-12-31/** filter=lfs diff=lfs merge=lfs -text
 deliveries/drive_edit_2027-01-02/*.mp4 filter=lfs diff=lfs merge=lfs -text
 deliveries/drive_edit_2027-01-02/assets/*.mp4 filter=lfs diff=lfs merge=lfs -text
+deliveries/upper_session_2027-01-02/*.mp4 filter=lfs diff=lfs merge=lfs -text
+deliveries/upper_session_2027-01-02/assets/*.mp4 filter=lfs diff=lfs merge=lfs -text
