@@ -52,3 +52,11 @@ backgrounds (narrow #56A0FB bars, no blur), erased old captions and the end card
   pictures have no dark gradient behind the captions. A picture card that would cover his face becomes a full-screen
   cutaway. Graphics with no room under his chin (tight close-ups) sit beside his head (`iconPop.align`), never over
   or above it; captions move down only where his beard would reach the bar (`headfix.json` "captions").
+
+## 8. Permanent editing preference (Coach Osama 2027-01-02)
+Default for every future OSM video unless he says otherwise, in his priority order: (1) premium editing; (2) created
+visual assets (motion graphics, 2D/3D animation, animated icons, diagrams, kinetic type, graphic transitions), built and
+used, never fake footage or AI people; (3) footage colours never changed; (4) background never replaced, blurred or
+altered, no AI on his footage; (5) NO background music, ever; (6) his original voice exactly as recorded (cuts with
+8 ms fades + one level gain to -14 LUFS, no EQ / denoise / compression); (7) SFX allowed. Never cover his face or key
+movements; text synced to his words; 9:16 1080x1920; OSM colours only on added graphics. Deliver the created assets too.

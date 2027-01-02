@@ -54,6 +54,19 @@ projects/<name>/  one folder per video: project.json, edit.json, analysis/, docu
 - This supersedes `docs/COLOR_GRADING.md` / the `plates.grade: "auto"` default and the NATIVE conversion for deliveries.
   Only graphics, covers and brand cards are ours to colour.
 
+## PERMANENT EDITING PREFERENCE (Coach Osama 2027-01-02, default for ALL future OSM videos)
+In his order of priority:
+1. Premium editing (pacing, punch-ins, transitions, kinetic hierarchy, sync to his words).
+2. Created visual assets: custom motion graphics, 2D/3D animation, animated icons, diagrams, kinetic type,
+   graphic transitions (e.g. `motion/pieces/race_prep`). Actually build and use them; no fake footage, no AI people.
+3. Never change the footage colours (LOCKED COLOUR RULE). 4. Never replace, blur or alter the background; no AI on his footage.
+5. **NO background music, ever** (no `music` block, no `make_music`, no generated tracks).
+6. **His original voice/audio exactly as recorded**: cut per take with 8 ms fades and a level gain to −14 LUFS only.
+   No `dialogueFx` (no EQ, denoise, compression). 7. SFX are allowed.
+Also: never cover his face or important movements; text synced to the spoken words; 9:16 1080×1920 for Instagram;
+OSM colours (#56A0FB, white, Night) only on added graphics. Deliver both the videos and the created assets.
+Reference build: `projects/2027-01-02_drive_edit/build.py`.
+
 ## Studio rules
 - **Never modify source footage.** Copy it into `projects/<name>/source/`, record its sha256, and work on copies.
 - Analyze before acting: probe → transcribe → timecoded map → blueprint → base edit → graphics → audio → render → QA.
