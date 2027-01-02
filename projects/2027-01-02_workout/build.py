@@ -271,7 +271,7 @@ def reel():
     R.icons(L + 0.96, 1.05, [{"icon": "Sunrise", "label": "EMPTY GYM"}], top=0.66)
     R.icons(L + 3.06, 1.70, [{"icon": "CupSoda", "label": "FROM iFIT"}], top=0.66)
     R.title(L + 5.56, 1.58, ["ORDER FROM", "iFIT"], top=0.64, size=120, motion="smooth", accent_last=True)
-    R.title(L + 7.66, 2.29, ["PROMO CODE", "OSAMA10"], top=0.63, size=130, motion="slam", eyebrow="iFIT", accent_last=True)
+    R.title(L + 7.66, 2.29, ["PROMO CODE", "OSAMA10"], top=0.52, size=130, motion="slam", eyebrow="iFIT", accent_last=True)
     R.shake(L + 8.36, 0.25)
     R.cues += [cue(L + 8.36, "stack", -15), cue(L + 9.26, "key", -18)]
     # 01 WARM-UP (6848)
